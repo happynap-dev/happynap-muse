@@ -714,33 +714,32 @@ function renderCard(item, today) {
   const audience = tags.includes("新規向け") ? "新規向け"
     : tags.includes("対象者限定") ? "対象者限定"
     : tags.includes("既存OK") ? "既存OK" : null;
-  // 事前手続きタイル（相談13、2026-12-30ユーザー決定）:
-  // エントリー要否とクーポン取得を分けて出し、両方必要な案件は
-  // 両方表示する（「要エントリー・要クーポン取得」）。申込み
+  // エントリー要否タイルとクーポン要否タイル（相談13、2026-12-30
+  // ユーザー決定。複合表示は不格好なため同日23:58に別タイルへ変更）:
+  // エントリー要否は常時、クーポンは必要な案件だけ別タイルで出す。申込み
   // （カード入会・口座開設）は対象者タイルで分かるため分けない。
   // データ側はエントリー要否タグ（必須、相談7）に加え、任意タグ
   // 「クーポン取得必須」を付けた案件だけクーポン取得が必要。
-  // エントリー終了はバッジにせず、このタイルの値で示す
+  // エントリー終了はバッジにせず、エントリータイルの値で示す
   // （2026-12-30ユーザー決定。事前エントリー型で顕在化）
   const entryRequired = tags.includes("エントリー必須") || item.entryEndAt;
   const couponRequired = tags.includes("クーポン取得必須");
   // エントリー開始がまだ先の案件は、タイル「要エントリー」だけだと
   // 今すぐできると読めるため開始日をタイルに出す（日付バッジ廃止）。
   // エントリー期限は注意喚起バッジ側で出すためタイルには添えない
-  const procedureParts = [];
+  let entryValue = null;
   if (entryRequired && (endedLike || entryEnded)) {
-    procedureParts.push("エントリー終了");
+    entryValue = "エントリー終了";
   } else if (entryStart && today < entryStart && (entryRequired || item.entryStartAt)) {
-    procedureParts.push(fmtMonthDay(item.entryStartAt) + "からエントリー");
+    entryValue = fmtMonthDay(item.entryStartAt) + "からエントリー";
   } else if (tags.includes("エントリー必須") || item.entryEndAt) {
-    procedureParts.push("要エントリー");
+    entryValue = "要エントリー";
   } else if (tags.includes("エントリー不要")) {
-    procedureParts.push("エントリー不要");
+    entryValue = "エントリー不要";
   }
-  // 終了扱いの案件ではクーポン取得も終わっているため添えない。
-  // エントリーだけ終わって期間中の案件ではクーポン取得を残す
-  if (couponRequired && !endedLike) procedureParts.push("要クーポン取得");
-  const procedure = procedureParts.length > 0 ? procedureParts.join("・") : null;
+  // 終了扱いの案件ではクーポン取得も終わっているため出さない。
+  // エントリーだけ終わって期間中の案件ではクーポンタイルを残す
+  const couponValue = couponRequired && !endedLike ? "要クーポン取得" : null;
   const endDate = parseDate(item.endAt);
   const daysLeft = calendarDaysUntil(endDate, today);
   // 開始前は終了日までの日数ではなく期間そのものを出す
@@ -773,7 +772,8 @@ function renderCard(item, today) {
           Number(item.maxBenefitYen).toLocaleString("ja-JP") + "円分" : null],
     ["📅", status === "upcoming" ? "期間" : "期間（終了日）", period],
     ["🎯", "特典の性質", nature],
-    ["👆", "事前手続き", procedure],
+    ["👆", "エントリー", entryValue],
+    ["🎟", "クーポン取得", couponValue],
     ["👤", "対象者", audience],
     ["⏱", "作業時間の目安", item.effortMinutes != null ? "約" + item.effortMinutes + "分" : null]
   ].filter((tile) => tile[2]);
@@ -1087,7 +1087,7 @@ function renderCard(item, today) {
     details.appendChild(ul);
   };
   // 「エントリー必須」「エントリー不要」「クーポン取得必須」だけの行は
-  // 事前手続きタイルと重複するため出さない。場所や期限を含む文
+  // エントリー／クーポンタイルと重複するため出さない。場所や期限を含む文
   // （teppay等）は固有情報なので残す
   const conditions = (Array.isArray(item.conditions) ? item.conditions : [])
     .filter((condition) => !["エントリー必須", "エントリー不要", "クーポン取得必須"]
@@ -1120,7 +1120,7 @@ function renderCard(item, today) {
   }
   if (item.ovss && item.ovss.note) details.appendChild(el("p", null, "お得指数: " + item.ovss.note));
   // タグは特典→条件→注意の流れを切らないよう詳細の末尾に置く。
-  // 対象者・事前手続き・抽選・先着は属性タイルで出ているため
+  // 対象者・エントリー・クーポン・抽選・先着は属性タイルで出ているため
   // 詳細では繰り返さず、性質タグだけ出す。タグはボタンにして
   // 詳細検索のタグ絞り込みと連動させる（押すとそのタグで絞り込む）
   const detailTags = (Array.isArray(item.tags) ? item.tags : [])
