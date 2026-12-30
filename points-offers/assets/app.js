@@ -845,16 +845,24 @@ function renderCard(item, today) {
       if (hasBenefitRecords && !benefitsOnly) {
         entries.forEach((entry, index) => {
           const set = el("div", "benefit-set");
-          const text = el("p", "benefit-set-text");
-          // 複数特典は四角い数字バッジを付け、バナー画像等の番号と
-          // 対応させる（X投稿の1⃣表記に揃える）
+          // 特典ごとの区切りは、📋条件／⚠️注意の見出し（左バー）より
+          // 上位の見出しとして帯状に出す（2026-12-30ユーザー指示。
+          // 条件・注意見出しの階層は下げない）。番号は四角い数字
+          // バッジで、バナー画像等の番号と対応させる（X投稿の1⃣表記）
           if (entries.length > 1) {
-            text.appendChild(el("span", "benefit-number", String(index + 1)));
-            text.appendChild(document.createTextNode(" "));
+            const setHeading = el("p", "benefit-set-heading");
+            setHeading.appendChild(el("span", "benefit-number", String(index + 1)));
+            setHeading.appendChild(el("span", null,
+              entry.label || "特典" + (index + 1)));
+            set.appendChild(setHeading);
           }
-          // 本文冒頭に既にラベル（「被紹介者の特典：」等）がある場合は
-          // label を重ねない（「招待：被紹介者の特典：…」になるため）
-          if (entry.label && !/^[^：]{1,30}：/.test(entry.text)) {
+          const text = el("p", "benefit-set-text");
+          // 複数特典では番号・ラベルは上位見出しに出ているため本文に
+          // 重ねない。単独特典では従来どおり本文冒頭にラベルを出す
+          // （本文冒頭に既にラベル「被紹介者の特典：」等がある場合は
+          // label を重ねない。「招待：被紹介者の特典：…」になるため）
+          if (entries.length === 1 && entry.label &&
+              !/^[^：]{1,30}：/.test(entry.text)) {
             text.appendChild(el("strong", null, entry.label + "："));
           }
           appendBenefitText(text, entry.text);
