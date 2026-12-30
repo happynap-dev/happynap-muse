@@ -146,7 +146,6 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#282020;color:#fdfdfd;paddin
    左バー見出しのまま（区切りは上位の帯見出しで示す） */
 .benefit-set .detail-heading{margin:.7em 0 .2em}
 .detail-updated{color:var(--muted);font-size:.82rem;margin:.6em 0 0;text-align:right}
-.detail-updated-stale{color:#b42318;font-weight:700}
 .details-close{display:block;margin:.5em auto 0;font:inherit;font-weight:700;color:var(--link);background:none;border:none;padding:.45em 1em;cursor:pointer}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0 0}
 .tag{font:inherit;border:1px solid var(--border);border-radius:999px;padding:0 10px;font-size:.8rem;color:var(--muted);background:none;cursor:pointer}

@@ -1103,13 +1103,14 @@ function renderCard(item, today) {
     details.appendChild(tags);
   }
   if (item.updatedAt) {
-    // 最終確認から日が経っている案件は経過日数を併記する。日付だけでは
-    // 条件が変わっていないか読み手が暗算しないと判断できない
+    // 最終確認日は詳細末尾に出す。7日以上経っていれば経過日数も
+    // 併記するが、赤字にはしない（再チェックの仕組みがないため、
+    // 警告表示にしても解消できない。2026-12-30 23:38ユーザー決定。
+    // 初期表示で示す相談もこれで終了）
     const updatedDate = String(item.updatedAt).slice(0, 10);
     const ageDays = -calendarDaysUntil(parseDate(updatedDate), today);
-    const stale = ageDays >= 7;
-    details.appendChild(el("p", "detail-updated" + (stale ? " detail-updated-stale" : ""),
-      "最終確認：" + fmtDate(updatedDate) + (stale ? "（" + ageDays + "日前）" : "")));
+    details.appendChild(el("p", "detail-updated",
+      "最終確認：" + fmtDate(updatedDate) + (ageDays >= 7 ? "（" + ageDays + "日前）" : "")));
   }
   // 詳細が長い案件（楽天市場等は本文約400字）では、閉じるために
   // 上の「詳細」まで戻る必要があるため末尾にも閉じる操作を置く
