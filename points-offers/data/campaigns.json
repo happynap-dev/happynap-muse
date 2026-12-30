@@ -36,6 +36,7 @@
       "comment": "初売りで買う人は買い物前にエントリーを",
       "blogUrl": null,
       "tags": [
+        "既存OK",
         "エントリー必須"
       ],
       "effortMinutes": null,
@@ -82,6 +83,8 @@
       "comment": "Apple製品を買う予定の人向け",
       "blogUrl": null,
       "tags": [
+        "既存OK",
+        "エントリー不要",
         "先着"
       ],
       "effortMinutes": null,
@@ -125,6 +128,7 @@
       "comment": "Androidでデジタルギフトカードを買う人向け",
       "blogUrl": "https://happynap.net/google-play-store-digital-gift-cards-up-to-20-percent-rewards-202612/",
       "tags": [
+        "既存OK",
         "エントリー必須",
         "先着",
         "抽選"
@@ -175,6 +179,7 @@
       "comment": "Appleの初売りと併用できる",
       "blogUrl": null,
       "tags": [
+        "既存OK",
         "エントリー必須",
         "ポイントサイト経由"
       ],
@@ -217,6 +222,8 @@
       "comment": "Google Play残高を買う人向け",
       "blogUrl": null,
       "tags": [
+        "既存OK",
+        "エントリー必須",
         "先着"
       ],
       "effortMinutes": 5,
@@ -261,7 +268,8 @@
       "comment": "メルカリ利用者でメルカード未保有の人向け",
       "blogUrl": null,
       "tags": [
-        "新規向け"
+        "新規向け",
+        "エントリー不要"
       ],
       "effortMinutes": null,
       "ratePercent": null,
@@ -306,8 +314,8 @@
       "comment": "dポイント未連携の人向け",
       "blogUrl": null,
       "tags": [
-        "エントリー必須",
-        "新規向け"
+        "新規向け",
+        "エントリー必須"
       ],
       "effortMinutes": null,
       "ratePercent": 20,
@@ -351,6 +359,7 @@
       "comment": "Amazonで初売りの買い物をする人向け",
       "blogUrl": null,
       "tags": [
+        "既存OK",
         "エントリー必須"
       ],
       "effortMinutes": null,
@@ -393,6 +402,7 @@
       "comment": "Appleの支払いにPayPayを使う人向け",
       "blogUrl": null,
       "tags": [
+        "既存OK",
         "エントリー必須"
       ],
       "effortMinutes": null,
@@ -432,6 +442,7 @@
       "comment": "ビックカメラで買い物する人向け",
       "blogUrl": null,
       "tags": [
+        "既存OK",
         "エントリー必須"
       ],
       "effortMinutes": null,
@@ -477,6 +488,7 @@
       "comment": "セブン-イレブン利用者向け",
       "blogUrl": null,
       "tags": [
+        "既存OK",
         "エントリー必須"
       ],
       "effortMinutes": null,
@@ -517,7 +529,8 @@
       "comment": "秋田市で買い物する人向け",
       "blogUrl": null,
       "tags": [
-        "対象者限定"
+        "対象者限定",
+        "エントリー不要"
       ],
       "effortMinutes": null,
       "ratePercent": 30,
@@ -562,6 +575,7 @@
       "comment": "高輪で買い物する人向け。ルミネ併用可",
       "blogUrl": null,
       "tags": [
+        "既存OK",
         "エントリー必須"
       ],
       "effortMinutes": 5,
@@ -602,7 +616,8 @@
       "comment": "ウエルシア利用者向け",
       "blogUrl": null,
       "tags": [
-        "新規向け"
+        "新規向け",
+        "エントリー不要"
       ],
       "effortMinutes": null,
       "ratePercent": 10,
@@ -644,6 +659,7 @@
       "comment": "普段使いで参加できる抽選。とりあエントリー",
       "blogUrl": null,
       "tags": [
+        "既存OK",
         "エントリー必須",
         "抽選"
       ],
@@ -693,8 +709,8 @@
       "comment": "三菱UFJデビット保有者向け。新規・既存とも対象",
       "blogUrl": null,
       "tags": [
-        "エントリー必須",
         "既存OK",
+        "エントリー必須",
         "現金還元"
       ],
       "effortMinutes": 5,
@@ -855,6 +871,7 @@
       "comment": "モバイルICOCAを使う人向け",
       "blogUrl": "https://happynap.net/wesmo-to-icoca-charge-10-percent-rewards-campaign-202612/",
       "tags": [
+        "新規向け",
         "エントリー不要",
         "チャージ系"
       ],
