@@ -90,6 +90,25 @@ function el(tag, className, text) {
   return node;
 }
 
+/* 詳細の見出しラベル。先頭の絵文字は固定幅のスロットに入れて
+   大きさと位置を揃え、見出しの階層は絵文字でなく文字サイズ・
+   太さ・左のバー・余白で表す（絵文字は種類ごとに描画幅が違い、
+   そのまま置くと見出しの左端とレベル感がばらつくため。
+   2026-12-30ユーザー指示） */
+function headingLabel(text) {
+  const span = el("span", "detail-heading-label");
+  const match = /^(\p{Extended_Pictographic}\uFE0F?)\s*/u.exec(text);
+  if (match) {
+    const emoji = el("span", "heading-emoji", match[1]);
+    emoji.setAttribute("aria-hidden", "true");
+    span.appendChild(emoji);
+    span.appendChild(document.createTextNode(text.slice(match[0].length)));
+  } else {
+    span.textContent = text;
+  }
+  return span;
+}
+
 function isHttps(url) {
   return /^https:\/\//.test(url || "");
 }
@@ -611,13 +630,15 @@ function renderCard(item, today) {
   // 上限・上限到達の支払額は特典の補足なのでラベルを一段落とす
   // 全幅項目を挟むとグリッドが分かれるため、ラベル列幅はカード内で
   // 統一する（分かれたグリッドごとに最長ラベルが違うと値の左端がずれる）
+  // ラベル列幅は見出しの左バー＋絵文字スロット分も含めて見積もる
+  // （絵文字は1文字分でなく固定幅スロット1.25emで描画される）
   const shortLabelEm = Math.max(0, ...rows
     .filter(([term, value]) => value &&
       !(term === "🎁特典" && (String(value).includes("\n") ||
         (Array.isArray(item.benefitLinks) && item.benefitLinks.length > 0) ||
         (Array.isArray(item.benefits) && item.benefits.length > 0))) &&
       String(value).length <= 36)
-    .map(([term]) => [...term].length));
+    .map(([term]) => [...term.replace(/\uFE0F/g, "")].length + 0.8));
   let metaGrid = null;
   let benefitAnchor = null;
   for (const [term, value] of rows) {
@@ -639,8 +660,10 @@ function renderCard(item, today) {
       const wide = el("div", "meta-wide");
       benefitAnchor = wide;
       // 件数を出すと、開いた直後に内訳が何件あるか分かる
-      wide.appendChild(el("span", "meta-wide-label",
+      const benefitHeading = el("span", "meta-wide-label");
+      benefitHeading.appendChild(headingLabel(
         term + (entries.length > 1 ? "（" + entries.length + "件）" : "")));
+      wide.appendChild(benefitHeading);
       if (hasBenefitRecords && !benefitsOnly) {
         entries.forEach((entry, index) => {
           const set = el("div", "benefit-set");
@@ -675,7 +698,9 @@ function renderCard(item, today) {
           }
           const addSetList = (heading, list, headingClass) => {
             if (list.length === 0) return;
-            set.appendChild(el("p", "detail-heading" + (headingClass ? " " + headingClass : ""), heading));
+            const setHeading = el("p", "detail-heading" + (headingClass ? " " + headingClass : ""));
+            setHeading.appendChild(headingLabel(heading));
+            set.appendChild(setHeading);
             const ul = el("ul");
             for (const line of list) {
               const li = el("li");
@@ -738,7 +763,9 @@ function renderCard(item, today) {
     } else if (String(value).length > 36) {
       metaGrid = null;
       const wide = el("p", "meta-wide");
-      wide.appendChild(el("span", "meta-wide-label" + (sub ? " meta-sub" : ""), term));
+      const wideLabel = el("span", "meta-wide-label" + (sub ? " meta-sub" : ""));
+      wideLabel.appendChild(headingLabel(term));
+      wide.appendChild(wideLabel);
       wide.appendChild(document.createTextNode(value));
       details.appendChild(wide);
     } else {
@@ -749,7 +776,9 @@ function renderCard(item, today) {
         }
         details.appendChild(metaGrid);
       }
-      metaGrid.appendChild(el("dt", sub ? "meta-sub" : null, term));
+      const dt = el("dt", sub ? "meta-sub" : null);
+      dt.appendChild(headingLabel(term));
+      metaGrid.appendChild(dt);
       metaGrid.appendChild(el("dd", null, value));
     }
   }
@@ -763,7 +792,9 @@ function renderCard(item, today) {
   }
   const addList = (heading, list, headingClass) => {
     if (!Array.isArray(list) || list.length === 0) return;
-    details.appendChild(el("p", "detail-heading" + (headingClass ? " " + headingClass : ""), heading));
+    const listHeading = el("p", "detail-heading" + (headingClass ? " " + headingClass : ""));
+    listHeading.appendChild(headingLabel(heading));
+    details.appendChild(listHeading);
     const ul = el("ul");
     for (const entry of list) {
       const li = el("li");

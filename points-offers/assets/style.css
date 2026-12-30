@@ -83,16 +83,21 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#282020;color:#fdfdfd;paddin
 .comment{margin:.3em 0;background:var(--chip-bg);border-radius:8px;padding:6px 10px;font-weight:700}
 .summary{margin:.4em 0}
 .metrics{margin:.4em 0;font-weight:700}
-.meta{margin:.4em 0;display:grid;grid-template-columns:max-content 1fr;gap:3px 8px;font-size:.95rem}
-.meta dt{font-weight:700;white-space:nowrap}
+.meta{margin:.4em 0;display:grid;grid-template-columns:max-content 1fr;gap:4px 8px;font-size:.95rem;line-height:1.55}
+/* 詳細の見出し階層（2026-12-30ユーザー指示）: 期間・特典・条件・注意等の
+   見出しは特典リストの番号（四角い数字バッジ）より上位であることが
+   分かるよう、大きめ・太字・左バーで示す。階層表現は絵文字に頼らず、
+   絵文字は固定幅スロットで大きさと位置を揃えるだけにする */
+.meta dt{font-weight:800;white-space:nowrap;border-left:3px solid var(--badge-bg);padding-left:.4em}
 .meta dd{margin:0;min-width:0}
+.heading-emoji{display:inline-block;width:1.15em;margin-right:.1em;text-align:center;font-size:.88em;line-height:1;vertical-align:-.04em}
 /* 長い項目はラベルを上に置いて全幅表示（値列の折り返しを減らす） */
-.meta-wide{margin:.4em 0;font-size:.95rem}
-.meta-wide-label{display:block;font-weight:700}
-.benefit-list{margin:.2em 0;padding-left:0;list-style:none}
+.meta-wide{margin:.6em 0 .4em;font-size:.95rem}
+.meta-wide-label{display:block;font-size:1.02rem;font-weight:800;line-height:1.45;border-left:4px solid var(--badge-bg);padding-left:.45em;margin-bottom:.3em}
+.benefit-list{margin:.2em 0 .2em .55em;padding-left:0;list-style:none;font-size:.95rem}
 .benefit-list li{margin:.15em 0}
 /* 特典番号はX投稿の1⃣表記に合わせた四角い数字バッジ */
-.benefit-number{display:inline-flex;align-items:center;justify-content:center;min-width:1.45em;height:1.45em;padding:0 .15em;background:#0b84c6;color:#fff;font-weight:700;font-size:.92em;line-height:1;border-radius:4px;vertical-align:-.25em}
+.benefit-number{display:inline-flex;align-items:center;justify-content:center;min-width:1.35em;height:1.35em;padding:0 .12em;background:#0b84c6;color:#fff;font-weight:700;font-size:.82em;line-height:1;border-radius:4px;vertical-align:-.18em}
 /* 特典が多い案件は区切り線で項目の切れ目を示す */
 .benefit-list-many li+li{border-top:1px dashed var(--border);padding-top:.35em;margin-top:.35em}
 /* 特典ごとの期限・状態［〜m/d］はピル表示で拾い読みできるようにする */
@@ -111,17 +116,23 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#282020;color:#fdfdfd;paddin
 .small-link-button{display:inline-flex;align-items:center;white-space:nowrap;font-size:.82rem;font-weight:700;line-height:1.4;color:var(--link);background:var(--card);border:1px solid var(--link);border-radius:999px;padding:.38em .9em;margin:.15em 0;vertical-align:middle;text-decoration:none}
 .small-link-button:hover{background:var(--chip-bg);text-decoration:none}
 /* benefit-sets表示: 特典1件ごとのセットを枠で区切る */
-.benefit-set{border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:.5em 0}
-.benefit-set-text{margin:.2em 0}
+.benefit-set{border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:.5em 0 .5em .55em}
+.benefit-set-text{margin:.2em 0;font-size:.95rem}
 .benefit-set-sub{margin:.2em 0;color:var(--muted);font-weight:600;font-size:.92em}
 .benefit-set-links{margin:.4em 0 .2em;display:flex;flex-wrap:wrap;gap:.4em}
 /* 案件URLが無い束ね案件の案内文（ボタンでなく、押すと詳細が開く） */
 .no-official-url{font:inherit;font-weight:700;color:var(--muted);background:none;border:none;padding:.45em 1em;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .extra-links{margin:.6em 0 0;display:flex;flex-wrap:wrap;gap:.4em 1em}
-/* 上限・上限到達の支払額は特典の補足なのでラベルを一段落とす */
+/* 上限・上限到達の支払額は特典の補足なのでラベルを一段落とす
+   （左バーは透明にして見出しとの左端だけ揃える） */
 .meta-sub{color:var(--muted);font-weight:600}
-.detail-heading{font-weight:700;margin:.7em 0 .2em}
-.detail-heading-caution{color:#b42318}
+.meta dt.meta-sub{border-left-color:transparent;font-size:.92em}
+.meta-wide-label.meta-sub{border-left-color:transparent;font-size:.92rem}
+.detail-heading{font-size:1.02rem;font-weight:800;line-height:1.45;border-left:4px solid var(--badge-bg);padding-left:.45em;margin:1em 0 .3em}
+.detail-heading-caution{color:#b42318;border-left-color:#b42318}
+/* 特典セット内の条件・注意は、案件側の見出しより一段下げる */
+.benefit-set .detail-heading{font-size:.94rem;border-left-width:3px;border-left-color:var(--stripe-a);margin:.7em 0 .2em}
+.benefit-set .detail-heading-caution{border-left-color:#e5a49e}
 .detail-updated{color:var(--muted);font-size:.82rem;margin:.6em 0 0;text-align:right}
 .detail-updated-stale{color:#b42318;font-weight:700}
 .details-close{display:block;margin:.5em auto 0;font:inherit;font-weight:700;color:var(--link);background:none;border:none;padding:.45em 1em;cursor:pointer}
@@ -132,7 +143,7 @@ summary{cursor:pointer;color:var(--link);display:flex;align-items:center;justify
 .chevron{display:inline-flex;transition:transform .2s}
 details[open] .chevron{transform:rotate(180deg)}
 summary::-webkit-details-marker{display:none}
-details ul{margin:.4em 0;padding-left:1.4em}
+details ul{margin:.4em 0;padding-left:1.4em;font-size:.95rem}
 /* 条件・注意は1項目が折り返すことが多いため、項目間に間隔を空けて
    折り返し行と次の項目の切れ目を分ける */
 details li+li{margin-top:.3em}
