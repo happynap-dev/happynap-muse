@@ -77,6 +77,11 @@ const PRESETS = [
 
 let config = { ...DEFAULT_CONFIG };
 let allItems = [];
+// 性質タグ（詳細下部に表示し、詳細検索で絞り込める）。
+// 対象者・エントリー・抽選・先着は属性タイル側で出すため含めない。
+// 「期間限定ポイント」は2026-12-30に廃止（付与時期・ポイント
+// 有効期限の専用行で足りるため）
+const NATURE_TAGS = ["チャージ系", "紹介", "コンボ", "ポイントサイト経由", "現金還元"];
 const selectedTags = new Set();
 const selectedPresets = new Set();
 // 詳細の開閉はカードごとに独立させる。絞り込み・並び替えで再描画しても
@@ -835,13 +840,27 @@ function renderCard(item, today) {
   if (item.ovss && item.ovss.note) details.appendChild(el("p", null, "お得指数: " + item.ovss.note));
   // タグは特典→条件→注意の流れを切らないよう詳細の末尾に置く。
   // 対象者・エントリー・抽選・先着は属性タイルで出ているため
-  // 詳細では繰り返さず、性質タグ（期間限定ポイント等）だけ出す
-  const detailTags = (Array.isArray(item.tags) ? item.tags : []).filter((tag) =>
-    !["エントリー必須", "エントリー不要", "新規向け", "既存OK",
-      "対象者限定", "抽選", "先着"].includes(tag));
+  // 詳細では繰り返さず、性質タグだけ出す。タグはボタンにして
+  // 詳細検索のタグ絞り込みと連動させる（押すとそのタグで絞り込む）
+  const detailTags = (Array.isArray(item.tags) ? item.tags : [])
+    .filter((tag) => NATURE_TAGS.includes(tag));
   if (detailTags.length > 0) {
     const tags = el("p", "tags");
-    for (const tag of detailTags) tags.appendChild(el("span", "tag", tag));
+    for (const tag of detailTags) {
+      const btn = el("button", "tag" + (selectedTags.has(tag) ? " selected" : ""), tag);
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", selectedTags.has(tag) ? "true" : "false");
+      btn.title = "タグ「" + tag + "」で絞り込む";
+      btn.addEventListener("click", () => {
+        if (selectedTags.has(tag)) selectedTags.delete(tag);
+        else selectedTags.add(tag);
+        const search = document.querySelector(".detail-search");
+        if (search) search.open = true;
+        buildNatureTagChips();
+        render();
+      });
+      tags.appendChild(btn);
+    }
     details.appendChild(tags);
   }
   if (item.updatedAt) {
@@ -1186,6 +1205,14 @@ function buildControls() {
   }
 
   buildChips("tag-chips", PRESETS, selectedPresets);
+  buildNatureTagChips();
+}
+
+// 詳細検索の性質タグ絞り込み。複数選んだ場合はすべてに当てはまる
+// 案件だけ残す（AND）。詳細下部のタグボタンと同じ selectedTags を使う
+function buildNatureTagChips() {
+  buildChips("nature-tag-chips",
+    NATURE_TAGS.map((tag) => ({ id: tag, label: tag })), selectedTags);
 }
 
 function setupCriteriaPopover() {
