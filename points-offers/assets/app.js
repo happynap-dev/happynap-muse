@@ -3,6 +3,13 @@
    GTM / AdSense を注入し、data/campaigns.json を描画する。
    描画は textContent ベース（XSS回避）、URL は https のみ許可。 */
 
+// 還元率タイルの修飾（相談9）。データ側は固定enumで、表示文言は
+// ページ側で決める（自由文だと headline/特典文と食い違うため）
+const RATE_MODIFIER_LABELS = {
+  "plus": "＋", "max": "最大", "plus-max": "＋最大",
+  "includes-base": "通常還元込み"
+};
+
 const DEFAULT_CONFIG = {
   siteTitle: "コスパ×タイパで選ぶ厳選ポイ活案件",
   siteDescription: "",
@@ -557,7 +564,8 @@ function renderCard(item, today) {
   if (!endedLike && tags.includes("先着")) natureParts.push("先着");
   const nature = natureParts.length > 0 ? natureParts.join("・") : null;
   const tiles = [
-    ["🉐", "還元率", item.ratePercent != null ? item.ratePercent + "%" : null],
+    ["🉐", "還元率", item.ratePercent != null
+        ? (RATE_MODIFIER_LABELS[item.rateModifier] || "") + item.ratePercent + "%" : null],
     ["🎁", tags.includes("抽選") || item.type === "pickup" ? "最大特典（抽選）" : "特典の上限",
       item.maxBenefitYen != null
         ? (tags.includes("抽選") || item.type === "pickup" ? "最大" : "") +
