@@ -89,7 +89,11 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#282020;color:#fdfdfd;paddin
    見出しは特典リストの番号（四角い数字バッジ）より上位であることが
    分かるよう、大きめ・太字・左バーで示す。階層表現は絵文字に頼らず、
    絵文字は固定幅スロットで大きさと位置を揃えるだけにする */
-.meta dt{font-weight:800;white-space:nowrap;border-left:3px solid var(--badge-bg);padding-left:.4em}
+/* 第1段見出しの左バーは経路（グリッドdt／全幅ラベル／条件・注意見出し）に
+   よらず4pxで統一する。グリッドdtだけ3pxだったため期間と特典・条件で
+   太さが違って見えた（2026-12-30ユーザー指摘）。第3段（上限等の補足、
+   特典セット内見出し）の細い・薄いバーは意図した階層差 */
+.meta dt{font-size:1.02rem;font-weight:800;white-space:nowrap;border-left:4px solid var(--badge-bg);padding-left:.45em}
 .meta dd{margin:0;min-width:0}
 .heading-emoji{display:inline-block;width:1.15em;margin-right:.1em;text-align:center;font-size:.88em;line-height:1;vertical-align:-.04em}
 /* 長い項目はラベルを上に置いて全幅表示（値列の折り返しを減らす） */
