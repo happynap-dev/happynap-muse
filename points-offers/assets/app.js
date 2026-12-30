@@ -434,23 +434,57 @@ function renderCard(item, today) {
       // 件数を出すと、開いた直後に内訳が何件あるか分かる
       wide.appendChild(el("span", "meta-wide-label",
         term + "（" + lines.length + "件）"));
-      const ul = el("ul", "benefit-list");
+      // 特典が多い案件（エアウォレット8件等）は項目の切れ目が
+      // 分かりにくいため、区切り線付きのリストにする
+      const ul = el("ul", "benefit-list" + (lines.length >= 5 ? " benefit-list-many" : ""));
       lines.forEach((line, index) => {
         const li = el("li");
         // 「被紹介者の特典：…」のようなラベル部を太字にして、
-        // どの特典の話かを行頭で見分けられるようにする
-        const colon = line.indexOf("：");
-        if (colon > 0 && colon <= 30) {
-          li.appendChild(el("strong", null, line.slice(0, colon + 1)));
-          li.appendChild(document.createTextNode(line.slice(colon + 1)));
-        } else {
-          li.appendChild(document.createTextNode(line));
-        }
-        // 特典ごとの公式URL（benefitLinks、benefitの行と同順）
+        // どの特典の話かを行頭で見分けられるようにする。
+        // 行の途中のラベル（「／紹介者の特典：…」）も同じく太字にする。
+        // ［〜m/d］のような期限・状態はピル表示にして、特典ごとに
+        // 期限が違う束ね案件でも期限だけ拾い読みできるようにする
+        const appendText = (text, isFirst) => {
+          let rest = text;
+          let first = true;
+          while (rest) {
+            const labelRe = isFirst && first
+              ? /^([^：]{1,30}：)/
+              : /(／)([^／：、。]{1,20}：)/;
+            const match = labelRe.exec(rest);
+            if (!match) {
+              li.appendChild(document.createTextNode(rest));
+              break;
+            }
+            if (isFirst && first) {
+              li.appendChild(el("strong", null, match[1]));
+              rest = rest.slice(match[1].length);
+            } else {
+              li.appendChild(document.createTextNode(rest.slice(0, match.index) + match[1]));
+              li.appendChild(el("strong", null, match[2]));
+              rest = rest.slice(match.index + match[0].length);
+            }
+            first = false;
+          }
+        };
+        line.split(/(［[^］]*］)/).forEach((part, partIndex) => {
+          if (!part) return;
+          if (part.startsWith("［")) {
+            li.appendChild(el("span", "benefit-deadline", part));
+          } else {
+            appendText(part, partIndex === 0);
+          }
+        });
+        // 特典ごとの公式URL（benefitLinks、benefitの行と同順）。
+        // ラベルの括弧内（「公式ページ（招待）」等）は行頭の太字ラベルと
+        // 重複するため表示は「公式ページ」に短縮し、全文はaria-labelに残す
         const blink = benefitLinks[index];
         if (blink && isHttps(blink.url)) {
           li.appendChild(document.createTextNode(" "));
-          const a = el("a", "benefit-link", blink.label || "公式ページ");
+          const fullLabel = blink.label || "公式ページ";
+          const shortLabel = fullLabel.replace(/^公式ページ（[^）]*）$/, "公式ページ");
+          const a = el("a", "benefit-link", shortLabel);
+          a.setAttribute("aria-label", fullLabel + "（別タブで開く）");
           a.href = blink.url;
           a.target = "_blank";
           a.rel = "noopener";
