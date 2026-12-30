@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T08:22:37+09:00",
+  "generatedAt": "2026-12-31T08:24:48+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -127,7 +127,7 @@
       "id": "googleplay-digital-gift-20261210",
       "type": "curated",
       "title": "Google Play デジタルギフト 年末年始キャンペーン",
-      "category": "ギフトカード等",
+      "category": "ギフトカード",
       "summary": "Google Playストアでデジタルギフトカードを購入して応募するキャンペーン（早期終了済み）",
       "startAt": "2026-12-10",
       "endAt": "2027-01-05",
@@ -251,7 +251,7 @@
       "id": "googleplay-yahoo-coupon-20261229",
       "type": "curated",
       "title": "【Yahoo!ショッピング】Google Playギフトコードクーポン",
-      "category": "ギフトカード等",
+      "category": "ギフトカード",
       "summary": "Yahoo!ショッピングの認定店でGoogle Playギフトコードが割引になるクーポン",
       "startAt": "2026-12-29",
       "endAt": "2027-01-06",

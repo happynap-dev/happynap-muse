@@ -40,7 +40,7 @@ const SECTIONS = [
 ];
 
 const CATEGORIES = [
-  "決済", "EC", "カード", "銀行・証券", "ギフトカード等",
+  "決済", "EC", "カード", "銀行・証券", "ギフトカード",
   "店舗・外食", "ポイント交換", "ふるさと納税",
   "各種サービス", "その他"
 ];
@@ -51,7 +51,7 @@ const CATEGORY_EMOJI = {
   "EC": "🛒",
   "カード": "💳",
   "銀行・証券": "🏦",
-  "ギフトカード等": "🎁",
+  "ギフトカード": "🎁",
   "店舗・外食": "🍽️",
   "ポイント交換": "🔁",
   "ふるさと納税": "🌾",
@@ -1669,6 +1669,10 @@ async function loadV2Data(dataUrl) {
     // 特典詳細が引けない案件は benefits を付けず、案件側の benefit
     // 文章で表示する（フォールバック）
     if (records.length > 0) item.benefits = records;
+  }
+  // カテゴリ改名（2026-12-31）: 旧名のデータが混ざっても新名で扱う
+  for (const item of items) {
+    if (item.category === "ギフトカード等") item.category = "ギフトカード";
   }
   const generatedValues = [points, benefitsDoc, meta]
     .filter((doc) => doc && doc.generatedAt)
