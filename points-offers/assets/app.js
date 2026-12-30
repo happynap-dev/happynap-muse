@@ -589,7 +589,7 @@ function renderCard(item, today) {
           Number(item.maxBenefitYen).toLocaleString("ja-JP") + "円分" : null],
     ["📅", status === "upcoming" ? "期間" : "期間（終了日）", period],
     ["🎯", "特典の性質", nature],
-    ["✅", "事前手続き", procedure],
+    ["👆", "事前手続き", procedure],
     ["👤", "対象者", audience],
     ["⏱", "作業時間の目安", item.effortMinutes != null ? "約" + item.effortMinutes + "分" : null]
   ].filter((tile) => tile[2]);
@@ -636,7 +636,7 @@ function renderCard(item, today) {
   if (item.pointExpiry) rows.push(["ポイント有効期限", item.pointExpiry]);
   if ((item.entryStartAt || item.entryEndAt) &&
       !(item.entryStartAt === item.startAt && item.entryEndAt === item.endAt)) {
-    rows.splice(1, 0, ["✅エントリー期間",
+    rows.splice(1, 0, ["👆エントリー期間",
       fmtDateRange(item.entryStartAt, item.entryEndAt)]);
   }
   const details = el("details");
@@ -743,7 +743,7 @@ function renderCard(item, today) {
             }
             set.appendChild(ul);
           };
-          addSetList("📋条件", entry.conditions);
+          addSetList("✅条件", entry.conditions);
           // 📌備考（補足）と⚠️注意（落とし穴・警告）は分ける
           // （X投稿案の区分に合わせる。相談11、2026-12-30ユーザー決定）
           addSetList("📌備考", entry.notes);
@@ -852,7 +852,7 @@ function renderCard(item, today) {
   const setsHaveOwn = item.detailMode !== "benefits-only" &&
     Array.isArray(item.benefits) &&
     setEntries.some((entry) => entry.conditions.length > 0 || entry.notes.length > 0 || entry.cautions.length > 0);
-  addList(setsHaveOwn ? "📋共通条件" : "📋条件", conditions);
+  addList(setsHaveOwn ? "✅共通条件" : "✅条件", conditions);
   // 📌備考は補足、⚠️注意は落とし穴・警告（X投稿案の区分に合わせる。
   // 相談11、2026-12-30ユーザー決定）
   addList(setsHaveOwn ? "📌共通の備考" : "📌備考", item.notes);
