@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コスパ×タイパで選ぶ厳選ポイ活案件｜朝から昼寝</title>
+<meta name="description" content="コスパ（金額・還元率）とタイパ（作業時間）で選んだ厳選ポイ活案件を紹介します。公式一次情報で確認した案件のみ掲載し、1日3回更新します。">
+<link rel="canonical" href="https://happynap.net/points-offers-for-time-and-value-picks/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="コスパ×タイパで選ぶ厳選ポイ活案件｜朝から昼寝">
+<meta property="og:description" content="コスパ（金額・還元率）とタイパ（作業時間）で選んだ厳選ポイ活案件を紹介します。公式一次情報で確認した案件のみ掲載。">
+<meta property="og:url" content="https://happynap.net/points-offers-for-time-and-value-picks/">
+<meta property="og:image" content="https://happynap.net/points-offers-for-time-and-value-picks/images/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css?v=20261230-165202">
+</head>
+<body>
+<header class="site-header">
+  <p class="site-kicker"><a target="_blank" rel="noopener" id="blog-link" href="https://happynap.net/">朝から昼寝 ―ITと家計と日常のブログ―</a></p>
+  <h1 id="site-title" class="visually-hidden">コスパ×タイパで選ぶ厳選ポイ活案件</h1>
+  <p class="header-image"><img src="images/header.jpg" alt="コスパ×タイパで選ぶ厳選ポイ活案件" width="1700" height="340"></p>
+  <details class="ad-disclosure">
+    <summary>ⓘ当サイトには広告を含みます。広告でなく単なる紹介等の場合もあります。</summary>
+    <div class="ad-disclosure-body">
+      <p>当サイトでは、<a href="https://happynap.net/ads" target="_blank" rel="noopener">広告掲載ポリシー</a>に沿って広告を掲載しています。<br>
+      <span class="ad-disclosure-note">※広告でなく、単に商品やサービスを自主的に紹介しているだけという場合もあります。</span></p>
+      <p>その中でも &quot;オススメ&quot; として紹介している商品やサービスは、個人的にそう思えたものだけです。</p>
+      <p>共感、興味をもっていただけるものがあればご利用ください。</p>
+    </div>
+  </details>
+  <p id="site-description" class="site-description"></p>
+  <p class="intro-links">
+    <span class="criteria-wrap">
+      <button type="button" id="criteria-button" class="criteria-button" aria-expanded="false" aria-describedby="criteria-popover">選ぶ基準の目安 ⓘ</button>
+      <span id="criteria-popover" class="criteria-popover" role="tooltip" hidden>
+        <strong>選ぶ基準の目安</strong>
+        <span>次のいずれかに当てはまる案件を中心に選んでいます（特典は円相当を含む）。</span>
+        <span>・作業1時間以内で数千P（円相当）</span>
+        <span>・作業1時間以上でも1万P（円相当）以上</span>
+        <span>・数分で数百P（円相当）</span>
+        <span>・還元率10%以上、または数%でも実用的</span>
+        <span>・楽しい、または便利</span>
+        <span>抽選型は「とりあエントリー当たればラッキー🎯」として別枠で紹介します。自治体の還元・商品券は「自治体キャンペーンまとめ」に集約します。開始から日が経った案件や終了間近の案件は優先度を下げます。</span>
+      </span>
+    </span>
+    <a id="regular-offers-link" href="https://happynap.net/regular-points-offers-list/" target="_blank" rel="noopener">定番系／常設系の案件</a>
+    <a id="past-offers-link" href="https://happynap.net/points-offers-for-time-and-value-picks-2026b/" target="_blank" rel="noopener">過去の案件</a>
+  </p>
+  <p class="updated">データ更新：<time id="generated-at">読み込み中…</time></p>
+  <p id="stale-warning" class="stale-warning" hidden>更新が止まっている可能性があります。掲載内容が古い場合があるため、公式ページで最新条件をご確認ください。</p>
+</header>
+
+<main>
+  <section class="controls" aria-label="絞り込み">
+    <label>検索 <input id="search" type="search" placeholder="サービス名・キーワード"></label>
+    <label>並び順
+      <select id="sort">
+        <option value="deadline">締切が近い順</option>
+        <option value="newest">新着順</option>
+        <option value="start">開始日順</option>
+        <option value="ovss">お得指数順</option>
+      </select>
+    </label>
+    <label class="checkbox"><input id="show-ended" type="checkbox"> 終了済みも表示</label>
+    <div class="chip-row" role="group" aria-label="カテゴリで絞り込み">
+      <span class="chip-label">カテゴリ</span>
+      <span id="category-chips"></span>
+    </div>
+    <div class="chip-row" role="group" aria-label="コスパ×タイパで絞り込み">
+      <span class="chip-label">コスパ×タイパ</span>
+      <span id="preset-chips"></span>
+    </div>
+    <div class="chip-row" role="group" aria-label="タグで絞り込み">
+      <span class="chip-label">タグ</span>
+      <span id="tag-chips"></span>
+    </div>
+  </section>
+
+  <p id="status" class="status" role="status">読み込み中…</p>
+  <div id="sections"></div>
+</main>
+
+<footer class="site-footer">
+  <p id="disclaimer"></p>
+  <p><a target="_blank" rel="noopener" id="blog-link-footer" href="https://happynap.net/">ブログトップ</a> ／ <a target="_blank" rel="noopener" id="x-link" href="https://x.com/happynapx" rel="noopener">X（@happynapx）</a></p>
+</footer>
+
+<script src="assets/app.js?v=20261230-165202" defer></script>
+</body>
+</html>

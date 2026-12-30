@@ -1,0 +1,679 @@
+"use strict";
+/* コスパ×タイパで選ぶ厳選ポイ活案件: config.json を読み、設定に応じて
+   GTM / AdSense を注入し、data/campaigns.json を描画する。
+   描画は textContent ベース（XSS回避）、URL は https のみ許可。 */
+
+const DEFAULT_CONFIG = {
+  siteTitle: "コスパ×タイパで選ぶ厳選ポイ活案件",
+  siteDescription: "",
+  dataUrl: "data/campaigns.json",
+  gtm: { enabled: false, container_id: "" },
+  adsense: { enabled: false, client_id: "" },
+  moneytizer: { enabled: false, site_id: "", format_id: "", slot_id: "" },
+  blogUrl: "https://happynap.net/",
+  blogName: "朝から昼寝",
+  xUrl: "https://x.com/happynapx",
+  regularOffersUrl: "https://happynap.net/regular-points-offers-list/",
+  pastOffersUrl: "https://happynap.net/points-offers-for-time-and-value-picks-2026b/",
+  disclaimer: "",
+  staleWarningHours: 36,
+  // 関連案件カードに載せるトップページへのリンク（config.jsonで上書き可）
+  topLinks: {
+    amazon: { label: "Amazonトップ", url: "https://www.amazon.co.jp/" },
+    rakuten: { label: "楽天市場トップ", url: "https://www.rakuten.co.jp/" },
+    yahooShopping: { label: "Yahoo!ショッピングトップ", url: "https://shopping.yahoo.co.jp/" }
+  }
+};
+
+const SECTIONS = [
+  { type: "curated", title: "厳選キャンペーン" },
+  { type: "pickup", title: "とりあエントリー当たればラッキー🎯" },
+  { type: "municipality", title: "自治体キャンペーンまとめ" }
+];
+
+const CATEGORIES = [
+  "決済", "EC", "カード", "銀行・証券", "ギフトカード・POSA",
+  "店舗・外食", "ポイント交換・増量", "ふるさと納税",
+  "サブスク・サービス", "その他"
+];
+const MUNICIPALITY_VALUE = "__municipality__";
+
+const CATEGORY_EMOJI = {
+  "決済": "📱",
+  "EC": "🛒",
+  "カード": "💳",
+  "銀行・証券": "🏦",
+  "ギフトカード・POSA": "🎁",
+  "店舗・外食": "🍽️",
+  "ポイント交換・増量": "🔁",
+  "ふるさと納税": "🌾",
+  "サブスク・サービス": "🎬",
+  "その他": "📌"
+};
+
+const PRESETS = [
+  {
+    id: "quick",
+    label: "数分で数百P",
+    test: (item) => item.effortMinutes != null && item.effortMinutes <= 10 &&
+      item.maxBenefitYen != null && item.maxBenefitYen >= 300
+  },
+  {
+    id: "rate10",
+    label: "還元率10%以上",
+    test: (item) => item.ratePercent != null && item.ratePercent >= 10
+  },
+  {
+    id: "cap10000",
+    label: "上限1万円以上",
+    test: (item) => item.maxBenefitYen != null && item.maxBenefitYen >= 10000
+  }
+];
+
+let config = { ...DEFAULT_CONFIG };
+let allItems = [];
+const selectedTags = new Set();
+const selectedPresets = new Set();
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+function isHttps(url) {
+  return /^https:\/\//.test(url || "");
+}
+
+function injectGtm(containerId) {
+  if (!/^GTM-[A-Z0-9]+$/i.test(containerId || "")) return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(containerId);
+  document.head.appendChild(script);
+}
+
+function injectAdsense(client, autoAds) {
+  if (!autoAds || !/^ca-pub-\d+$/.test(client || "")) return;
+  const script = document.createElement("script");
+  script.async = true;
+  script.crossOrigin = "anonymous";
+  script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(client);
+  document.head.appendChild(script);
+  window.adsbygoogle = window.adsbygoogle || [];
+  window.adsbygoogle.push({ google_ad_client: client, enable_page_level_ads: true });
+}
+
+function injectMoneytizer(moneytizer) {
+  /* The Moneytizer（DOUBLE SKYRAIL専用）: 広告フォーマットごとにタグの
+     書き方が違うため、この組み立ては DOUBLE SKYRAIL 形式に限る。
+     他フォーマットを使う場合はコード側の追加対応が必要。
+     config.json の構造化フィールドから組み立てる。
+     生コードは config に書かない（エスケープ・注入回避）。
+     {"moneytizer":{"enabled":true,"site_id":"126461","format_id":"4","slot_id":"26324"}} */
+  if (!moneytizer || typeof moneytizer !== "object" || !moneytizer.enabled) return;
+  const siteId = String(moneytizer.site_id || "");
+  const formatId = String(moneytizer.format_id || "");
+  const slotId = String(moneytizer.slot_id || "");
+  if (!/^\d+$/.test(siteId) || !/^\d+$/.test(formatId)) return;
+  if (slotId && /^\d+$/.test(slotId)) {
+    const style = document.createElement("style");
+    style.textContent = "@media (min-width: 1024px) { #sas_" + slotId +
+      " { position: fixed; right: 0px; top: 90px; z-index: 99999999; } }";
+    document.head.appendChild(style);
+  }
+  const div = document.createElement("div");
+  div.id = siteId + "-" + formatId;
+  const gen = document.createElement("script");
+  gen.src = "https://ads.themoneytizer.com/s/gen.js?type=" + encodeURIComponent(formatId);
+  const request = document.createElement("script");
+  request.src = "https://ads.themoneytizer.com/s/requestform.js?siteId=" +
+    encodeURIComponent(siteId) + "&formatId=" + encodeURIComponent(formatId);
+  div.appendChild(gen);
+  div.appendChild(request);
+  document.body.appendChild(div);
+}
+
+
+function injectLinkSwitch(vcPidValue) {
+  /* バリューコマース LinkSwitch: vc_pidはデータ生成時に環境変数から
+     データJSONへ埋め込む（config.jsonには書かない）。 */
+  const vcPid = String(vcPidValue || "");
+  if (!/^\d+$/.test(vcPid)) return;
+  window.vc_pid = vcPid;
+  const script = document.createElement("script");
+  script.src = "https://aml.valuecommerce.com/vcdal.js";
+  script.async = true;
+  document.body.appendChild(script);
+}
+
+function parseDate(value) {
+  if (!value) return null;
+  const d = new Date(value + "T00:00:00+09:00");
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function fmtDate(value) {
+  const d = parseDate(value);
+  if (!d) return "未定";
+  return d.toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric" });
+}
+
+function fmtGeneratedAt(value) {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return "不明";
+  const parts = new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hour12: false
+  }).formatToParts(d);
+  const get = (type) => parts.find((p) => p.type === type).value;
+  return get("year") + "-" + get("month") + "-" + get("day") + " " +
+    get("hour") + ":" + get("minute") + " JST";
+}
+
+function statusOf(item, today) {
+  const start = parseDate(item.startAt);
+  const end = parseDate(item.endAt);
+  if (end && today > new Date(end.getTime() + 24 * 3600 * 1000 - 1)) return "ended";
+  if (start && today < start) return "upcoming";
+  if (end && (end - today) / 86400000 <= 3) return "endingSoon";
+  return "active";
+}
+
+function badge(text, urgent) {
+  return el("span", urgent ? "badge urgent" : "badge", text);
+}
+
+function renderBanner(item) {
+  const banner = el("div", "banner");
+  banner.appendChild(el("span", "banner-category-label", item.category));
+  if (item.image && (isHttps(item.image.url) || /^images\/[a-z0-9][a-z0-9-]*\.webp$/.test(item.image.url))) {
+    const img = el("img", "banner-img");
+    img.src = item.image.url;
+    img.alt = item.image.alt || "";
+    img.loading = "lazy";
+    banner.appendChild(img);
+    if (item.sourceName) {
+      banner.appendChild(el("span", "banner-credit", "出典：" + item.sourceName));
+    }
+  } else {
+    banner.classList.add("banner-placeholder");
+    banner.appendChild(el("span", "banner-emoji", CATEGORY_EMOJI[item.category] || "📌"));
+    banner.appendChild(el("span", "banner-category", item.category));
+    if (item.sourceName) banner.appendChild(el("span", "banner-source", item.sourceName));
+  }
+  return banner;
+}
+
+function renderCard(item, today) {
+  const status = statusOf(item, today);
+  const card = el("article", status === "ended" ? "card ended" : "card");
+  card.id = item.id;
+  card.appendChild(renderBanner(item));
+
+  const badges = el("p", "badges");
+  const entryStart = parseDate(item.entryStartAt);
+  const entryEnd = parseDate(item.entryEndAt);
+  const startD = parseDate(item.startAt);
+  if (item.statusOverride === "cancelled") {
+    badges.appendChild(badge("中止", true));
+  } else if (status === "upcoming") {
+    const d = entryStart || startD;
+    badges.appendChild(badge(d ? (d.getMonth() + 1) + "/" + d.getDate() + "開始" : "開始前"));
+  } else if (status === "endingSoon") {
+    badges.appendChild(badge("終了間近", true));
+  } else if (status === "ended") {
+    badges.appendChild(badge("終了"));
+  } else if (entryEnd && today > new Date(entryEnd.getTime() + 24 * 3600 * 1000 - 1)) {
+    badges.appendChild(badge("エントリー終了"));
+  } else if (entryStart && entryEnd && today >= entryStart) {
+    badges.appendChild(badge("エントリー受付中"));
+  }
+  if (item.type === "pickup" || (Array.isArray(item.tags) && item.tags.includes("抽選"))) {
+    badges.appendChild(badge("抽選"));
+  }
+  if (item.ovss && typeof item.ovss.score === "number") {
+    badges.appendChild(badge("お得指数 " + item.ovss.score));
+  }
+  if (badges.childNodes.length > 0) card.appendChild(badges);
+
+  card.appendChild(el("h3", null, item.title));
+  if (item.headline) {
+    const headline = el("p", "headline");
+    headline.appendChild(el("mark", null, item.headline));
+    card.appendChild(headline);
+  }
+
+  // 属性タイル: アイコン＋値。意味はホバー（title）とタップ／クリックで表示
+  const tags = Array.isArray(item.tags) ? item.tags : [];
+  const audience = tags.includes("新規向け") ? "新規向け"
+    : tags.includes("対象者限定") ? "対象者限定"
+    : tags.includes("既存OK") ? "既存OK" : null;
+  const entry = tags.includes("エントリー必須") ? "要エントリー"
+    : tags.includes("エントリー不要") ? "エントリー不要"
+    : item.entryEndAt ? "要エントリー" : null;
+  const endDate = parseDate(item.endAt);
+  const daysLeft = endDate ? Math.round((endDate - today) / 86400000) : null;
+  const period = fmtDate(item.endAt) + "まで" +
+    (daysLeft != null && daysLeft >= 0 ? "（あと" + daysLeft + "日）" : "");
+  const tiles = [
+    ["🉐", "還元率", item.ratePercent != null ? item.ratePercent + "%" : null],
+    ["🎁", "特典の上限", item.maxBenefitYen != null
+      ? Number(item.maxBenefitYen).toLocaleString("ja-JP") + "円相当" : null],
+    ["⏱", "作業時間の目安", item.effortMinutes != null ? "約" + item.effortMinutes + "分" : null],
+    ["📅", "期間（終了日）", period],
+    ["✅", "エントリー", entry],
+    ["👤", "対象者", audience]
+  ].filter((tile) => tile[2]);
+  if (tiles.length > 0) {
+    const grid = el("div", "attr-grid");
+    for (const [icon, label, value] of tiles) {
+      const tile = el("button", "attr-tile");
+      tile.type = "button";
+      tile.title = label;
+      tile.setAttribute("aria-label", label + ": " + value);
+      tile.appendChild(el("span", "attr-icon", icon));
+      tile.appendChild(el("span", "attr-label", label));
+      tile.appendChild(el("span", "attr-value", value));
+      tile.addEventListener("click", () => tile.classList.toggle("show-label"));
+      grid.appendChild(tile);
+    }
+    card.appendChild(grid);
+  }
+
+  const meta = el("dl", "meta"); // 詳細折りたたみ内へ入れる
+  const rows = [
+    ["期間", fmtDate(item.startAt) + "〜" + fmtDate(item.endAt)],
+    ["特典", item.benefit],
+    ["上限", item.cap]
+  ];
+  if (item.efficientSpend) rows.push(["最大効率", item.efficientSpend]);
+  for (const [term, value] of rows) {
+    if (!value) continue;
+    meta.appendChild(el("dt", null, term));
+    meta.appendChild(el("dd", null, value));
+  }
+  const details = el("details");
+  const summaryEl = el("summary", "details-summary");
+  summaryEl.appendChild(document.createTextNode("詳細"));
+  const chevron = el("span", "chevron");
+  chevron.setAttribute("aria-hidden", "true");
+  chevron.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>';
+  summaryEl.appendChild(chevron);
+  details.appendChild(summaryEl);
+  if (item.comment) details.appendChild(el("p", "comment", item.comment));
+  if (item.summary) details.appendChild(el("p", "summary", item.summary));
+  details.appendChild(meta);
+  if (Array.isArray(item.tags) && item.tags.length > 0) {
+    const tags = el("p", "tags");
+    for (const tag of item.tags) tags.appendChild(el("span", "tag", tag));
+    details.appendChild(tags);
+  }
+  const addList = (heading, list) => {
+    if (!Array.isArray(list) || list.length === 0) return;
+    details.appendChild(el("p", null, heading));
+    const ul = el("ul");
+    for (const entry of list) ul.appendChild(el("li", null, String(entry)));
+    details.appendChild(ul);
+  };
+  addList("✅条件", item.conditions);
+  addList("⚠️注意", item.cautions);
+  if (item.ovss && item.ovss.note) details.appendChild(el("p", null, "お得指数: " + item.ovss.note));
+  card.appendChild(details);
+
+  const links = el("p", "card-links");
+  if (isHttps(item.officialUrl)) {
+    const a = el("a", "cta-button");
+    const host0 = (() => { try { return new URL(item.officialUrl).hostname; } catch (e) { return ""; } })();
+    const brand = host0.endsWith("amazon.co.jp") ? ["brand-amazon", "a"]
+      : host0.endsWith("rakuten.co.jp") ? ["brand-rakuten", "R"]
+      : host0.endsWith("shopping.yahoo.co.jp") ? ["brand-yahoo", "Y!"] : null;
+    if (brand) {
+      const icon = el("span", "brand-icon " + brand[0]);
+      icon.setAttribute("aria-hidden", "true");
+      if (brand[0] === "brand-amazon") {
+        icon.innerHTML = '<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">'
+          + '<text x="13" y="16" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Arial, sans-serif">a</text>'
+          + '<path d="M5 19.5 Q13 23.5 20.5 19" fill="none" stroke="#ff9900" stroke-width="2" stroke-linecap="round"/>'
+          + '<path d="M18.6 17.6 L21 18.8 L19.7 21" fill="none" stroke="#ff9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+          + '</svg>';
+      } else if (brand[0] === "brand-rakuten") {
+        icon.innerHTML = '<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">'
+          + '<text x="13" y="17" text-anchor="middle" font-size="16" font-weight="800" fill="#bf0000" font-family="Arial, sans-serif">R</text>'
+          + '<path d="M6 20.5 H20" stroke="#bf0000" stroke-width="2" stroke-linecap="round"/>'
+          + '</svg>';
+      } else {
+        icon.textContent = brand[1];
+      }
+      a.appendChild(icon);
+    }
+    a.appendChild(document.createTextNode("キャンペーンページ（" + (item.sourceName || "公式") + "）"));
+    a.href = isHttps(item.affiliateUrl) ? item.affiliateUrl : item.officialUrl;
+    a.target = "_blank";
+    a.rel = "noopener sponsored";
+    links.appendChild(a);
+  }
+  if (isHttps(item.blogUrl)) {
+    const a = el("a", null, "解説記事");
+    a.href = item.blogUrl;
+    a.target = "_blank";
+    a.rel = "noopener";
+    links.appendChild(a);
+  }
+  // Amazon / 楽天 / Yahoo!ショッピング関連案件にはトップページへのリンクも載せる
+  const host = (() => { try { return new URL(item.officialUrl).hostname; } catch (e) { return ""; } })();
+  const topKey = host.endsWith("amazon.co.jp") ? "amazon"
+    : host.endsWith("rakuten.co.jp") ? "rakuten"
+    : host.endsWith("shopping.yahoo.co.jp") ? "yahooShopping" : null;
+  const top = topKey && config.topLinks ? config.topLinks[topKey] : null;
+  if (top && isHttps(top.url)) {
+    const a = el("a", "cta-button");
+    const brand2 = topKey === "amazon" ? ["brand-amazon", "a"]
+      : topKey === "rakuten" ? ["brand-rakuten", "R"] : ["brand-yahoo", "Y!"];
+    const icon2 = el("span", "brand-icon " + brand2[0]);
+    icon2.setAttribute("aria-hidden", "true");
+    if (brand2[0] === "brand-amazon") {
+      icon2.innerHTML = '<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">'
+        + '<text x="13" y="16" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Arial, sans-serif">a</text>'
+        + '<path d="M5 19.5 Q13 23.5 20.5 19" fill="none" stroke="#ff9900" stroke-width="2" stroke-linecap="round"/>'
+        + '<path d="M18.6 17.6 L21 18.8 L19.7 21" fill="none" stroke="#ff9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+        + '</svg>';
+    } else if (brand2[0] === "brand-rakuten") {
+      icon2.innerHTML = '<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">'
+        + '<text x="13" y="17" text-anchor="middle" font-size="16" font-weight="800" fill="#bf0000" font-family="Arial, sans-serif">R</text>'
+        + '<path d="M6 20.5 H20" stroke="#bf0000" stroke-width="2" stroke-linecap="round"/>'
+        + '</svg>';
+    } else {
+      icon2.textContent = brand2[1];
+    }
+    a.appendChild(icon2);
+    a.appendChild(document.createTextNode(top.label || "トップページ"));
+    a.href = top.url;
+    a.target = "_blank";
+    a.rel = "noopener sponsored";
+    links.appendChild(a);
+  }
+  if (links.childNodes.length > 0) card.appendChild(links);
+
+  // シェア: Web Share API（対応端末）＋ X / LINE / リンクコピー
+  const shareRow = el("p", "share-row");
+  const pageUrl = location.origin + location.pathname + "#" + item.id;
+  const shareText = item.title + (item.headline ? "｜" + item.headline : "");
+  const ICONS = {
+    x: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg>',
+    line: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 5.7 2 10.2c0 4 3.5 7.4 8.2 8.1.3.1.8.2.9.5.1.3.1.7 0 1l-.1 1c0 .3-.2 1 .9.6 1.1-.5 5.9-3.5 8-6 .8-.9 1.1-1.9 1.1-3.2C21 5.7 16.5 2 12 2z"/></svg>',
+    link: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
+    share: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg>',
+    check: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>'
+  };
+  const mkShare = (icon, label, href) => {
+    const a = el("a", "share-btn");
+    a.innerHTML = ICONS[icon] + '<span class="share-tip">' + label + "</span>";
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.setAttribute("aria-label", label);
+    return a;
+  };
+  shareRow.appendChild(mkShare("x", "Xでシェア",
+    "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText) +
+    "&url=" + encodeURIComponent(pageUrl)));
+  shareRow.appendChild(mkShare("line", "LINEでシェア",
+    "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(pageUrl)));
+  const copyBtn = el("button", "share-btn");
+  copyBtn.type = "button";
+  copyBtn.innerHTML = ICONS.link + '<span class="share-tip">リンクをコピー</span>';
+  copyBtn.setAttribute("aria-label", "リンクをコピー");
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(pageUrl);
+      copyBtn.innerHTML = ICONS.check + '<span class="share-tip">コピーしました</span>';
+    } catch (e) {
+      copyBtn.innerHTML = ICONS.link + '<span class="share-tip">コピーできませんでした</span>';
+    }
+    setTimeout(() => {
+      copyBtn.innerHTML = ICONS.link + '<span class="share-tip">リンクをコピー</span>';
+    }, 2000);
+  });
+  shareRow.appendChild(copyBtn);
+  if (navigator.share) {
+    const nativeBtn = el("button", "share-btn");
+    nativeBtn.type = "button";
+    nativeBtn.innerHTML = ICONS.share + '<span class="share-tip">その他でシェア</span>';
+    nativeBtn.setAttribute("aria-label", "その他でシェア");
+    nativeBtn.addEventListener("click", () => {
+      navigator.share({ title: item.title, text: shareText, url: pageUrl }).catch(() => {});
+    });
+    shareRow.appendChild(nativeBtn);
+  }
+  card.appendChild(shareRow);
+  return card;
+}
+
+function currentFilters() {
+  return {
+    query: document.getElementById("search").value.trim().toLowerCase(),
+    category: selectedCategory,
+    sort: document.getElementById("sort").value,
+    showEnded: document.getElementById("show-ended").checked
+  };
+}
+
+function sortItems(items, sort) {
+  const byDate = (key, fallback) => (a, b) => {
+    const da = parseDate(a[key]) || fallback;
+    const db = parseDate(b[key]) || fallback;
+    return da - db;
+  };
+  const far = new Date("2999-01-01T00:00:00+09:00");
+  if (sort === "deadline") items.sort(byDate("endAt", far));
+  else if (sort === "start") items.sort(byDate("startAt", far));
+  else if (sort === "newest") items.sort((a, b) => new Date(b.firstReportedAt) - new Date(a.firstReportedAt));
+  else if (sort === "ovss") items.sort((a, b) => ((b.ovss && b.ovss.score) || -Infinity) - ((a.ovss && a.ovss.score) || -Infinity));
+  return items;
+}
+
+function matchesFilters(item, filters, today) {
+  if (!filters.showEnded && statusOf(item, today) === "ended") return false;
+  if (filters.category === MUNICIPALITY_VALUE) {
+    if (item.type !== "municipality") return false;
+  } else if (filters.category && item.category !== filters.category) {
+    return false;
+  }
+  for (const tag of selectedTags) {
+    if (!Array.isArray(item.tags) || !item.tags.includes(tag)) return false;
+  }
+  for (const preset of PRESETS) {
+    if (selectedPresets.has(preset.id) && !preset.test(item)) return false;
+  }
+  if (filters.query) {
+    const haystack = [
+      item.title, item.category, item.summary, item.benefit, item.sourceName,
+      item.headline, item.comment,
+      Array.isArray(item.tags) ? item.tags.join(" ") : ""
+    ].join(" ").toLowerCase();
+    if (!haystack.includes(filters.query)) return false;
+  }
+  return true;
+}
+
+function render() {
+  const filters = currentFilters();
+  const today = new Date();
+  const container = document.getElementById("sections");
+  container.textContent = "";
+  let shown = 0;
+
+  for (const section of SECTIONS) {
+    const items = sortItems(
+      allItems.filter((item) => item.type === section.type && matchesFilters(item, filters, today)),
+      filters.sort
+    );
+    if (items.length === 0) continue;
+    container.appendChild(el("h2", null, section.title + "（" + items.length + "件）"));
+    const grid = el("div", "card-grid");
+    for (const item of items) {
+      grid.appendChild(renderCard(item, today));
+      shown += 1;
+    }
+    container.appendChild(grid);
+  }
+  document.getElementById("status").textContent =
+    shown === 0 ? "条件に合うキャンペーンはありません。" : shown + "件を表示中";
+}
+
+function buildChips(containerId, entries, selected) {
+  const container = document.getElementById(containerId);
+  container.textContent = "";
+  for (const entry of entries) {
+    const chip = el("button", "chip", entry.label);
+    chip.type = "button";
+    chip.setAttribute("aria-pressed", selected.has(entry.id) ? "true" : "false");
+    if (selected.has(entry.id)) chip.classList.add("selected");
+    chip.addEventListener("click", () => {
+      if (selected.has(entry.id)) selected.delete(entry.id);
+      else selected.add(entry.id);
+      chip.classList.toggle("selected", selected.has(entry.id));
+      chip.setAttribute("aria-pressed", selected.has(entry.id) ? "true" : "false");
+      render();
+    });
+    container.appendChild(chip);
+  }
+}
+
+let selectedCategory = "";
+function buildControls() {
+  const counts = {};
+  for (const item of allItems) {
+    const key = item.type === "municipality" ? MUNICIPALITY_VALUE : item.category;
+    counts[key] = (counts[key] || 0) + 1;
+  }
+  const container = document.getElementById("category-chips");
+  const entries = [{ id: "", label: "すべて" }]
+    .concat(CATEGORIES.map((cat) => ({ id: cat, label: cat })))
+    .concat([{ id: MUNICIPALITY_VALUE, label: "自治体" }]);
+  for (const entry of entries) {
+    const count = entry.id === "" ? allItems.length : (counts[entry.id] || 0);
+    const chip = el("button", "chip" + (count === 0 ? " chip-zero" : ""), entry.label + "（" + count + "）");
+    chip.type = "button";
+    chip.disabled = count === 0;
+    chip.setAttribute("aria-pressed", selectedCategory === entry.id ? "true" : "false");
+    if (selectedCategory === entry.id) chip.classList.add("selected");
+    chip.addEventListener("click", () => {
+      selectedCategory = entry.id;
+      for (const c of container.children) {
+        c.classList.remove("selected");
+        c.setAttribute("aria-pressed", "false");
+      }
+      chip.classList.add("selected");
+      chip.setAttribute("aria-pressed", "true");
+      render();
+    });
+    container.appendChild(chip);
+  }
+
+  buildChips("preset-chips", PRESETS, selectedPresets);
+  const tagSet = new Set();
+  for (const item of allItems) {
+    if (Array.isArray(item.tags)) for (const tag of item.tags) tagSet.add(tag);
+  }
+  buildChips(
+    "tag-chips",
+    ["新規向け","既存OK","対象者限定","エントリー必須","エントリー不要","先着","抽選","チャージ系","紹介","コンボ","ポイントサイト経由","期間限定ポイント","現金還元"].filter((tag) => tagSet.has(tag)).map((tag) => ({ id: tag, label: tag })),
+    selectedTags
+  );
+}
+
+function setupCriteriaPopover() {
+  const button = document.getElementById("criteria-button");
+  const popover = document.getElementById("criteria-popover");
+  if (!button || !popover) return;
+  const setOpen = (open) => {
+    popover.hidden = !open;
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  button.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setOpen(popover.hidden);
+  });
+  button.addEventListener("mouseenter", () => setOpen(true));
+  button.addEventListener("focus", () => setOpen(true));
+  popover.addEventListener("mouseenter", () => setOpen(true));
+  document.addEventListener("click", (event) => {
+    if (!popover.hidden && !popover.contains(event.target) && event.target !== button) {
+      setOpen(false);
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
+}
+
+async function fetchJson(url) {
+  const res = await fetch(url, { cache: "no-cache" });
+  if (!res.ok) throw new Error(url + ": HTTP " + res.status);
+  return res.json();
+}
+
+async function init() {
+  try {
+    config = { ...DEFAULT_CONFIG, ...(await fetchJson("config.json")) };
+  } catch (e) {
+    /* config が読めなくても既定値で表示する */
+  }
+  /* config.json の GTM / AdSense は NYAN 等の他コンテンツと同じ入れ子形式のみ:
+     {"gtm":{"enabled":true,"container_id":"GTM-..."},
+      "adsense":{"enabled":true,"client_id":"ca-pub-..."}}
+     adsense.enabled=true は自動広告ONとして扱う。 */
+  const gtm = (config.gtm && typeof config.gtm === "object") ? config.gtm : {};
+  const adsense = (config.adsense && typeof config.adsense === "object") ? config.adsense : {};
+  injectGtm(gtm.enabled ? gtm.container_id : "");
+  injectAdsense(adsense.enabled ? adsense.client_id : "", !!adsense.enabled);
+  injectMoneytizer(config.moneytizer);
+
+  document.title = config.siteTitle + "｜朝から昼寝";
+  document.getElementById("site-title").textContent = config.siteTitle;
+  document.getElementById("site-description").textContent = config.siteDescription || "";
+  document.getElementById("disclaimer").textContent = config.disclaimer || "";
+  const blogLink = document.getElementById("blog-link");
+  blogLink.href = config.blogUrl;
+  blogLink.textContent = config.blogName;
+  document.getElementById("blog-link-footer").href = config.blogUrl;
+  document.getElementById("x-link").href = config.xUrl;
+  const regularLink = document.getElementById("regular-offers-link");
+  if (isHttps(config.regularOffersUrl)) regularLink.href = config.regularOffersUrl;
+  else regularLink.hidden = true;
+  const pastLink = document.getElementById("past-offers-link");
+  if (isHttps(config.pastOffersUrl)) pastLink.href = config.pastOffersUrl;
+  else pastLink.hidden = true;
+  setupCriteriaPopover();
+
+  try {
+    const data = await fetchJson(config.dataUrl);
+    allItems = Array.isArray(data.items) ? data.items : [];
+    document.getElementById("generated-at").textContent = fmtGeneratedAt(data.generatedAt);
+    const generated = new Date(data.generatedAt);
+    const staleHours = Number(config.staleWarningHours) || 36;
+    if (!Number.isNaN(generated.getTime()) && Date.now() - generated.getTime() > staleHours * 3600000) {
+      document.getElementById("stale-warning").hidden = false;
+    }
+    buildControls();
+    render();
+    injectLinkSwitch(data.linkswitchVcPid);
+  } catch (e) {
+    document.getElementById("status").textContent =
+      "データを読み込めませんでした。時間をおいて再読み込みしてください。";
+    document.getElementById("generated-at").textContent = "取得失敗";
+  }
+
+  for (const id of ["search", "sort", "show-ended"]) {
+    document.getElementById(id).addEventListener("input", render);
+    document.getElementById(id).addEventListener("change", render);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", init);
