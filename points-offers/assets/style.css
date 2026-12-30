@@ -106,8 +106,10 @@ details ul{margin:.4em 0;padding-left:1.4em}
 .header-image{position:relative;margin:0.5rem auto;text-align:center;max-width:848px}
 .header-image img{max-width:848px;width:100%;height:auto;border-radius:8px}
 
-.attr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:.6em auto;justify-content:center}
-.attr-tile{width:100%;box-sizing:border-box;position:relative;font:inherit;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--fg)}
+/* タイル数が3の倍数でない案件でも最終行に空きを作らず、
+   パネルを常に長方形にする（最終行のタイルが横に伸びる） */
+.attr-grid{display:flex;flex-wrap:wrap;gap:6px;margin:.6em auto;justify-content:center}
+.attr-tile{flex:1 1 30%;box-sizing:border-box;position:relative;font:inherit;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--fg)}
 .attr-icon{font-size:1.15rem;line-height:1.2}
 .attr-label{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#282020;color:#fdfdfd;font-size:.75rem;line-height:1.4;padding:3px 10px;border-radius:6px;white-space:nowrap;z-index:5;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .attr-tile:hover .attr-label,.attr-tile:focus-visible .attr-label,.attr-tile.show-label .attr-label{display:block}

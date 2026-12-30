@@ -298,16 +298,18 @@ function renderCard(item, today) {
     ? fmtDateShort(item.startAt, today) + "〜" + fmtDateShort(item.endAt, today)
     : fmtDateShort(item.endAt, today) + "まで" +
       (daysLeft != null && daysLeft >= 0 ? "（あと" + daysLeft + "日）" : "");
+  // 読み順は「いくら・還元率・上限」→「期限」→「エントリー・対象者」。
+  // 作業時間は補助情報なので最後に置く（期間を1行目に残すため）
   const tiles = [
     ["🉐", "還元率", item.ratePercent != null ? item.ratePercent + "%" : null],
     ["🎁", tags.includes("抽選") || item.type === "pickup" ? "最大特典（抽選）" : "特典の上限",
       item.maxBenefitYen != null
         ? (tags.includes("抽選") || item.type === "pickup" ? "最大" : "") +
           Number(item.maxBenefitYen).toLocaleString("ja-JP") + "円分" : null],
-    ["⏱", "作業時間の目安", item.effortMinutes != null ? "約" + item.effortMinutes + "分" : null],
     ["📅", status === "upcoming" ? "期間" : "期間（終了日）", period],
     ["✅", "エントリー", entry],
-    ["👤", "対象者", audience]
+    ["👤", "対象者", audience],
+    ["⏱", "作業時間の目安", item.effortMinutes != null ? "約" + item.effortMinutes + "分" : null]
   ].filter((tile) => tile[2]);
   if (tiles.length > 0) {
     const grid = el("div", "attr-grid");
@@ -328,9 +330,13 @@ function renderCard(item, today) {
   const meta = el("dl", "meta"); // 詳細折りたたみ内へ入れる
   const rows = [
     ["📅期間", fmtDate(item.startAt) + "〜" + fmtDate(item.endAt)],
-    ["🎁特典", item.benefit],
-    ["上限", item.cap]
+    ["🎁特典", item.benefit]
   ];
+  // 上限が特典文にそのまま含まれる案件（Apple・メルカード等）は
+  // 隣接行で同じ数字を繰り返さない
+  if (item.cap && !(item.benefit && item.benefit.includes(item.cap))) {
+    rows.push(["上限", item.cap]);
+  }
   if (item.efficientSpend) rows.push(["上限到達の支払額", item.efficientSpend]);
   if ((item.entryStartAt || item.entryEndAt) &&
       !(item.entryStartAt === item.startAt && item.entryEndAt === item.endAt)) {
