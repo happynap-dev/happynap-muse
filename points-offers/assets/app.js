@@ -1570,6 +1570,10 @@ async function fetchJson(url) {
 // v2ファイルを読むため、サーバ側 config.json の変更なしで切替できる。
 // benefits.json / combos.json / meta.json が読めなくても案件だけは出す
 // （pull途中の混在や一部欠落で真っ白にしない）
+// コンボは2種類（2026-12-31ユーザー決定）: 特典詳細コンボは案件側
+// isBenefitDetailCombo フラグ＋referencedBenefitIds.includeInTotal で
+// 表し表示は案件側で完結する。combos.json は複数案件を組み合わせる
+// ポイ活案件コンボ（将来拡張）用で、現時点では生成日時の照合だけに使う
 function dataBaseDir(dataUrl) {
   const url = String(dataUrl || "data/points-offers.json");
   if (url.endsWith("/")) return url;
