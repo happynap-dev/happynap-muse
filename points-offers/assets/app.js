@@ -1232,7 +1232,7 @@ function renderCard(item, today) {
       } else if (brand[0] === "brand-rakuten") {
         icon.innerHTML = '<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">'
           + '<text x="13" y="17" text-anchor="middle" font-size="16" font-weight="800" fill="#bf0000" font-family="Arial, sans-serif">R</text>'
-          + '<path d="M6 20.5 H20" stroke="#bf0000" stroke-width="2" stroke-linecap="round"/>'
+          + '<path d="M3.5 20.2 L22.5 20.2 L6 23.2 Z" fill="#bf0000"/>'
           + '</svg>';
       } else {
         icon.textContent = brand[1];
@@ -1282,7 +1282,7 @@ function renderCard(item, today) {
     } else if (brand2[0] === "brand-rakuten") {
       icon2.innerHTML = '<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">'
         + '<text x="13" y="17" text-anchor="middle" font-size="16" font-weight="800" fill="#bf0000" font-family="Arial, sans-serif">R</text>'
-        + '<path d="M6 20.5 H20" stroke="#bf0000" stroke-width="2" stroke-linecap="round"/>'
+        + '<path d="M3.5 20.2 L22.5 20.2 L6 23.2 Z" fill="#bf0000"/>'
         + '</svg>';
     } else {
       icon2.textContent = brand2[1];
