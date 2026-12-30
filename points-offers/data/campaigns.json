@@ -539,7 +539,8 @@
       "benefits": null,
       "relatedLinks": null,
       "payoutTiming": "キャンペーン分は2027年3月末頃",
-      "pointExpiry": null
+      "pointExpiry": null,
+      "benefitCount": 1
     },
     {
       "id": "akita-city-cashless-20270104",
@@ -558,6 +559,7 @@
         1,
         2
       ],
+      "benefitCount": 5,
       "efficientSpend": "各決済20,000円支払いで上限到達",
       "conditions": [
         "秋田市内の対象店舗で対象決済を利用"

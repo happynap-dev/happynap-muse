@@ -381,8 +381,12 @@ function renderBanner(item) {
   const labels = el("span", "banner-labels");
   labels.appendChild(el("span", "banner-category-label", (CATEGORY_EMOJI[item.category] || "📌") + " " + item.category));
   // 複数特典の件数はタイトルに入れず、カテゴリラベルの下の
-  // ラベルで出す（1件の案件には出さない。2026-12-30変更）
-  const benefitCount = benefitEntries(item).length;
+  // ラベルで出す（1件の案件には出さない。2026-12-30変更）。
+  // 件数は実数で数える：benefits[] があればその件数、無ければ
+  // benefit の行数。ただし行のまとめ書きで実数とずれる案件
+  // （秋田市は2行書きだが5決済で特典5件。2026-12-30ユーザー決定）は
+  // benefitCount で実数を指定する
+  const benefitCount = displayedBenefitCount(item);
   if (benefitCount > 1) {
     labels.appendChild(el("span", "banner-benefit-count-label", "特典" + benefitCount + "件"));
   }
@@ -419,6 +423,15 @@ function smallLinkButton(label, url, ariaLabel) {
 
 // 特典レコードの一覧に正規化する。benefits[] があればそれを使い、
 // 無ければ従来形式（benefit の行＋benefitLinks）から組み立てる
+// 「特典○件」の件数（実数）。benefitCount 指定が最優先、次に
+// benefits[] の件数、無ければ benefit の行数
+function displayedBenefitCount(item) {
+  if (Number.isInteger(item.benefitCount) && item.benefitCount >= 1) {
+    return item.benefitCount;
+  }
+  return benefitEntries(item).length;
+}
+
 function benefitEntries(item) {
   if (Array.isArray(item.benefits) && item.benefits.length > 0) {
     return item.benefits.map((entry) => ({
@@ -831,8 +844,9 @@ function renderCard(item, today) {
       benefitAnchor = wide;
       // 件数を出すと、開いた直後に内訳が何件あるか分かる
       const benefitHeading = el("span", "meta-wide-label");
+      const shownCount = displayedBenefitCount(item);
       benefitHeading.appendChild(headingLabel(
-        term + (entries.length > 1 ? "（" + entries.length + "件）" : "")));
+        term + (shownCount > 1 ? "（" + shownCount + "件）" : "")));
       wide.appendChild(benefitHeading);
       // 合計上限を訴求している案件は、内訳を読む前に合計が分かるよう
       // 特典リストの1⃣より上に置く（相談16）
