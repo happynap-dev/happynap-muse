@@ -62,7 +62,9 @@ const CATEGORY_EMOJI = {
   "その他": "📌"
 };
 
-const PRESETS = [
+// ポイ活案件のタイプ（2026-12-31ユーザー決定）。数値から自動判定する
+// 4種で、データには保存しない。絞り込みは詳細検索の中に置く
+const TYPES = [
   {
     id: "quick",
     label: "数分で数百P",
@@ -88,14 +90,14 @@ const PRESETS = [
 
 let config = { ...DEFAULT_CONFIG };
 let allItems = [];
-// 性質タグ（詳細下部に表示し、詳細検索で絞り込める）。
+// タグ（詳細下部に表示し、詳細検索で絞り込める）。
 // 対象者・事前手続き（エントリー・クーポン取得）・抽選・先着は
 // 属性タイル側で出すため含めない。
 // 「期間限定ポイント」は2026-12-30に廃止（付与時期・ポイント
 // 有効期限の専用行で足りるため）
-const NATURE_TAGS = ["チャージ系", "紹介", "コンボ", "ポイントサイト経由", "現金還元"];
+const TAGS = ["チャージ系", "紹介", "コンボ", "ポイントサイト経由", "現金還元"];
 const selectedTags = new Set();
-const selectedPresets = new Set();
+const selectedTypes = new Set();
 // 詳細の開閉はカードごとに独立させる。絞り込み・並び替えで再描画しても
 // 開いていた詳細が閉じないよう、開いている案件IDを保持する
 const openDetailIds = new Set();
@@ -1138,10 +1140,10 @@ function renderCard(item, today) {
   if (item.ovss && item.ovss.note) details.appendChild(el("p", null, "お得指数: " + item.ovss.note));
   // タグは特典→条件→注意の流れを切らないよう詳細の末尾に置く。
   // 対象者・エントリー・クーポン・抽選・先着は属性タイルで出ているため
-  // 詳細では繰り返さず、性質タグだけ出す。タグはボタンにして
+  // 詳細では繰り返さず、タグだけ出す。タグはボタンにして
   // 詳細検索のタグ絞り込みと連動させる（押すとそのタグで絞り込む）
   const detailTags = (Array.isArray(item.tags) ? item.tags : [])
-    .filter((tag) => NATURE_TAGS.includes(tag));
+    .filter((tag) => TAGS.includes(tag));
   if (detailTags.length > 0) {
     const tags = el("p", "tags");
     for (const tag of detailTags) {
@@ -1156,7 +1158,7 @@ function renderCard(item, today) {
         else selectedTags.add(tag);
         const search = document.querySelector(".detail-search");
         if (search) search.open = true;
-        buildNatureTagChips();
+        buildTagChips();
         render();
       });
       tags.appendChild(btn);
@@ -1423,8 +1425,8 @@ function matchesFilters(item, filters, today) {
     const days = calendarDaysUntil(parseDate(item.endAt), today);
     if (days == null || days < 0 || days > Number(filters.deadline)) return false;
   }
-  if (selectedPresets.size > 0 &&
-      !PRESETS.some((preset) => selectedPresets.has(preset.id) && preset.test(item))) return false;
+  if (selectedTypes.size > 0 &&
+      !TYPES.some((type) => selectedTypes.has(type.id) && type.test(item))) return false;
   if (filters.query) {
     const haystack = [
       item.title, item.category, item.summary, item.benefit, item.sourceName,
@@ -1447,7 +1449,7 @@ function render() {
   // カテゴリタイルの件数は検索・絞り込み状態に応じた表示件数に
   // 合わせる（2026-12-30 23:37ユーザー決定）。初期表示は終了扱いを
   // 除いた件数、「終了済みも表示」ON時は終了扱い込み、詳細検索・
-  // 数値タグ等の絞り込み中はその状態で表示される件数にする
+  // タイプ等の絞り込み中はその状態で表示される件数にする
   updateCategoryCounts(filters, today);
   const container = document.getElementById("sections");
   container.textContent = "";
@@ -1495,7 +1497,7 @@ const categoryTiles = new Map();
 // カテゴリタイルの件数は、そのタイルを選んだときに現在の検索・
 // 絞り込み状態（カテゴリ選択自体は除く）で表示される件数にする
 // （2026-12-30 23:37ユーザー決定）。終了扱いの表示有無・詳細検索・
-// 数値タグ・性質タグ・文字列検索のすべてに追随する
+// タイプ・タグ・文字列検索のすべてに追随する
 function updateCategoryCounts(filters, today) {
   for (const [id, tile] of categoryTiles) {
     const count = allItems.filter((item) => isDisplayedOnThisPage(item) &&
@@ -1536,15 +1538,15 @@ function buildControls() {
     container.appendChild(chip);
   }
 
-  buildChips("tag-chips", PRESETS, selectedPresets);
-  buildNatureTagChips();
+  buildChips("type-chips", TYPES, selectedTypes);
+  buildTagChips();
 }
 
-// 詳細検索の性質タグ絞り込み。複数選んだ場合はすべてに当てはまる
+// 詳細検索のタグ絞り込み。複数選んだ場合はすべてに当てはまる
 // 案件だけ残す（AND）。詳細下部のタグボタンと同じ selectedTags を使う
-function buildNatureTagChips() {
-  buildChips("nature-tag-chips",
-    NATURE_TAGS.map((tag) => ({ id: tag, label: tag })), selectedTags);
+function buildTagChips() {
+  buildChips("tag-chips",
+    TAGS.map((tag) => ({ id: tag, label: tag })), selectedTags);
 }
 
 function setupCriteriaPopover() {
