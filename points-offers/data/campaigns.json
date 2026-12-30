@@ -98,7 +98,7 @@
     {
       "id": "googleplay-digital-gift-20261210",
       "type": "curated",
-      "title": "Google Play デジタルギフト 年末年始キャンペーン（最大20％分プレゼント）",
+      "title": "Google Play デジタルギフト 年末年始キャンペーン",
       "category": "ギフトカード等",
       "summary": "Google Playストアでデジタルギフトカードを購入して応募するキャンペーン（早期終了済み）",
       "startAt": "2026-12-10",
@@ -150,7 +150,7 @@
     {
       "id": "rakuten-rebates-apple-2027",
       "type": "curated",
-      "title": "【Appleの初売り 2027】Apple Gift Card & 楽天ポイント還元（楽天リーベイツ）",
+      "title": "【楽天リーベイツ】Appleの初売り",
       "category": "EC",
       "summary": "楽天リーベイツ経由のApple製品購入で楽天ポイントが還元されるキャンペーン",
       "startAt": "2027-01-02",
@@ -193,7 +193,7 @@
     {
       "id": "googleplay-yahoo-coupon-20261229",
       "type": "curated",
-      "title": "Google Play ギフトコード 10%OFFクーポン（Yahoo!ショッピング）",
+      "title": "【Yahoo!ショッピング】Google Playギフトコードクーポン",
       "category": "ギフトカード等",
       "summary": "Yahoo!ショッピングの認定店でGoogle Playギフトコードが割引になるクーポン",
       "startAt": "2026-12-29",
@@ -369,7 +369,7 @@
     {
       "id": "appstore-paypay-20261228",
       "type": "curated",
-      "title": "App Store冬の感謝祭 ポイントバックキャンペーン（PayPay）",
+      "title": "【PayPay】App Store冬の感謝祭 ポイントバック",
       "category": "決済",
       "summary": "Appleの支払いをPayPayで行うとポイントが還元されるキャンペーン",
       "startAt": "2026-12-28",
@@ -455,7 +455,7 @@
     {
       "id": "seven-vpoint-friday-20261225",
       "type": "curated",
-      "title": "Vポイントを使って最大20%戻ってくる！金曜日はセブン‐イレブンでおトク！",
+      "title": "【セブン‐イレブン】金曜日のVポイント還元",
       "category": "店舗・外食",
       "summary": "対象の金曜日にセブン-イレブンでVポイントPayのタッチ決済をするとポイントが戻ってくるキャンペーン",
       "startAt": "2026-12-25",
@@ -668,7 +668,7 @@
     {
       "id": "mufg-debit-applepay-20261221",
       "type": "curated",
-      "title": "【三菱ＵＦＪデビット】Apple Payご利用で50％キャッシュバック！",
+      "title": "【三菱ＵＦＪデビット】Apple Payキャッシュバック",
       "category": "カード",
       "summary": "三菱UFJデビットのApple Pay利用で現金キャッシュバックが受けられるキャンペーン",
       "startAt": "2026-12-21",
@@ -827,7 +827,7 @@
     {
       "id": "wesmo-icoca-charge-20261201",
       "type": "curated",
-      "title": "Wesmo!オンラインカード スタートキャンペーン（モバイルICOCAチャージ10％還元）",
+      "title": "【Wesmo!】モバイルICOCAチャージ還元キャンペーン",
       "category": "決済",
       "summary": "Wesmo!オンラインカードからモバイルICOCAへチャージするとWESTERポイントが還元されるキャンペーン",
       "startAt": "2026-12-01",

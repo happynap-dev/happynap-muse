@@ -479,12 +479,14 @@ function renderCard(item, today) {
   }
   if (badges.childNodes.length > 0) card.appendChild(badges);
 
-  card.appendChild(el("h3", null, item.title));
+  // headline（数値強調）をタイトルより上に置く（2026-12-30ユーザー決定。
+  // 特典の大きさが先に目に入る順序にする）
   if (item.headline) {
     const headline = el("p", "headline");
     headline.appendChild(el("mark", null, item.headline));
     card.appendChild(headline);
   }
+  card.appendChild(el("h3", null, item.title));
 
   // 属性タイル: アイコン＋値。意味はホバー（title）とタップ／クリックで表示
   const tags = Array.isArray(item.tags) ? item.tags : [];
