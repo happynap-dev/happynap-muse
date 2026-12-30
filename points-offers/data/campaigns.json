@@ -230,7 +230,8 @@
       "blogUrl": null,
       "tags": [
         "既存OK",
-        "エントリー必須",
+        "エントリー不要",
+        "クーポン取得必須",
         "先着"
       ],
       "effortMinutes": 5,
@@ -415,7 +416,8 @@
       "blogUrl": null,
       "tags": [
         "既存OK",
-        "エントリー必須"
+        "エントリー不要",
+        "クーポン取得必須"
       ],
       "effortMinutes": null,
       "ratePercent": null,
