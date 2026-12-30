@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T08:45:26+09:00",
+  "generatedAt": "2026-12-31T08:56:01+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -718,17 +718,17 @@
       "rateModifier": "max",
       "maxBenefitYen": 30000,
       "image": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
       "detailMode": null,
       "isBenefitDetailCombo": false,
       "relatedLinks": null,
+      "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": "秋田市内の対象店舗で支払う人（市内在住問わず）",
       "payoutTiming": null,
       "pointExpiry": null,
-      "additionalLinks": null,
-      "benefitLinks": null,
-      "statusOverride": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443935",
