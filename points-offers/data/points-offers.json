@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T08:24:48+09:00",
+  "generatedAt": "2026-12-31T08:28:01+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -666,7 +666,7 @@
     },
     {
       "id": "akita-city-cashless-20270104",
-      "type": "municipality",
+      "type": "curated",
       "title": "秋田市キャッシュレス決済ポイント還元（5決済・最大30％）",
       "category": "決済",
       "summary": "秋田市内の対象店舗でキャッシュレス決済を利用するとポイントが還元されるキャンペーン",

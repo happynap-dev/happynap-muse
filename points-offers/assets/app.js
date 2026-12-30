@@ -33,10 +33,11 @@ const DEFAULT_CONFIG = {
   }
 };
 
+// 自治体案件も通常の厳選キャンペーンとして扱う（2026-12-31ユーザー
+// 決定。旧「自治体キャンペーンまとめ」セクションは廃止）
 const SECTIONS = [
   { type: "curated", title: "厳選キャンペーン" },
-  { type: "pickup", title: "とりあエントリー当たればラッキー🎯" },
-  { type: "municipality", title: "自治体キャンペーンまとめ" }
+  { type: "pickup", title: "とりあエントリー当たればラッキー🎯" }
 ];
 
 const CATEGORIES = [
@@ -44,7 +45,6 @@ const CATEGORIES = [
   "店舗・外食", "ポイント交換", "ふるさと納税",
   "各種サービス", "その他"
 ];
-const MUNICIPALITY_VALUE = "__municipality__";
 
 const CATEGORY_EMOJI = {
   "決済": "📱",
@@ -1399,9 +1399,7 @@ function sortItems(items, sort) {
 
 function matchesFilters(item, filters, today) {
   if (!filters.showEnded && isEndedLike(item, today)) return false;
-  if (filters.category === MUNICIPALITY_VALUE) {
-    if (item.type !== "municipality") return false;
-  } else if (filters.category && item.category !== filters.category) {
+  if (filters.category && item.category !== filters.category) {
     return false;
   }
   for (const tag of selectedTags) {
@@ -1509,11 +1507,10 @@ function updateCategoryCounts(filters, today) {
 function buildControls() {
   const container = document.getElementById("category-chips");
   const entries = [{ id: "", label: "すべて" }]
-    .concat(CATEGORIES.map((cat) => ({ id: cat, label: cat })))
-    .concat([{ id: MUNICIPALITY_VALUE, label: "自治体" }]);
+    .concat(CATEGORIES.map((cat) => ({ id: cat, label: cat })));
   for (const entry of entries) {
     const chip = el("button", "category-tile");
-    const emoji = entry.id === "" ? "📋" : entry.id === MUNICIPALITY_VALUE ? "🗾" : (CATEGORY_EMOJI[entry.id] || "📌");
+    const emoji = entry.id === "" ? "📋" : (CATEGORY_EMOJI[entry.id] || "📌");
     const iconCol = el("span", "category-tile-icon");
     iconCol.appendChild(el("span", "category-tile-emoji", emoji));
     const countEl = el("span", "category-tile-count", "0");

@@ -93,8 +93,9 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#282020;color:#fdfdfd;paddin
    よらず4pxで統一する。グリッドdtだけ3pxだったため期間と特典・条件で
    太さが違って見えた（2026-12-30ユーザー指摘）。第3段（上限等の補足）の
    細い・薄いバーは意図した階層差。特典セットの区切りは左バーより
-   上位の帯見出し（.benefit-set-heading）で示し、セット内の条件・
-   注意見出しは下げない（2026-12-30ユーザー指示） */
+   上位の枠見出し（.benefit-set-heading）で示し、セット内の条件・
+   注意見出しは下げない（2026-12-30ユーザー指示、枠形式は
+   2026-12-31ユーザー指示で濃茶帯から変更） */
 .meta dt{font-size:1.02rem;font-weight:800;white-space:nowrap;border-left:4px solid var(--badge-bg);padding-left:.45em}
 .meta dd{margin:0;min-width:0}
 .heading-emoji{display:inline-block;width:1.15em;margin-right:.1em;text-align:center;font-size:.88em;line-height:1;vertical-align:-.04em}
@@ -123,11 +124,12 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#282020;color:#fdfdfd;paddin
 .small-link-button{display:inline-flex;align-items:center;white-space:nowrap;font-size:.82rem;font-weight:700;line-height:1.4;color:var(--link);background:var(--card);border:1px solid var(--link);border-radius:999px;padding:.38em .9em;margin:.15em 0;vertical-align:middle;text-decoration:none}
 .small-link-button:hover{background:var(--chip-bg);text-decoration:none}
 /* benefit-sets表示: 特典1件ごとのセットを枠で区切る。区切り見出しは
-   📋条件／⚠️注意の左バー見出しより上位として、濃茶の帯＋白文字で
-   目立たせる（2026-12-30ユーザー指示。条件・注意見出しは下げない） */
+   📋条件／⚠️注意の左バー見出しより上位として、塗りつぶし無しの
+   太い枠＋本文色の文字で示す（2026-12-31ユーザー指示。旧・濃茶の
+   帯＋白文字は廃止。条件・注意見出しは下げない） */
 .benefit-set{border:1px solid var(--border);border-radius:8px;padding:0 12px 8px;margin:.5em 0 .5em .55em;overflow:hidden}
 .benefit-set:not(:has(>.benefit-set-heading)){padding-top:8px}
-.benefit-set-heading{display:flex;align-items:center;gap:.5em;margin:0 -12px 8px;padding:6px 12px;background:var(--badge-bg);color:var(--badge-fg);font-size:1.08rem;font-weight:800;line-height:1.45}
+.benefit-set-heading{display:flex;align-items:center;gap:.5em;margin:10px 0 8px;padding:5px 10px;background:transparent;color:var(--fg);border:2px solid var(--badge-bg);border-radius:6px;font-size:1.08rem;font-weight:800;line-height:1.45}
 .benefit-set-heading .benefit-number{font-size:.85em}
 .benefit-set-text{margin:.2em 0;font-size:.95rem}
 .benefit-set-sub{margin:.2em 0;color:var(--muted);font-weight:600;font-size:.92em}
@@ -143,7 +145,7 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#282020;color:#fdfdfd;paddin
 .detail-heading{font-size:1.02rem;font-weight:800;line-height:1.45;border-left:4px solid var(--badge-bg);padding-left:.45em;margin:1em 0 .3em}
 .detail-heading-caution{color:#b42318;border-left-color:#b42318}
 /* 特典セット内の条件・注意見出しは階層を下げず、案件側と同じ
-   左バー見出しのまま（区切りは上位の帯見出しで示す） */
+   左バー見出しのまま（区切りは上位の枠見出しで示す） */
 .benefit-set .detail-heading{margin:.7em 0 .2em}
 .detail-updated{color:var(--muted);font-size:.82rem;margin:.6em 0 0;text-align:right}
 .details-close{display:block;margin:.5em auto 0;font:inherit;font-weight:700;color:var(--link);background:none;border:none;padding:.45em 1em;cursor:pointer}
