@@ -508,9 +508,8 @@ function matchesFilters(item, filters, today) {
     const end = parseDate(item.endAt);
     if (!end || (end - today) / 86400000 > Number(filters.deadline) || end < today) return false;
   }
-  for (const preset of PRESETS) {
-    if (selectedPresets.has(preset.id) && !preset.test(item)) return false;
-  }
+  if (selectedPresets.size > 0 &&
+      !PRESETS.some((preset) => selectedPresets.has(preset.id) && preset.test(item))) return false;
   if (filters.query) {
     const haystack = [
       item.title, item.category, item.summary, item.benefit, item.sourceName,
