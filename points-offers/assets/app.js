@@ -191,7 +191,7 @@ function fmtDateRange(startValue, endValue) {
   return fmtDate(startValue) + "〜" + endText;
 }
 
-// バッジのm/dも日付文字列から取る（Dateのローカル時刻getterだと
+// m/dは日付文字列から取る（Dateのローカル時刻getterだと
 // 日本より西のタイムゾーンで前日表示になる。期間タイルと同じ理由）
 function fmtMonthDay(value) {
   const parts = dateParts(value);
@@ -452,9 +452,9 @@ function renderCard(item, today) {
   } else if (item.statusOverride === "ended-early") {
     badges.appendChild(badge("早期終了", true));
   } else if (status === "upcoming") {
-    // 開始バッジは利用期間の開始日。エントリー開始日を出すと
-    // 過去の日付が「開始」と表示され、もう始まったように読める
-    badges.appendChild(badge(item.startAt ? fmtMonthDay(item.startAt) + "開始" : "開始前"));
+    // 日付バッジ（「○/○開始」等）は期間タイルと重複するため出さない
+    // （2026-12-30ユーザー決定）。バッジは状態だけに絞る
+    badges.appendChild(badge("開始前"));
     if (entryStart && today >= entryStart &&
         (!entryEnd || today <= new Date(entryEnd.getTime() + 24 * 3600 * 1000 - 1))) {
       badges.appendChild(badge("エントリー受付中"));
@@ -469,13 +469,10 @@ function renderCard(item, today) {
   // 開催中案件の「エントリー受付中」は属性タイル「要エントリー」と
   // 重複し、期限も示さないため出さない。開始前案件で先にエントリー
   // できる場合（上の upcoming 分岐）だけ意味がある
-  // エントリー開始がまだ先の案件は、タイル「要エントリー」だけだと
-  // 今すぐできると読めるため開始日をバッジで知らせる
-  if (entryStart && today < entryStart && !endedLike) {
-    badges.appendChild(badge("エントリーは" + fmtMonthDay(item.entryStartAt) + "から"));
-  }
-  // エントリー期限が期間終了より早い案件は、期限を初期表示で知らせる
-  // （例: 事前エントリー型。期間タイルだけでは見落とす）
+  // エントリー開始日の日付はバッジでなく属性タイル側に出す
+  // （下の entry 値。日付バッジ廃止、2026-12-30ユーザー決定）。
+  // ただし「エントリーは○/○まで」は注意喚起としてバッジに残す
+  // （同日ユーザー訂正。期間タイルだけでは期限を見落とすため）
   const endD = parseDate(item.endAt);
   const entryEnded = entryEnd && today > new Date(entryEnd.getTime() + 24 * 3600 * 1000 - 1);
   if (entryEnd && status !== "ended" && !item.statusOverride) {
@@ -516,7 +513,12 @@ function renderCard(item, today) {
   // エントリーが終わった後もタイルが「要エントリー」のままだと
   // バッジ「エントリー終了」と矛盾する（事前エントリー型で顕在化）
   const entryRequired = tags.includes("エントリー必須") || item.entryEndAt;
+  // エントリー開始がまだ先の案件は、タイル「要エントリー」だけだと
+  // 今すぐできると読めるため開始日をタイルに出す（日付バッジ廃止）。
+  // エントリー期限は注意喚起バッジ側で出すためタイルには添えない
   const entry = entryRequired && (endedLike || entryEnded) ? "エントリー終了"
+    : entryStart && today < entryStart && (entryRequired || item.entryStartAt)
+      ? fmtMonthDay(item.entryStartAt) + "からエントリー"
     : tags.includes("エントリー必須") ? "要エントリー"
     : tags.includes("エントリー不要") ? "エントリー不要"
     : item.entryEndAt ? "要エントリー" : null;
