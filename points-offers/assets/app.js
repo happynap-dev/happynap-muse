@@ -188,6 +188,13 @@ function fmtDateRange(startValue, endValue) {
   return fmtDate(startValue) + "〜" + endText;
 }
 
+// バッジのm/dも日付文字列から取る（Dateのローカル時刻getterだと
+// 日本より西のタイムゾーンで前日表示になる。期間タイルと同じ理由）
+function fmtMonthDay(value) {
+  const parts = dateParts(value);
+  return parts ? parts.month + "/" + parts.day : "";
+}
+
 function fmtDateShort(value, today) {
   const parts = dateParts(value);
   const d = parseDate(value);
@@ -269,13 +276,12 @@ function renderCard(item, today) {
   const badges = el("p", "badges");
   const entryStart = parseDate(item.entryStartAt);
   const entryEnd = parseDate(item.entryEndAt);
-  const startD = parseDate(item.startAt);
   if (item.statusOverride === "cancelled") {
     badges.appendChild(badge("中止", true));
   } else if (status === "upcoming") {
     // 開始バッジは利用期間の開始日。エントリー開始日を出すと
     // 過去の日付が「開始」と表示され、もう始まったように読める
-    badges.appendChild(badge(startD ? (startD.getMonth() + 1) + "/" + startD.getDate() + "開始" : "開始前"));
+    badges.appendChild(badge(item.startAt ? fmtMonthDay(item.startAt) + "開始" : "開始前"));
     if (entryStart && today >= entryStart &&
         (!entryEnd || today <= new Date(entryEnd.getTime() + 24 * 3600 * 1000 - 1))) {
       badges.appendChild(badge("エントリー受付中"));
@@ -299,7 +305,7 @@ function renderCard(item, today) {
     } else if (!entryEnded && endD && entryEnd < endD) {
       const urgent = calendarDaysUntil(entryEnd, today) <= 3;
       badges.appendChild(badge(
-        "エントリーは" + (entryEnd.getMonth() + 1) + "/" + entryEnd.getDate() + "まで", urgent));
+        "エントリーは" + fmtMonthDay(item.entryEndAt) + "まで", urgent));
     }
   }
   if (item.type === "pickup" || (Array.isArray(item.tags) && item.tags.includes("抽選"))) {
@@ -403,9 +409,9 @@ function renderCard(item, today) {
   details.appendChild(meta);
   // 概要文は期間・特典・上限の後。前に置くと数字の繰り返しが先に来る
   if (item.summary) details.appendChild(el("p", "summary", item.summary));
-  const addList = (heading, list) => {
+  const addList = (heading, list, headingClass) => {
     if (!Array.isArray(list) || list.length === 0) return;
-    details.appendChild(el("p", "detail-heading", heading));
+    details.appendChild(el("p", "detail-heading" + (headingClass ? " " + headingClass : ""), heading));
     const ul = el("ul");
     for (const entry of list) ul.appendChild(el("li", null, String(entry)));
     details.appendChild(ul);
@@ -415,7 +421,8 @@ function renderCard(item, today) {
   const conditions = (Array.isArray(item.conditions) ? item.conditions : [])
     .filter((condition) => String(condition).trim() !== "エントリー必須");
   addList("✅条件", conditions.length > 0 ? conditions : item.conditions);
-  addList("⚠️注意", item.cautions);
+  // 注意は落とし穴（対象外・期限等）なので見出しを赤くし条件と区別する（設計書1.1）
+  addList("⚠️注意", item.cautions, "detail-heading-caution");
   if (item.ovss && item.ovss.note) details.appendChild(el("p", null, "お得指数: " + item.ovss.note));
   // タグは特典→条件→注意の流れを切らないよう詳細の末尾に置く。
   // 対象者・エントリー・抽選・先着はタイル／バッジで出ているため
@@ -566,6 +573,19 @@ function renderCard(item, today) {
   }
   card.appendChild(shareRow);
   return card;
+}
+
+// シェアリンク（#案件ID）で来た人は、そのカードの詳細を開いた状態で
+// 見せ、対象カードが分かるようにする。閉じたままだと16件の中から
+// 該当カードを探すところから始まる
+function openAnchoredCard() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  const card = document.getElementById(id);
+  if (!card || !card.classList.contains("card")) return;
+  const details = card.querySelector("details");
+  if (details) details.open = true;
+  card.scrollIntoView({ block: "start" });
 }
 
 function currentFilters() {
@@ -788,6 +808,7 @@ async function init() {
     }
     buildControls();
     render();
+    openAnchoredCard();
     injectLinkSwitch(data.linkswitchVcPid);
   } catch (e) {
     document.getElementById("status").textContent =
@@ -802,3 +823,4 @@ async function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+window.addEventListener("hashchange", openAnchoredCard);
