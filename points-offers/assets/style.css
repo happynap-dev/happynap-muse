@@ -87,6 +87,8 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#282020;color:#fdfdfd;paddin
 .detail-heading{font-weight:700;margin:.7em 0 .2em}
 .detail-heading-caution{color:#b42318}
 .detail-updated{color:var(--muted);font-size:.82rem;margin:.6em 0 0;text-align:right}
+.detail-updated-stale{color:#b42318;font-weight:700}
+.details-close{display:block;margin:.5em auto 0;font:inherit;font-weight:700;color:var(--link);background:none;border:none;padding:.45em 1em;cursor:pointer}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0 0}
 .tag{border:1px solid var(--border);border-radius:999px;padding:0 10px;font-size:.8rem;color:var(--muted)}
 details{margin-top:.5em}
@@ -95,6 +97,9 @@ summary{cursor:pointer;color:var(--link);display:flex;align-items:center;justify
 details[open] .chevron{transform:rotate(180deg)}
 summary::-webkit-details-marker{display:none}
 details ul{margin:.4em 0;padding-left:1.4em}
+/* 条件・注意は1項目が折り返すことが多いため、項目間に間隔を空けて
+   折り返し行と次の項目の切れ目を分ける */
+details li+li{margin-top:.3em}
 .card-links{margin:auto 0 0;padding-top:.8em;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
 .cta-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;text-decoration:none;border-radius:999px;padding:.7em 1.4em;min-height:48px;box-sizing:border-box;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .cta-button:hover{filter:brightness(1.07)}

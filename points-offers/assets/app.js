@@ -436,9 +436,25 @@ function renderCard(item, today) {
     details.appendChild(tags);
   }
   if (item.updatedAt) {
-    details.appendChild(el("p", "detail-updated",
-      "最終確認：" + fmtDate(String(item.updatedAt).slice(0, 10))));
+    // 最終確認から日が経っている案件は経過日数を併記する。日付だけでは
+    // 条件が変わっていないか読み手が暗算しないと判断できない
+    const updatedDate = String(item.updatedAt).slice(0, 10);
+    const ageDays = -calendarDaysUntil(parseDate(updatedDate), today);
+    const stale = ageDays >= 7;
+    details.appendChild(el("p", "detail-updated" + (stale ? " detail-updated-stale" : ""),
+      "最終確認：" + fmtDate(updatedDate) + (stale ? "（" + ageDays + "日前）" : "")));
   }
+  // 詳細が長い案件（楽天市場等は本文約400字）では、閉じるために
+  // 上の「詳細」まで戻る必要があるため末尾にも閉じる操作を置く
+  const closeBtn = el("button", "details-close", "詳細を閉じる");
+  closeBtn.type = "button";
+  closeBtn.addEventListener("click", () => {
+    details.open = false;
+    if (summaryEl.getBoundingClientRect().top < 0) {
+      summaryEl.scrollIntoView({ block: "center" });
+    }
+  });
+  details.appendChild(closeBtn);
   card.appendChild(details);
 
   const links = el("p", "card-links");
