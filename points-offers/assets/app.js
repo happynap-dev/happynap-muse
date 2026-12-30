@@ -96,6 +96,92 @@ const selectedPresets = new Set();
 // 開いていた詳細が閉じないよう、開いている案件IDを保持する
 const openDetailIds = new Set();
 
+// 詳細表示: スマホ幅（600px以下、カテゴリタイルの境界と同じ）は
+// 折りたたみを開く従来表示、幅がある環境（PC・タブレット、
+// 601px以上。カードが2列になる幅）ではモーダルでポップアップ表示
+// する（2026-12-30ユーザー指示。2列で片方の詳細を開くと隣カードに
+// 大きな空白ができるため）。モーダルはネイティブ <dialog> の
+// showModal を使い、Esc・背景クリック・×ボタンで閉じられる。
+// 詳細の中身は複製せず dialog へ移し、閉じたら元の <details> へ
+// 戻す（紹介コードのコピー等のイベントをそのまま活かすため）
+const DETAIL_MODAL_QUERY = "(min-width: 601px)";
+let detailModal = null;
+let detailModalBody = null;
+let detailModalTitle = null;
+let detailModalClose = null;
+let detailModalReturn = null;
+
+function ensureDetailModal() {
+  if (detailModal) return detailModal;
+  detailModal = el("dialog", "detail-modal");
+  detailModal.setAttribute("aria-labelledby", "detail-modal-title");
+  const header = el("div", "detail-modal-header");
+  detailModalTitle = el("span", "detail-modal-title");
+  detailModalTitle.id = "detail-modal-title";
+  header.appendChild(detailModalTitle);
+  detailModalClose = el("button", "detail-modal-close", "×");
+  detailModalClose.type = "button";
+  detailModalClose.setAttribute("aria-label", "詳細を閉じる");
+  detailModalClose.addEventListener("click", () => closeDetailModal());
+  header.appendChild(detailModalClose);
+  detailModal.appendChild(header);
+  detailModalBody = el("div", "detail-modal-body");
+  detailModal.appendChild(detailModalBody);
+  // 背景（dialog の外側）クリックで閉じる
+  detailModal.addEventListener("click", (event) => {
+    if (event.target !== detailModal) return;
+    const rect = detailModal.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) {
+      closeDetailModal();
+    }
+  });
+  // Esc・×・背景・「詳細を閉じる」のどれで閉じてもここで後始末する
+  detailModal.addEventListener("close", () => {
+    const back = detailModalReturn;
+    detailModalReturn = null;
+    document.documentElement.classList.remove("modal-open");
+    if (back) {
+      while (detailModalBody.firstChild) {
+        back.details.appendChild(detailModalBody.firstChild);
+      }
+      if (!back.skipFocus) back.summaryEl.focus();
+    }
+  });
+  document.body.appendChild(detailModal);
+  return detailModal;
+}
+
+function openDetailModal(item, details, summaryEl) {
+  if (typeof HTMLDialogElement === "undefined") return false;
+  ensureDetailModal();
+  if (typeof detailModal.showModal !== "function" || detailModal.open) {
+    return false;
+  }
+  detailModalTitle.textContent = item.title;
+  // summary 以外の中身を dialog へ移す
+  for (const node of [...details.childNodes]) {
+    if (node !== summaryEl) detailModalBody.appendChild(node);
+  }
+  detailModalReturn = { details, summaryEl, skipFocus: false };
+  document.documentElement.classList.add("modal-open");
+  detailModal.showModal();
+  detailModalBody.scrollTop = 0;
+  detailModalClose.focus();
+  return true;
+}
+
+function closeDetailModal(skipFocus) {
+  if (detailModal && detailModal.open) {
+    if (detailModalReturn) detailModalReturn.skipFocus = !!skipFocus;
+    detailModal.close();
+  }
+}
+
+function detailModalWanted() {
+  return window.matchMedia(DETAIL_MODAL_QUERY).matches;
+}
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -380,7 +466,13 @@ function benefitEntries(item) {
 // 上限（App Store PayPay「上限1,000P」等）も、統一的に上限が書いて
 // あった方が分かりやすいため残す（削除しない）。
 // cap は上限の特典額、efficientSpend は上限到達の利用金額。
-function capBlock(cap, efficientSpend, isTotal) {
+// 合計に含む特典が一部だけの案件は、見出しを分ける代わりに
+// 「合計」のところで含む特典番号を示す（相談17、2026-12-30
+// ユーザー決定。例 エアウォレット合計6,000円相当（1⃣2⃣4⃣5⃣7⃣））。
+// データは totalBenefitNumbers（特典リストの番号、1始まり）に持ち、
+// benefits構造化では referencedBenefitIds の合計フラグに対応付ける。
+// 全部含む場合は番号を並べても情報が増えないため表示しない。
+function capBlock(cap, efficientSpend, isTotal, totalNumbers, benefitCount) {
   if (!cap && !efficientSpend) return null;
   const block = el("div", "cap-block" + (isTotal ? " cap-block-total" : ""));
   const heading = el("p", "cap-heading");
@@ -389,7 +481,20 @@ function capBlock(cap, efficientSpend, isTotal) {
   const dl = el("dl", "cap-rows");
   if (cap) {
     dl.appendChild(el("dt", null, "特典"));
-    dl.appendChild(el("dd", null, cap));
+    const dd = el("dd", null, cap);
+    const numbers = (Array.isArray(totalNumbers) ? totalNumbers : [])
+      .filter((n) => Number.isInteger(n) && n >= 1 && n <= benefitCount);
+    if (isTotal && numbers.length > 0 && numbers.length < benefitCount) {
+      const wrap = el("span", "total-benefit-numbers");
+      wrap.appendChild(document.createTextNode("（"));
+      wrap.appendChild(el("span", "visually-hidden", "合計に含む特典："));
+      for (const n of numbers) {
+        wrap.appendChild(el("span", "benefit-number", String(n)));
+      }
+      wrap.appendChild(document.createTextNode("）"));
+      dd.appendChild(wrap);
+    }
+    dl.appendChild(dd);
   }
   if (efficientSpend) {
     dl.appendChild(el("dt", null, "利用金額"));
@@ -679,6 +784,14 @@ function renderCard(item, today) {
   chevron.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>';
   summaryEl.appendChild(chevron);
   details.appendChild(summaryEl);
+  // 幅がある環境では折りたたみを開かずモーダルで出す。既に開いて
+  // いる場合（アンカー着地等）は通常の開閉のまま閉じられるようにする
+  summaryEl.addEventListener("click", (event) => {
+    if (!details.open && detailModalWanted() &&
+        openDetailModal(item, details, summaryEl)) {
+      event.preventDefault();
+    }
+  });
   // 詳細の冒頭は概要文（どんなキャンペーンかの一文）→期間の順。
   // 一言コメントは初期表示（属性タイルの下）へ出したため詳細には出さない。
   // 概要文に数字・固有条件は書かず特典・条件側に一本化する決まりなので、
@@ -725,7 +838,8 @@ function renderCard(item, today) {
       // 特典リストの1⃣より上に置く（相談16）
       const isTotalCap = item.capScope === "total";
       if (isTotalCap) {
-        const totalBlock = capBlock(item.cap, item.efficientSpend, true);
+        const totalBlock = capBlock(item.cap, item.efficientSpend, true,
+          item.totalBenefitNumbers, entries.length);
         if (totalBlock) wide.appendChild(totalBlock);
       }
       if (hasBenefitRecords && !benefitsOnly) {
@@ -927,6 +1041,8 @@ function renderCard(item, today) {
       btn.setAttribute("aria-pressed", selectedTags.has(tag) ? "true" : "false");
       btn.title = "タグ「" + tag + "」で絞り込む";
       btn.addEventListener("click", () => {
+        // モーダル表示中は先に閉じて中身をカードへ戻してから再描画する
+        closeDetailModal(true);
         if (selectedTags.has(tag)) selectedTags.delete(tag);
         else selectedTags.add(tag);
         const search = document.querySelector(".detail-search");
@@ -952,6 +1068,10 @@ function renderCard(item, today) {
   const closeBtn = el("button", "details-close", "詳細を閉じる");
   closeBtn.type = "button";
   closeBtn.addEventListener("click", () => {
+    if (detailModal && detailModal.open) {
+      closeDetailModal();
+      return;
+    }
     details.open = false;
     if (summaryEl.getBoundingClientRect().top < 0) {
       summaryEl.scrollIntoView({ block: "center" });
@@ -967,6 +1087,11 @@ function renderCard(item, today) {
     const note = el("button", "no-official-url", "詳細から各特典のURLを参照");
     note.type = "button";
     note.addEventListener("click", () => {
+      if (!details.open && detailModalWanted() &&
+          openDetailModal(item, details, summaryEl)) {
+        (benefitAnchor || summaryEl).scrollIntoView({ block: "start" });
+        return;
+      }
       details.open = true;
       // 案内文の目的は各特典のURLなので、コメント・期間を挟まず
       // 特典一覧の見出しへ直接送る（スマホ幅では一覧が画面外になる）
