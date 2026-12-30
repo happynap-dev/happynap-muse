@@ -562,7 +562,7 @@ function buildControls() {
     const emoji = entry.id === "" ? "📋" : entry.id === MUNICIPALITY_VALUE ? "🗾" : (CATEGORY_EMOJI[entry.id] || "📌");
     chip.appendChild(el("span", "category-tile-emoji", emoji));
     chip.appendChild(el("span", "category-tile-label", entry.label));
-    chip.appendChild(el("span", "category-tile-count", "(" + count + ")"));
+    chip.appendChild(el("span", "category-tile-count", String(count)));
     chip.type = "button";
     chip.disabled = count === 0;
     chip.setAttribute("aria-pressed", selectedCategory === entry.id ? "true" : "false");
