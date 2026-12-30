@@ -80,9 +80,11 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#282020;color:#fdfdfd;paddin
 .comment{margin:.3em 0}
 .summary{margin:.4em 0}
 .metrics{margin:.4em 0;font-weight:700}
-.meta{margin:.2em 0}
-.meta dt{display:inline;font-weight:700}
-.meta dd{display:inline;margin:0 1em 0 .3em}
+.meta{margin:.4em 0;display:grid;grid-template-columns:8em 1fr;gap:3px 8px;font-size:.95rem}
+.meta dt{font-weight:700}
+.meta dd{margin:0}
+.detail-heading{font-weight:700;margin:.7em 0 .2em}
+.detail-updated{color:var(--muted);font-size:.82rem;margin:.6em 0 0;text-align:right}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0 0}
 .tag{border:1px solid var(--border);border-radius:999px;padding:0 10px;font-size:.8rem;color:var(--muted)}
 details{margin-top:.5em}

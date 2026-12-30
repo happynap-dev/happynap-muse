@@ -167,6 +167,15 @@ function fmtDate(value) {
   return d.toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric" });
 }
 
+function fmtDateShort(value, today) {
+  const d = parseDate(value);
+  if (!d) return "未定";
+  const md = (d.getMonth() + 1) + "/" + d.getDate();
+  // 属性タイルは幅が狭いため原則m/d。遠い翌年以降だけ年を付ける
+  return d.getFullYear() !== today.getFullYear() && (d - today) / 86400000 > 60
+    ? d.getFullYear() + "/" + md : md;
+}
+
 function fmtGeneratedAt(value) {
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return "不明";
@@ -263,7 +272,7 @@ function renderCard(item, today) {
     : item.entryEndAt ? "要エントリー" : null;
   const endDate = parseDate(item.endAt);
   const daysLeft = endDate ? Math.round((endDate - today) / 86400000) : null;
-  const period = fmtDate(item.endAt) + "まで" +
+  const period = fmtDateShort(item.endAt, today) + "まで" +
     (daysLeft != null && daysLeft >= 0 ? "（あと" + daysLeft + "日）" : "");
   const tiles = [
     ["🉐", "還元率", item.ratePercent != null ? item.ratePercent + "%" : null],
@@ -292,11 +301,11 @@ function renderCard(item, today) {
 
   const meta = el("dl", "meta"); // 詳細折りたたみ内へ入れる
   const rows = [
-    ["期間", fmtDate(item.startAt) + "〜" + fmtDate(item.endAt)],
-    ["特典", item.benefit],
+    ["📅期間", fmtDate(item.startAt) + "〜" + fmtDate(item.endAt)],
+    ["🎁特典", item.benefit],
     ["上限", item.cap]
   ];
-  if (item.efficientSpend) rows.push(["最大効率", item.efficientSpend]);
+  if (item.efficientSpend) rows.push(["上限到達の支払額", item.efficientSpend]);
   for (const [term, value] of rows) {
     if (!value) continue;
     meta.appendChild(el("dt", null, term));
@@ -313,14 +322,9 @@ function renderCard(item, today) {
   if (item.comment) details.appendChild(el("p", "comment", item.comment));
   if (item.summary) details.appendChild(el("p", "summary", item.summary));
   details.appendChild(meta);
-  if (Array.isArray(item.tags) && item.tags.length > 0) {
-    const tags = el("p", "tags");
-    for (const tag of item.tags) tags.appendChild(el("span", "tag", tag));
-    details.appendChild(tags);
-  }
   const addList = (heading, list) => {
     if (!Array.isArray(list) || list.length === 0) return;
-    details.appendChild(el("p", null, heading));
+    details.appendChild(el("p", "detail-heading", heading));
     const ul = el("ul");
     for (const entry of list) ul.appendChild(el("li", null, String(entry)));
     details.appendChild(ul);
@@ -328,6 +332,16 @@ function renderCard(item, today) {
   addList("✅条件", item.conditions);
   addList("⚠️注意", item.cautions);
   if (item.ovss && item.ovss.note) details.appendChild(el("p", null, "お得指数: " + item.ovss.note));
+  // タグは特典→条件→注意の流れを切らないよう詳細の末尾に置く
+  if (Array.isArray(item.tags) && item.tags.length > 0) {
+    const tags = el("p", "tags");
+    for (const tag of item.tags) tags.appendChild(el("span", "tag", tag));
+    details.appendChild(tags);
+  }
+  if (item.updatedAt) {
+    details.appendChild(el("p", "detail-updated",
+      "最終確認：" + fmtDate(String(item.updatedAt).slice(0, 10))));
+  }
   card.appendChild(details);
 
   const links = el("p", "card-links");
