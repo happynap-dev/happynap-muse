@@ -368,21 +368,23 @@
       "entryStartAt": null,
       "entryEndAt": null,
       "benefit": "被紹介者の特典：招待リンクから登録するとCOIN+残高1,000円分\n初回登録の特典：初回登録＋累計15,000円以上チャージで2,000Pontaポイント\n紹介者の特典：10名以上紹介すると抽選で30名に100,000円分",
-      "cap": "被紹介者分と初回登録分の併用可否は公式表記が食い違うため、合計額は提示しない",
+      "cap": "本人合計3,000円相当（被紹介者1,000円分＋初回登録2,000P、併用可能）",
       "efficientSpend": null,
       "conditions": [
         "招待リンクから登録",
         "初回登録特典は累計15,000円以上チャージ"
       ],
       "cautions": [
-        "2企画の併用可否は公式表記が食い違うため合計額は提示しない"
+        "被紹介者分と初回登録分は併用可能",
+        "三菱UFJ銀行主催のCOIN+初回チャージ企画とは併用不可（2026年8月25日以降にその企画へエントリーした人は初回登録プレゼントの対象外）",
+        "紹介者の抽選分は本人合計に含めない"
       ],
       "officialUrl": "https://point.recruit.co.jp/recruitid/doc/campaign/aw/airwallet202612_invitation/U7hf1/",
       "sourceName": "エアウォレット",
       "firstReportedAt": "2026-12-24T05:00:00+09:00",
-      "updatedAt": "2026-12-24T05:00:00+09:00",
+      "updatedAt": "2026-12-30T20:46:00+09:00",
       "ovss": null,
-      "headline": "被紹介者1,000円分／初回登録2,000P",
+      "headline": "被紹介者1,000円分＋初回登録2,000P＝合計3,000円相当",
       "comment": "エアウォレット未登録の人向け",
       "blogUrl": null,
       "tags": [
@@ -392,7 +394,7 @@
       ],
       "effortMinutes": null,
       "ratePercent": null,
-      "maxBenefitYen": null,
+      "maxBenefitYen": 3000,
       "image": {
         "url": "images/airwallet-referral-202612.webp",
         "alt": "エアウォレット公式ページのバナー",
