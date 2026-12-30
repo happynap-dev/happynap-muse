@@ -251,7 +251,15 @@ function badge(text, urgent) {
 
 function renderBanner(item) {
   const banner = el("div", "banner");
-  banner.appendChild(el("span", "banner-category-label", (CATEGORY_EMOJI[item.category] || "📌") + " " + item.category));
+  const labels = el("span", "banner-labels");
+  labels.appendChild(el("span", "banner-category-label", (CATEGORY_EMOJI[item.category] || "📌") + " " + item.category));
+  // 複数特典の件数はタイトルに入れず、カテゴリラベルの右横の
+  // ラベルで出す（1件の案件には出さない）
+  const benefitCount = benefitEntries(item).length;
+  if (benefitCount > 1) {
+    labels.appendChild(el("span", "banner-benefit-count-label", "特典" + benefitCount + "件"));
+  }
+  banner.appendChild(labels);
   if (item.image && (isHttps(item.image.url) || /^images\/[a-z0-9][a-z0-9-]*\.webp$/.test(item.image.url))) {
     const img = el("img", "banner-img");
     img.src = item.image.url;
