@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T23:58:37+09:00",
+  "generatedAt": "2026-12-31T04:59:06+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -939,16 +939,16 @@
         "sourceUrl": "https://www.bk.mufg.jp/tsukau/debit/lp/202612/index.html",
         "capturedAt": "2026-12-29"
       },
+      "additionalLinks": null,
+      "benefitLinks": null,
       "detailMode": null,
       "relatedLinks": null,
+      "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": "2027年4月末までに決済口座へ入金",
       "pointExpiry": null,
-      "additionalLinks": null,
-      "benefitLinks": null,
-      "statusOverride": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443941",
