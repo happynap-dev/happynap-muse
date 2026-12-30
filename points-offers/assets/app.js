@@ -340,6 +340,7 @@ function benefitEntries(item) {
       cap: entry.cap || null,
       efficientSpend: entry.efficientSpend || null,
       conditions: Array.isArray(entry.conditions) ? entry.conditions : [],
+      notes: Array.isArray(entry.notes) ? entry.notes : [],
       cautions: Array.isArray(entry.cautions) ? entry.cautions : [],
       referralCode: entry.referralCode || null,
       payoutTiming: entry.payoutTiming || null,
@@ -360,7 +361,7 @@ function benefitEntries(item) {
       const blink = benefitLinks[index];
       return {
         label: null, text: line, cap: null, efficientSpend: null,
-        conditions: [], cautions: [], referralCode: null, referralCodeLabel: null,
+        conditions: [], notes: [], cautions: [], referralCode: null, referralCodeLabel: null,
         url: blink && isHttps(blink.url) ? blink.url : null,
         urlLabel: (blink && blink.label) || "公式ページ",
         relatedLinks: []
@@ -727,6 +728,9 @@ function renderCard(item, today) {
             set.appendChild(ul);
           };
           addSetList("✅条件", entry.conditions);
+          // 📌備考（補足）と⚠️注意（落とし穴・警告）は分ける
+          // （X投稿案の区分に合わせる。相談11、2026-12-30ユーザー決定）
+          addSetList("📌備考", entry.notes);
           addSetList("⚠️注意", entry.cautions, "detail-heading-caution");
           const setLinks = el("p", "benefit-set-links");
           const urlButton = benefitUrlButton(entry);
@@ -830,8 +834,11 @@ function renderCard(item, today) {
   const setEntries = benefitEntries(item);
   const setsHaveOwn = item.detailMode !== "benefits-only" &&
     Array.isArray(item.benefits) &&
-    setEntries.some((entry) => entry.conditions.length > 0 || entry.cautions.length > 0);
+    setEntries.some((entry) => entry.conditions.length > 0 || entry.notes.length > 0 || entry.cautions.length > 0);
   addList(setsHaveOwn ? "✅共通条件" : "✅条件", conditions);
+  // 📌備考は補足、⚠️注意は落とし穴・警告（X投稿案の区分に合わせる。
+  // 相談11、2026-12-30ユーザー決定）
+  addList(setsHaveOwn ? "📌共通の備考" : "📌備考", item.notes);
   // 注意は落とし穴（対象外・期限等）なので見出しを赤くし条件と区別する（設計書1.1）
   addList(setsHaveOwn ? "⚠️共通の注意" : "⚠️注意", item.cautions, "detail-heading-caution");
   // 関連URL（X投稿等）と追加リンク（ダウンロード等）は、どちらも
@@ -963,7 +970,9 @@ function renderCard(item, today) {
     : host.endsWith("shopping.yahoo.co.jp") ? "yahooShopping" : null;
   const top = topKey && config.topLinks ? config.topLinks[topKey] : null;
   if (top && isHttps(top.url)) {
-    const a = el("a", "cta-button");
+    // トップページは本命（キャンペーンページ）と同格にせず輪郭ボタンに
+    // 格下げする（相談10、2026-12-30ユーザー決定）
+    const a = el("a", "cta-button cta-secondary");
     const brand2 = topKey === "amazon" ? ["brand-amazon", "a"]
       : topKey === "rakuten" ? ["brand-rakuten", "R"] : ["brand-yahoo", "Y!"];
     const icon2 = el("span", "brand-icon " + brand2[0]);
