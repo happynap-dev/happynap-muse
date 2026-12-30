@@ -416,7 +416,8 @@ function renderCard(item, today) {
   // 統一する（分かれたグリッドごとに最長ラベルが違うと値の左端がずれる）
   const shortLabelEm = Math.max(0, ...rows
     .filter(([term, value]) => value &&
-      !(term === "🎁特典" && String(value).includes("\n")) &&
+      !(term === "🎁特典" && (String(value).includes("\n") ||
+        (Array.isArray(item.benefitLinks) && item.benefitLinks.length > 0))) &&
       String(value).length <= 36)
     .map(([term]) => [...term].length));
   let metaGrid = null;
@@ -424,7 +425,8 @@ function renderCard(item, today) {
     if (!value) continue;
     const sub = term === "上限" || term === "上限到達の支払額";
     // 複数特典はbenefitを改行で分け、特典ごとに1項目で出す（混ぜない）
-    if (term === "🎁特典" && String(value).includes("\n")) {
+    const benefitLinks = Array.isArray(item.benefitLinks) ? item.benefitLinks : [];
+    if (term === "🎁特典" && (String(value).includes("\n") || benefitLinks.length > 0)) {
       metaGrid = null;
       const lines = String(value).split("\n")
         .map((line) => line.trim()).filter(Boolean);
@@ -433,7 +435,7 @@ function renderCard(item, today) {
       wide.appendChild(el("span", "meta-wide-label",
         term + "（" + lines.length + "件）"));
       const ul = el("ul", "benefit-list");
-      for (const line of lines) {
+      lines.forEach((line, index) => {
         const li = el("li");
         // 「被紹介者の特典：…」のようなラベル部を太字にして、
         // どの特典の話かを行頭で見分けられるようにする
@@ -442,10 +444,20 @@ function renderCard(item, today) {
           li.appendChild(el("strong", null, line.slice(0, colon + 1)));
           li.appendChild(document.createTextNode(line.slice(colon + 1)));
         } else {
-          li.textContent = line;
+          li.appendChild(document.createTextNode(line));
+        }
+        // 特典ごとの公式URL（benefitLinks、benefitの行と同順）
+        const blink = benefitLinks[index];
+        if (blink && isHttps(blink.url)) {
+          li.appendChild(document.createTextNode(" "));
+          const a = el("a", "benefit-link", blink.label || "公式ページ");
+          a.href = blink.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          li.appendChild(a);
         }
         ul.appendChild(li);
-      }
+      });
       wide.appendChild(ul);
       details.appendChild(wide);
     } else if (String(value).length > 36) {
@@ -482,6 +494,20 @@ function renderCard(item, today) {
   addList("✅条件", conditions.length > 0 ? conditions : item.conditions);
   // 注意は落とし穴（対象外・期限等）なので見出しを赤くし条件と区別する（設計書1.1）
   addList("⚠️注意", item.cautions, "detail-heading-caution");
+  // 追加リンク（ダウンロード等。特典ごとのURLはbenefitLinks側）
+  const extraLinks = (Array.isArray(item.additionalLinks) ? item.additionalLinks : [])
+    .filter((link) => link && isHttps(link.url));
+  if (extraLinks.length > 0) {
+    const p = el("p", "extra-links");
+    for (const link of extraLinks) {
+      const a = el("a", "benefit-link", link.label || "関連リンク");
+      a.href = link.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      p.appendChild(a);
+    }
+    details.appendChild(p);
+  }
   if (item.ovss && item.ovss.note) details.appendChild(el("p", null, "お得指数: " + item.ovss.note));
   // タグは特典→条件→注意の流れを切らないよう詳細の末尾に置く。
   // 対象者・エントリー・抽選・先着はタイル／バッジで出ているため

@@ -89,6 +89,8 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#282020;color:#fdfdfd;paddin
 .meta-wide-label{display:block;font-weight:700}
 .benefit-list{margin:.2em 0;padding-left:1.2em}
 .benefit-list li{margin:.15em 0}
+.benefit-link{white-space:nowrap;font-size:.88em}
+.extra-links{margin:.6em 0 0;display:flex;flex-wrap:wrap;gap:.4em 1em}
 /* 上限・上限到達の支払額は特典の補足なのでラベルを一段落とす */
 .meta-sub{color:var(--muted);font-weight:600}
 .detail-heading{font-weight:700;margin:.7em 0 .2em}
