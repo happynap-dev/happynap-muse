@@ -87,12 +87,14 @@ const TYPES = [
 
 let config = { ...DEFAULT_CONFIG };
 let allItems = [];
-// タグ（詳細下部に表示し、詳細検索で絞り込める）。
-// 対象者・事前手続き（エントリー・クーポン取得）・抽選・先着は
-// 属性タイル側で出すため含めない。
-// 「期間限定ポイント」は2026-12-30に廃止（付与時期・ポイント
-// 有効期限の専用行で足りるため）
-const TAGS = ["チャージ系", "紹介", "コンボ", "ポイントサイト経由", "現金還元"];
+// タグ（詳細下部に表示し、詳細検索で絞り込める。2026-12-31整理で
+// 6種類）。対象者・エントリー・クーポン取得・抽選・先着は属性
+// タイル側で出すためタグに含めず、構造化フィールド（audience /
+// entryRequired / couponRequired / certainties）に持つ。コンボは
+// isBenefitDetailCombo フラグ。自治体・ふるさと納税はカテゴリ／
+// タイル廃止の受け皿として追加した
+const TAGS = ["チャージ系", "紹介", "ポイントサイト経由", "現金還元",
+  "自治体", "ふるさと納税"];
 const selectedTags = new Set();
 const selectedTypes = new Set();
 // 詳細の開閉はカードごとに独立させる。絞り込み・並び替えで再描画しても
@@ -726,20 +728,18 @@ function renderCard(item, today) {
   card.appendChild(el("h3", null, item.title));
 
   // 属性タイル: アイコン＋値。意味はホバー（title）とタップ／クリックで表示
-  const tags = Array.isArray(item.tags) ? item.tags : [];
-  const audience = tags.includes("新規向け") ? "新規向け"
-    : tags.includes("対象者限定") ? "対象者限定"
-    : tags.includes("既存OK") ? "既存OK" : null;
+  const audience = item.audience || null;
+  const certainties = Array.isArray(item.certainties) ? item.certainties : [];
   // エントリー要否タイルとクーポン要否タイル（相談13、2026-12-30
   // ユーザー決定。複合表示は不格好なため同日23:58に別タイルへ変更）:
   // エントリー要否は常時、クーポンは必要な案件だけ別タイルで出す。申込み
   // （カード入会・口座開設）は対象者タイルで分かるため分けない。
-  // データ側はエントリー要否タグ（必須、相談7）に加え、任意タグ
-  // 「クーポン取得必須」を付けた案件だけクーポン取得が必要。
+  // データ側は entryRequired（必須、相談7）と couponRequired の
+  // 構造化フィールドで持つ（2026-12-31にタグから移行）。
   // エントリー終了はバッジにせず、エントリータイルの値で示す
   // （2026-12-30ユーザー決定。事前エントリー型で顕在化）
-  const entryRequired = tags.includes("エントリー必須") || item.entryEndAt;
-  const couponRequired = tags.includes("クーポン取得必須");
+  const entryRequired = item.entryRequired || item.entryEndAt;
+  const couponRequired = item.couponRequired;
   // エントリー開始がまだ先の案件は、タイル「要エントリー」だけだと
   // 今すぐできると読めるため開始日をタイルに出す（日付バッジ廃止）。
   // エントリー期限は注意喚起バッジ側で出すためタイルには添えない
@@ -748,9 +748,9 @@ function renderCard(item, today) {
     entryValue = "エントリー終了";
   } else if (entryStart && today < entryStart && (entryRequired || item.entryStartAt)) {
     entryValue = fmtMonthDay(item.entryStartAt) + "からエントリー";
-  } else if (tags.includes("エントリー必須") || item.entryEndAt) {
+  } else if (item.entryRequired || item.entryEndAt) {
     entryValue = "要エントリー";
-  } else if (tags.includes("エントリー不要")) {
+  } else if (item.entryRequired === false) {
     entryValue = "エントリー不要";
   }
   // 終了扱いの案件ではクーポン取得も終わっているため出さない。
@@ -774,17 +774,17 @@ function renderCard(item, today) {
   // 終了扱いの案件では出さない（参加できない案件の性質を並べても
   // 判断材料にならないため。旧バッジ時代の扱いを維持）
   const natureParts = [];
-  if (!endedLike && (item.type === "pickup" || tags.includes("抽選"))) {
+  if (!endedLike && (item.type === "pickup" || certainties.includes("抽選"))) {
     natureParts.push("抽選");
   }
-  if (!endedLike && tags.includes("先着")) natureParts.push("先着");
+  if (!endedLike && certainties.includes("先着")) natureParts.push("先着");
   const nature = natureParts.length > 0 ? natureParts.join("・") : null;
   const tiles = [
     ["🉐", "還元率", item.ratePercent != null
         ? (RATE_MODIFIER_LABELS[item.rateModifier] || "") + item.ratePercent + "%" : null],
-    ["🎁", tags.includes("抽選") || item.type === "pickup" ? "最大特典（抽選）" : "特典の上限",
+    ["🎁", certainties.includes("抽選") || item.type === "pickup" ? "最大特典（抽選）" : "特典の上限",
       item.maxBenefitYen != null
-        ? (tags.includes("抽選") || item.type === "pickup" ? "最大" : "") +
+        ? (certainties.includes("抽選") || item.type === "pickup" ? "最大" : "") +
           Number(item.maxBenefitYen).toLocaleString("ja-JP") + "円分" : null],
     ["📅", status === "upcoming" ? "期間" : "期間（終了日）", period],
     ["🎯", "特典の性質", nature],
@@ -1407,13 +1407,13 @@ function matchesFilters(item, filters, today) {
   for (const tag of selectedTags) {
     if (!Array.isArray(item.tags) || !item.tags.includes(tag)) return false;
   }
-  const tags = Array.isArray(item.tags) ? item.tags : [];
-  if (filters.audience && !tags.includes(filters.audience)) return false;
-  if (filters.entry && !tags.includes(filters.entry)) return false;
-  // クーポン取得は任意タグ「クーポン取得必須」の有無で判定する
+  if (filters.audience && item.audience !== filters.audience) return false;
+  if (filters.entry === "エントリー必須" && !item.entryRequired) return false;
+  if (filters.entry === "エントリー不要" && item.entryRequired) return false;
+  // クーポン取得は couponRequired で判定する
   // （エントリー要否とは独立で、両方で絞り込める）
-  if (filters.coupon === "required" && !tags.includes("クーポン取得必須")) return false;
-  if (filters.coupon === "not-required" && tags.includes("クーポン取得必須")) return false;
+  if (filters.coupon === "required" && !item.couponRequired) return false;
+  if (filters.coupon === "not-required" && item.couponRequired) return false;
   if (filters.rate && !(item.ratePercent != null && item.ratePercent >= Number(filters.rate))) return false;
   if (filters.cap && !(item.maxBenefitYen != null && item.maxBenefitYen >= Number(filters.cap))) return false;
   if (filters.effort && !(item.effortMinutes != null && item.effortMinutes <= Number(filters.effort))) return false;
@@ -1433,7 +1433,9 @@ function matchesFilters(item, filters, today) {
         ? item.benefits.map((entry) =>
             [entry.label, entry.benefit, entry.referralCode,
              entry.pointType, entry.note].join(" ")).join(" ") : "",
-      Array.isArray(item.tags) ? item.tags.join(" ") : ""
+      Array.isArray(item.tags) ? item.tags.join(" ") : "",
+      item.audience || "",
+      Array.isArray(item.certainties) ? item.certainties.join(" ") : ""
     ].join(" ").toLowerCase();
     if (!haystack.includes(filters.query)) return false;
   }

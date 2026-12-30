@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T08:28:01+09:00",
+  "generatedAt": "2026-12-31T08:45:26+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -35,10 +35,11 @@
       "headline": "45,000円以上で最大7倍・上限5,000P",
       "comment": "初売りで買う人は買い物前にエントリーを",
       "blogUrl": null,
-      "tags": [
-        "既存OK",
-        "エントリー必須"
-      ],
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [],
       "effortMinutes": null,
       "ratePercent": null,
       "rateModifier": null,
@@ -94,9 +95,11 @@
       "headline": "Apple Gift Card最高48,000円分＋対象iPhoneはAirTag（先着）",
       "comment": "Apple製品を買う予定の人向け",
       "blogUrl": null,
-      "tags": [
-        "既存OK",
-        "エントリー不要",
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": false,
+      "couponRequired": false,
+      "certainties": [
         "先着"
       ],
       "effortMinutes": null,
@@ -155,11 +158,13 @@
       "headline": "最大20％還元・上限60,000円分",
       "comment": "Androidでデジタルギフトカードを買う人向け",
       "blogUrl": "https://happynap.net/google-play-store-digital-gift-cards-up-to-20-percent-rewards-202612/",
-      "tags": [
-        "既存OK",
-        "エントリー必須",
-        "先着",
-        "抽選"
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [
+        "抽選",
+        "先着"
       ],
       "effortMinutes": null,
       "ratePercent": 20,
@@ -223,10 +228,12 @@
       "comment": "Appleの初売りと併用できる",
       "blogUrl": null,
       "tags": [
-        "既存OK",
-        "エントリー必須",
         "ポイントサイト経由"
       ],
+      "audience": "既存OK",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [],
       "effortMinutes": null,
       "ratePercent": 6,
       "rateModifier": "max",
@@ -277,10 +284,11 @@
       "headline": "10％OFFクーポン",
       "comment": "Google Play残高を買う人向け",
       "blogUrl": null,
-      "tags": [
-        "既存OK",
-        "エントリー不要",
-        "クーポン取得必須",
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": false,
+      "couponRequired": true,
+      "certainties": [
         "先着"
       ],
       "effortMinutes": 5,
@@ -336,10 +344,11 @@
       "headline": "最大12,500円分相当",
       "comment": "メルカリ利用者でメルカード未保有の人向け",
       "blogUrl": null,
-      "tags": [
-        "新規向け",
-        "エントリー不要"
-      ],
+      "tags": [],
+      "audience": "新規向け",
+      "entryRequired": false,
+      "couponRequired": false,
+      "certainties": [],
       "effortMinutes": null,
       "ratePercent": null,
       "rateModifier": null,
@@ -409,10 +418,11 @@
       "headline": "初連携20％還元・上限1,000P",
       "comment": "dポイント未連携の人向け",
       "blogUrl": null,
-      "tags": [
-        "新規向け",
-        "エントリー必須"
-      ],
+      "tags": [],
+      "audience": "新規向け",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [],
       "effortMinutes": null,
       "ratePercent": 20,
       "rateModifier": null,
@@ -471,10 +481,11 @@
       "headline": "税込10,000円以上で上限5,000P",
       "comment": "Amazonで初売りの買い物をする人向け",
       "blogUrl": null,
-      "tags": [
-        "既存OK",
-        "エントリー必須"
-      ],
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [],
       "effortMinutes": null,
       "ratePercent": null,
       "rateModifier": null,
@@ -526,11 +537,11 @@
       "headline": "最大1,000P還元",
       "comment": "Appleの支払いにPayPayを使う人向け",
       "blogUrl": null,
-      "tags": [
-        "既存OK",
-        "エントリー不要",
-        "クーポン取得必須"
-      ],
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": false,
+      "couponRequired": true,
+      "certainties": [],
       "effortMinutes": null,
       "ratePercent": null,
       "rateModifier": null,
@@ -578,10 +589,11 @@
       "headline": "＋5％還元・合計最大4,000P",
       "comment": "ビックカメラで買い物する人向け",
       "blogUrl": null,
-      "tags": [
-        "既存OK",
-        "エントリー必須"
-      ],
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [],
       "effortMinutes": null,
       "ratePercent": 5,
       "rateModifier": "plus",
@@ -640,10 +652,11 @@
       "headline": "金曜日最大20％還元",
       "comment": "セブン-イレブン利用者向け",
       "blogUrl": null,
-      "tags": [
-        "既存OK",
-        "エントリー必須"
-      ],
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [],
       "effortMinutes": null,
       "ratePercent": 20,
       "rateModifier": "max",
@@ -694,9 +707,12 @@
       "comment": "秋田市で買い物する人向け",
       "blogUrl": null,
       "tags": [
-        "対象者限定",
-        "エントリー不要"
+        "自治体"
       ],
+      "audience": "対象者限定",
+      "entryRequired": false,
+      "couponRequired": false,
+      "certainties": [],
       "effortMinutes": null,
       "ratePercent": 30,
       "rateModifier": "max",
@@ -710,6 +726,9 @@
       "audienceNote": "秋田市内の対象店舗で支払う人（市内在住問わず）",
       "payoutTiming": null,
       "pointExpiry": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
+      "statusOverride": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443935",
@@ -751,10 +770,11 @@
       "headline": "25,000円利用で5,000P還元（20％）",
       "comment": "高輪で買い物する人向け。ルミネ併用可",
       "blogUrl": null,
-      "tags": [
-        "既存OK",
-        "エントリー必須"
-      ],
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [],
       "effortMinutes": 5,
       "ratePercent": 20,
       "rateModifier": null,
@@ -813,10 +833,11 @@
       "headline": "10％還元・最大8,000円相当",
       "comment": "ウエルシア利用者向け",
       "blogUrl": null,
-      "tags": [
-        "新規向け",
-        "エントリー不要"
-      ],
+      "tags": [],
+      "audience": "新規向け",
+      "entryRequired": false,
+      "couponRequired": false,
+      "certainties": [],
       "effortMinutes": null,
       "ratePercent": 10,
       "rateModifier": null,
@@ -872,9 +893,11 @@
       "headline": "最大10,000P・はじめて／久しぶりは100P以上確定",
       "comment": "普段使いで参加できる抽選。とりあエントリー",
       "blogUrl": null,
-      "tags": [
-        "既存OK",
-        "エントリー必須",
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [
         "抽選"
       ],
       "effortMinutes": 10,
@@ -939,10 +962,12 @@
       "comment": "三菱UFJデビット保有者向け。新規・既存とも対象",
       "blogUrl": "https://happynap.net/mufg-debit-apple-pay-50-percent-rewards-campaign-202612/",
       "tags": [
-        "既存OK",
-        "エントリー必須",
         "現金還元"
       ],
+      "audience": "既存OK",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [],
       "effortMinutes": 5,
       "ratePercent": 50,
       "rateModifier": null,
@@ -1008,12 +1033,13 @@
       "comment": "エアウォレット未登録の人向け",
       "blogUrl": "https://happynap.net/airwallet-and-coinplus-slightly-regular-campaign/",
       "tags": [
-        "新規向け",
-        "エントリー必須",
         "チャージ系",
-        "紹介",
-        "コンボ"
+        "紹介"
       ],
+      "audience": "新規向け",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [],
       "effortMinutes": null,
       "ratePercent": null,
       "rateModifier": null,
@@ -1114,10 +1140,12 @@
       "comment": "モバイルICOCAを使う人向け",
       "blogUrl": "https://happynap.net/wesmo-to-icoca-charge-10-percent-rewards-campaign-202612/",
       "tags": [
-        "新規向け",
-        "エントリー不要",
         "チャージ系"
       ],
+      "audience": "新規向け",
+      "entryRequired": false,
+      "couponRequired": false,
+      "certainties": [],
       "effortMinutes": null,
       "ratePercent": 10,
       "rateModifier": null,
