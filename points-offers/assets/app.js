@@ -411,8 +411,14 @@ function renderCard(item, today) {
     badges.appendChild(badge("終了"));
   } else if (entryEnd && today > new Date(entryEnd.getTime() + 24 * 3600 * 1000 - 1)) {
     badges.appendChild(badge("エントリー終了"));
-  } else if (entryStart && entryEnd && today >= entryStart) {
-    badges.appendChild(badge("エントリー受付中"));
+  }
+  // 開催中案件の「エントリー受付中」は属性タイル「要エントリー」と
+  // 重複し、期限も示さないため出さない。開始前案件で先にエントリー
+  // できる場合（上の upcoming 分岐）だけ意味がある
+  // エントリー開始がまだ先の案件は、タイル「要エントリー」だけだと
+  // 今すぐできると読めるため開始日をバッジで知らせる
+  if (entryStart && today < entryStart && !endedLike) {
+    badges.appendChild(badge("エントリーは" + fmtMonthDay(item.entryStartAt) + "から"));
   }
   // エントリー期限が期間終了より早い案件は、期限を初期表示で知らせる
   // （例: 事前エントリー型。期間タイルだけでは見落とす）
@@ -453,7 +459,11 @@ function renderCard(item, today) {
   const audience = tags.includes("新規向け") ? "新規向け"
     : tags.includes("対象者限定") ? "対象者限定"
     : tags.includes("既存OK") ? "既存OK" : null;
-  const entry = tags.includes("エントリー必須") ? "要エントリー"
+  // エントリーが終わった後もタイルが「要エントリー」のままだと
+  // バッジ「エントリー終了」と矛盾する（事前エントリー型で顕在化）
+  const entryRequired = tags.includes("エントリー必須") || item.entryEndAt;
+  const entry = entryRequired && (endedLike || entryEnded) ? "エントリー終了"
+    : tags.includes("エントリー必須") ? "要エントリー"
     : tags.includes("エントリー不要") ? "エントリー不要"
     : item.entryEndAt ? "要エントリー" : null;
   const endDate = parseDate(item.endAt);
@@ -809,7 +819,14 @@ function renderCard(item, today) {
   // シェア: Web Share API（対応端末）＋ X / LINE / リンクコピー
   const shareRow = el("p", "share-row");
   const pageUrl = location.origin + location.pathname + "#" + item.id;
-  const shareText = item.title + (item.headline ? "｜" + item.headline : "");
+  // シェア文だけが切り取られて流れるため、開始前・終了扱いの状態を
+  // 文頭に付ける（付けないと終了済み案件が参加できるように見える）
+  const sharePrefix = item.statusOverride === "cancelled" ? "【中止】"
+    : item.statusOverride === "ended-early" ? "【早期終了】"
+    : status === "ended" ? "【終了】"
+    : status === "upcoming" && item.startAt ? "【" + fmtMonthDay(item.startAt) + "開始】"
+    : "";
+  const shareText = sharePrefix + item.title + (item.headline ? "｜" + item.headline : "");
   const ICONS = {
     x: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg>',
     line: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 5.7 2 10.2c0 4 3.5 7.4 8.2 8.1.3.1.8.2.9.5.1.3.1.7 0 1l-.1 1c0 .3-.2 1 .9.6 1.1-.5 5.9-3.5 8-6 .8-.9 1.1-1.9 1.1-3.2C21 5.7 16.5 2 12 2z"/></svg>',
