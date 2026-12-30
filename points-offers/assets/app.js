@@ -383,9 +383,10 @@ function renderBanner(item) {
   // 複数特典の件数はタイトルに入れず、カテゴリラベルの下の
   // ラベルで出す（1件の案件には出さない。2026-12-30変更）。
   // 件数は実数で数える：benefits[] があればその件数、無ければ
-  // benefit の行数。ただし行のまとめ書きで実数とずれる案件
-  // （秋田市は2行書きだが5決済で特典5件。2026-12-30ユーザー決定）は
-  // benefitCount で実数を指定する
+  // benefit の行数。ただし行の内訳書きで実数とずれる案件は
+  // benefitCount で実数を指定する。同じ条件で金額だけ違う
+  // まとめ書き（秋田市の5決済等）は特典1件扱いで、件数ラベルも
+  // 特典番号も使わない（2026-12-30 23:27ユーザー決定）
   const benefitCount = displayedBenefitCount(item);
   if (benefitCount > 1) {
     labels.appendChild(el("span", "banner-benefit-count-label", "特典" + benefitCount + "件"));

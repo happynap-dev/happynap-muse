@@ -552,14 +552,11 @@
       "endAt": "2027-01-31",
       "entryStartAt": null,
       "entryEndAt": null,
-      "benefit": "au PAY：最大30％還元（上限6,000円相当）\nd払い・AEON Pay・メルペイ・PayPay：au PAYと同様に最大30％還元（各上限6,000円相当）",
+      "benefit": "au PAY・d払い・AEON Pay・メルペイ・PayPay：各決済で最大30％還元（各上限6,000円相当）",
       "cap": "5決済すべて上限までで合計最大30,000円相当",
       "capScope": "total",
-      "totalBenefitNumbers": [
-        1,
-        2
-      ],
-      "benefitCount": 5,
+      "totalBenefitNumbers": null,
+      "benefitCount": null,
       "efficientSpend": "各決済20,000円支払いで上限到達",
       "conditions": [
         "秋田市内の対象店舗で対象決済を利用"
