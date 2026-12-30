@@ -187,3 +187,4 @@ details li+li{margin-top:.3em}
   .category-tile{padding:6px 0;gap:2px}
   .category-tile-emoji,.category-tile-label,.category-tile-count{font-size:.72rem}
 }
+.benefit-list .benefit-set-sub{display:block}

@@ -25,7 +25,6 @@
       ],
       "cautions": [
         "特典ポイントは税抜・送料別・クーポン適用後の金額に付与",
-        "2027年2月15日頃付与、2027年3月31日23:59まで有効",
         "付与時点でキャンセルされている注文は対象外"
       ],
       "officialUrl": "https://event.rakuten.co.jp/newyear/campaign/pointup/",
@@ -52,7 +51,9 @@
       },
       "detailMode": null,
       "benefits": null,
-      "relatedLinks": null
+      "relatedLinks": null,
+      "payoutTiming": "2027年2月15日頃",
+      "pointExpiry": "2027年3月31日23:59まで"
     },
     {
       "id": "apple-hatsuuri-2027",
@@ -90,7 +91,9 @@
       "image": null,
       "detailMode": null,
       "benefits": null,
-      "relatedLinks": null
+      "relatedLinks": null,
+      "payoutTiming": null,
+      "pointExpiry": null
     },
     {
       "id": "googleplay-digital-gift-20261210",
@@ -112,8 +115,7 @@
       ],
       "cautions": [
         "公式ページで「特典金額が上限に達したためキャンペーンを終了」と告知済み（2026年12月30日確認）。新規参加はできない",
-        "先着のため早期終了する場合があった。iOS・PCブラウザからは購入不可",
-        "Google Playギフトコードのプレゼントメールは2027年2月2日配信予定、Uberギフトカードは当選者のみに2027年1月22日配信予定（公式告知）"
+        "先着のため早期終了する場合があった。iOS・PCブラウザからは購入不可"
       ],
       "officialUrl": "https://vdpro.jp/google_gifting02/",
       "sourceName": "Google Play デジタルギフト キャンペーン事務局",
@@ -141,7 +143,9 @@
       "statusOverride": "ended-early",
       "detailMode": null,
       "benefits": null,
-      "relatedLinks": null
+      "relatedLinks": null,
+      "payoutTiming": "Google Playギフトコードは2027年2月2日メール配信予定（Uberギフトカードは当選者のみに2027年1月22日配信予定）",
+      "pointExpiry": null
     },
     {
       "id": "rakuten-rebates-apple-2027",
@@ -161,8 +165,7 @@
         "楽天リーベイツ経由で対象製品を購入"
       ],
       "cautions": [
-        "税抜金額が対象",
-        "特典分は2027/03/15頃進呈の期間限定ポイント（180日間）"
+        "税抜金額が対象"
       ],
       "officialUrl": "https://www.rebates.jp/event/apple-new-year/",
       "sourceName": "楽天リーベイツ",
@@ -183,7 +186,9 @@
       "image": null,
       "detailMode": null,
       "benefits": null,
-      "relatedLinks": null
+      "relatedLinks": null,
+      "payoutTiming": "2027年3月15日頃進呈",
+      "pointExpiry": "期間限定ポイント（180日間）"
     },
     {
       "id": "googleplay-yahoo-coupon-20261229",
@@ -228,7 +233,9 @@
       },
       "detailMode": null,
       "benefits": null,
-      "relatedLinks": null
+      "relatedLinks": null,
+      "payoutTiming": null,
+      "pointExpiry": null
     },
     {
       "id": "mercari-card-20261208",
@@ -270,7 +277,9 @@
       },
       "detailMode": null,
       "benefits": null,
-      "relatedLinks": null
+      "relatedLinks": null,
+      "payoutTiming": null,
+      "pointExpiry": null
     },
     {
       "id": "amazon-dpoint-hatsuuri-2027",
@@ -309,7 +318,9 @@
       "affiliateUrl": "https://www.amazon.co.jp/b?ie=UTF8&node=224353495051&tag=happy-nap-22",
       "detailMode": null,
       "benefits": null,
-      "relatedLinks": null
+      "relatedLinks": null,
+      "payoutTiming": null,
+      "pointExpiry": null
     },
     {
       "id": "amazon-hatsuuri-pointup-2027",
@@ -351,7 +362,9 @@
       "affiliateUrl": "https://www.amazon.co.jp/hatsuuri?tag=happy-nap-22",
       "detailMode": null,
       "benefits": null,
-      "relatedLinks": null
+      "relatedLinks": null,
+      "payoutTiming": null,
+      "pointExpiry": null
     },
     {
       "id": "appstore-paypay-20261228",
@@ -371,7 +384,7 @@
         "Appleアプリ内購入・Appleのサービスの支払いをPayPayで行う"
       ],
       "cautions": [
-        "還元率と付与時期は公式ストーリーに明記なし"
+        "還元率は公式ストーリーに明記なし"
       ],
       "officialUrl": "https://apps.apple.com/jp/story/id6828776715",
       "sourceName": "App Store",
@@ -390,7 +403,9 @@
       "image": null,
       "detailMode": null,
       "benefits": null,
-      "relatedLinks": null
+      "relatedLinks": null,
+      "payoutTiming": "公式ストーリーに明記なし",
+      "pointExpiry": null
     },
     {
       "id": "biccamera-dpay-20261226",
@@ -433,7 +448,9 @@
       },
       "detailMode": null,
       "benefits": null,
-      "relatedLinks": null
+      "relatedLinks": null,
+      "payoutTiming": null,
+      "pointExpiry": null
     },
     {
       "id": "seven-vpoint-friday-20261225",
@@ -452,9 +469,7 @@
         "エントリー必須",
         "対象金曜日（12/25・01/01・01/08・01/15・01/22・01/29）にVポイントPayスマホVisaタッチ決済"
       ],
-      "cautions": [
-        "キャンペーン分は2027年3月末頃付与"
-      ],
+      "cautions": [],
       "officialUrl": "https://www.smbc-card.com/mem/cardinfo/26/cardinfo7245017.jsp",
       "sourceName": "三井住友カード",
       "firstReportedAt": "2026-12-24T17:00:00+09:00",
@@ -472,7 +487,9 @@
       "image": null,
       "detailMode": null,
       "benefits": null,
-      "relatedLinks": null
+      "relatedLinks": null,
+      "payoutTiming": "キャンペーン分は2027年3月末頃",
+      "pointExpiry": null
     },
     {
       "id": "akita-city-cashless-20270104",
@@ -511,7 +528,9 @@
       "detailMode": null,
       "benefits": null,
       "relatedLinks": null,
-      "audienceNote": "秋田市内の対象店舗で支払う人（市内在住問わず）"
+      "audienceNote": "秋田市内の対象店舗で支払う人（市内在住問わず）",
+      "payoutTiming": null,
+      "pointExpiry": null
     },
     {
       "id": "teppay-newoman-takanawa-20261214",
@@ -553,7 +572,9 @@
       "image": null,
       "detailMode": null,
       "benefits": null,
-      "relatedLinks": null
+      "relatedLinks": null,
+      "payoutTiming": null,
+      "pointExpiry": null
     },
     {
       "id": "welcia-card-20261214",
@@ -591,7 +612,9 @@
       "image": null,
       "detailMode": null,
       "benefits": null,
-      "relatedLinks": null
+      "relatedLinks": null,
+      "payoutTiming": null,
+      "pointExpiry": null
     },
     {
       "id": "rakutenpay-newyear-omikuji-2027",
@@ -612,8 +635,7 @@
         "楽天ペイで期間中500円（税込）以上支払い（順番は問わない）"
       ],
       "cautions": [
-        "請求書払いは対象外",
-        "特典ポイントは2027年4月30日頃進呈予定"
+        "請求書払いは対象外"
       ],
       "officialUrl": "https://r10.to/hYhw8D",
       "sourceName": "楽天ペイ",
@@ -639,7 +661,9 @@
       },
       "detailMode": null,
       "benefits": null,
-      "relatedLinks": null
+      "relatedLinks": null,
+      "payoutTiming": "2027年4月30日頃進呈予定",
+      "pointExpiry": null
     },
     {
       "id": "mufg-debit-applepay-20261221",
@@ -660,7 +684,6 @@
       ],
       "cautions": [
         "ビジネスデビットは対象外",
-        "2027年4月末までに決済口座へ入金",
         "チャージ系が対象かは公式ページに記載なし"
       ],
       "officialUrl": "https://www.bk.mufg.jp/tsukau/debit/lp/202612/index.html",
@@ -688,7 +711,9 @@
       },
       "detailMode": null,
       "benefits": null,
-      "relatedLinks": null
+      "relatedLinks": null,
+      "payoutTiming": "2027年4月末までに決済口座へ入金",
+      "pointExpiry": null
     },
     {
       "id": "airwallet-referral-202612",
@@ -795,7 +820,9 @@
           "url": "https://x.com/happynapx/status/2136091081825538481"
         }
       ],
-      "officialUrl": null
+      "officialUrl": null,
+      "payoutTiming": null,
+      "pointExpiry": null
     },
     {
       "id": "wesmo-icoca-charge-20261201",
@@ -819,7 +846,7 @@
       "cautions": [
         "Wesmo!とモバイルICOCAのWESTER IDが同一であること。特典は期間中1人1回のみ",
         "通常のチャージはポイント還元対象外。還元ポイントは小数点以下切り捨て",
-        "ポイントは翌月下旬に期間・用途限定ポイントで付与予定、有効期限は還元後〜翌月末。Wesmo!での支払いやICOCAへのチャージには利用不可"
+        "還元ポイントはWesmo!での支払いやICOCAへのチャージには利用不可"
       ],
       "officialUrl": "https://wester.jr-odekake.net/campaign/detail/012027111301",
       "sourceName": "WESTERポータル",
@@ -840,7 +867,9 @@
       "image": null,
       "detailMode": null,
       "benefits": null,
-      "relatedLinks": null
+      "relatedLinks": null,
+      "payoutTiming": "翌月下旬（期間・用途限定ポイント）",
+      "pointExpiry": "還元後〜翌月末"
     }
   ]
 }

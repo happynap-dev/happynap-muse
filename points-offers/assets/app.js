@@ -311,6 +311,8 @@ function benefitEntries(item) {
       conditions: Array.isArray(entry.conditions) ? entry.conditions : [],
       cautions: Array.isArray(entry.cautions) ? entry.cautions : [],
       referralCode: entry.referralCode || null,
+      payoutTiming: entry.payoutTiming || null,
+      pointExpiry: entry.pointExpiry || null,
       referralCodeLabel: entry.referralCodeLabel || null,
       url: isHttps(entry.url) ? entry.url : null,
       // 表示は「公式ページ」に短縮されるが、読み上げではどの特典の
@@ -579,6 +581,11 @@ function renderCard(item, today) {
     rows.push(["上限", item.cap]);
   }
   if (item.efficientSpend) rows.push(["上限到達の支払額", item.efficientSpend]);
+  // 付与時期・ポイント有効期限は専用行（相談3、2026-12-30決定）。
+  // ⚠️注意に埋めず payoutTiming / pointExpiry に持つ。特典ごとに
+  // 違う場合は benefits[] 側に持ち、特典セット／一覧の中で出す
+  if (item.payoutTiming) rows.push(["付与時期", item.payoutTiming]);
+  if (item.pointExpiry) rows.push(["ポイント有効期限", item.pointExpiry]);
   if ((item.entryStartAt || item.entryEndAt) &&
       !(item.entryStartAt === item.startAt && item.entryEndAt === item.endAt)) {
     rows.splice(1, 0, ["✅エントリー期間",
@@ -660,6 +667,12 @@ function renderCard(item, today) {
           if (entry.efficientSpend) {
             set.appendChild(el("p", "benefit-set-sub", "上限到達の支払額：" + entry.efficientSpend));
           }
+          if (entry.payoutTiming) {
+            set.appendChild(el("p", "benefit-set-sub", "付与時期：" + entry.payoutTiming));
+          }
+          if (entry.pointExpiry) {
+            set.appendChild(el("p", "benefit-set-sub", "ポイント有効期限：" + entry.pointExpiry));
+          }
           const addSetList = (heading, list, headingClass) => {
             if (list.length === 0) return;
             set.appendChild(el("p", "detail-heading" + (headingClass ? " " + headingClass : ""), heading));
@@ -696,6 +709,13 @@ function renderCard(item, today) {
             li.appendChild(document.createTextNode(" "));
           }
           appendBenefitText(li, entry.text);
+          if (entry.payoutTiming || entry.pointExpiry) {
+            const sub = el("span", "benefit-set-sub");
+            sub.textContent = [entry.payoutTiming ? "付与時期：" + entry.payoutTiming : null,
+              entry.pointExpiry ? "ポイント有効期限：" + entry.pointExpiry : null]
+              .filter(Boolean).join("／");
+            li.appendChild(sub);
+          }
           if (entry.referralCode) {
             const codeRow = el("span", "referral-code-row");
             codeRow.appendChild(referralCodeBox(entry.referralCode, entry.referralCodeLabel));
@@ -1043,7 +1063,7 @@ function matchesFilters(item, filters, today) {
   if (filters.query) {
     const haystack = [
       item.title, item.category, item.summary, item.benefit, item.sourceName,
-      item.headline, item.comment, item.audienceNote,
+      item.headline, item.comment, item.audienceNote, item.payoutTiming, item.pointExpiry,
       item.referralCode || "",
       Array.isArray(item.benefits)
         ? item.benefits.map((entry) =>
