@@ -390,7 +390,7 @@
       ],
       "effortMinutes": null,
       "ratePercent": 20,
-      "maxBenefitYen": null,
+      "maxBenefitYen": 500,
       "image": null
     },
     {
