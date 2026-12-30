@@ -945,9 +945,11 @@ function renderCard(item, today) {
       }
       a.appendChild(icon);
     }
-    a.appendChild(document.createTextNode("キャンペーンページ（" + (item.sourceName || "公式") + "）"));
+    // 括弧内の出典名はサービス名とずれるため出さない（相談12、
+    // 2026-12-30ユーザー決定。serviceName欄も追加しない）
+    a.appendChild(document.createTextNode("キャンペーンページ"));
     a.setAttribute("aria-label",
-      "キャンペーンページ（" + (item.sourceName || "公式") + "）（別タブで開く）");
+      item.title + "のキャンペーンページ（別タブで開く）");
     a.href = isHttps(item.affiliateUrl) ? item.affiliateUrl : item.officialUrl;
     a.target = "_blank";
     a.rel = "noopener sponsored";
