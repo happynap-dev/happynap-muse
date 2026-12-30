@@ -205,3 +205,17 @@ details li+li{margin-top:.3em}
   .category-tile-emoji,.category-tile-label,.category-tile-count{font-size:.72rem}
 }
 .benefit-list .benefit-set-sub{display:block}
+
+/* 🔺上限ブロック（相談16）: 特典額と上限到達の利用金額を並べる。
+   合計上限は特典リストの1⃣より上、個別上限は特典の最後。
+   見出しは特典見出しより一段落とす（第3段） */
+.cap-block{margin:.45em 0 .35em .55em}
+.cap-block-total{margin-top:.3em}
+.cap-heading{margin:0 0 .15em;font-size:.95rem;font-weight:800;color:var(--muted)}
+.cap-block-total .cap-heading{color:var(--fg)}
+.cap-rows{display:grid;grid-template-columns:4.2em 1fr;gap:.1em .6em;margin:0;font-size:.95rem}
+.cap-rows dt{color:var(--muted);font-weight:600;white-space:nowrap}
+.cap-rows dd{margin:0;min-width:0}
+.cap-block-total .cap-rows dd{font-weight:700}
+.benefit-set .cap-block{margin-left:0}
+.benefit-list .cap-block{margin-left:0}

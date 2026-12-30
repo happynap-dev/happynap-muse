@@ -17,6 +17,7 @@
       "entryEndAt": "2027-01-03",
       "benefit": "購入金額5,000円以上で2倍、10,000円以上で3倍、30,000円以上で5倍、45,000円以上で7倍",
       "cap": "特典上限5,000ポイント（期間限定）",
+      "capScope": null,
       "efficientSpend": "7倍は45,000円以上で到達。上限5,000ポイントは税率10％の商品だけで税込約91,700円の買い物で到達",
       "conditions": [
         "全楽天会員が対象でエントリー必須",
@@ -68,6 +69,7 @@
       "entryEndAt": null,
       "benefit": "対象製品購入でApple Gift Card（最高48,000円分）\n対象iPhone購入でDarumaデザインAirTag（先着115,000名）",
       "cap": "Apple Gift Cardは最高48,000円分（AirTagは現物・先着）",
+      "capScope": null,
       "efficientSpend": null,
       "conditions": [
         "対象製品の購入"
@@ -111,6 +113,7 @@
       "entryEndAt": "2027-01-08",
       "benefit": "確定分：購入額の最大20％分のGoogle Playギフトコード（5,000円購入で1,000円分、10,000円以上で2,000円分など）\n抽選分：抽選555名にUberギフトカード10,000円分（合計に含めない）",
       "cap": "特典上限60,000円分（3ターム計300,000円分購入）。抽選分は含めない",
+      "capScope": null,
       "efficientSpend": "購入1回あたり10,000円ちょうどが最大効率（購入金額の合算不可）",
       "conditions": [
         "Google Playストア（Androidアプリのみ）で対象のデジタルギフトカードを1回500円以上購入",
@@ -166,6 +169,7 @@
       "entryEndAt": "2027-01-01",
       "benefit": "対象製品購入で3％還元\n事前エントリーで1.5％還元\n楽天カード分割払いで1.5％還元（上限3,000P）",
       "cap": "合計上限の明記なし（分割払い分は上限3,000P）",
+      "capScope": null,
       "efficientSpend": "分割払い分は税抜20万円で上限到達",
       "conditions": [
         "事前エントリー（2027/01/01 23:59まで）",
@@ -211,6 +215,7 @@
       "entryEndAt": null,
       "benefit": "購入額の10％OFF",
       "cap": "割引上限額の明記なし（10,000円券で1,000円OFFの計算）",
+      "capScope": null,
       "efficientSpend": null,
       "conditions": [
         "クーポン取得必須",
@@ -262,6 +267,7 @@
       "entryEndAt": null,
       "benefit": "99％OFFクーポン（上限4,000円）\n50％OFFクーポン（上限1,000円）\n1,000P\n購入・販売で最大2,000P\n100％還元（上限4,500P）",
       "cap": "合計最大12,500円分相当",
+      "capScope": "total",
       "efficientSpend": null,
       "conditions": [
         "メルカードに初めて入会"
@@ -308,6 +314,7 @@
       "entryEndAt": "2027-01-07",
       "benefit": "dポイント初連携で20％還元（上限1,000P）\ndポイント利用＋購入で抽選（最大100,000P、別条件）",
       "cap": "確定分の上限1,000P（抽選分は別）",
+      "capScope": null,
       "efficientSpend": "5,000円で上限到達",
       "conditions": [
         "エントリー必須",
@@ -350,6 +357,7 @@
       "entryEndAt": "2027-01-07",
       "benefit": "追加分のAmazonポイント（期間限定）。プライム会員・Amazon Mastercard利用・対象カテゴリー購入で還元率アップ（個別率は公式発表に明記なし）",
       "cap": "上限5,000ポイント",
+      "capScope": null,
       "efficientSpend": null,
       "conditions": [
         "エントリー必須",
@@ -397,6 +405,7 @@
       "entryEndAt": null,
       "benefit": "最大1,000ポイント（1回上限100P・期間中10回まで）",
       "cap": "上限1,000P",
+      "capScope": null,
       "efficientSpend": null,
       "conditions": [
         "クーポン取得必須",
@@ -441,6 +450,7 @@
       "entryEndAt": null,
       "benefit": "店舗でd払い利用により＋5％還元（上限2,000P）\nネットは店舗と同様に＋5％還元（上限2,000P）",
       "cap": "合計最大4,000P",
+      "capScope": "total",
       "efficientSpend": "各40,000円で上限到達",
       "conditions": [
         "エントリー必須",
@@ -489,6 +499,7 @@
       "entryEndAt": "2027-01-29",
       "benefit": "キャンペーン分：対象金曜日のVポイントPayスマホVisaタッチ決済で10％還元（上限500P）\nその他分：通常0.5％＋セブン特典9.0％＋セブンマイル0.5％で合計10％還元",
       "cap": "合計上限の明記なし（キャンペーン分は上限500P）",
+      "capScope": null,
       "efficientSpend": "対象日合計5,000円でキャンペーン分上限到達",
       "conditions": [
         "エントリー必須",
@@ -531,6 +542,7 @@
       "entryEndAt": null,
       "benefit": "au PAY：最大30％還元（上限6,000円相当）\nd払い・AEON Pay・メルペイ・PayPay：au PAYと同様に最大30％還元（各上限6,000円相当）",
       "cap": "5決済すべて上限までで合計最大30,000円相当",
+      "capScope": "total",
       "efficientSpend": "各決済20,000円支払いで上限到達",
       "conditions": [
         "秋田市内の対象店舗で対象決済を利用"
@@ -575,6 +587,7 @@
       "entryEndAt": null,
       "benefit": "利用金額の20％をteppayポイント（期間限定）で還元（上限5,000P）\nルミネカード連携時はルミネカード5％OFF特典と両方適用",
       "cap": "上限5,000P",
+      "capScope": null,
       "efficientSpend": "合計25,000円で上限5,000Pに到達",
       "conditions": [
         "買い物前にteppay内のキャンペーン詳細からエントリー必須",
@@ -622,6 +635,7 @@
       "entryEndAt": null,
       "benefit": "新規入会キャンペーン分：利用額の10％還元（上限7,000円分）\n恒常特典分：1,000WAON POINT",
       "cap": "合計最大8,000円相当",
+      "capScope": "total",
       "efficientSpend": "7万円利用で上限到達",
       "conditions": [
         "Webで新規入会",
@@ -664,6 +678,7 @@
       "entryEndAt": "2027-02-01",
       "benefit": "抽選分：超大吉10,000ポイント、大吉1,000ポイント、中吉100ポイント、小吉1ポイント（当選人数・確率は公式明記なし）\n確定分：はじめて・久しぶりの利用者は100ポイント以上",
       "cap": "抽選分は最大10,000ポイント（確定分は対象者により100ポイント以上）",
+      "capScope": null,
       "efficientSpend": null,
       "conditions": [
         "エントリーしておみくじを1回引く",
@@ -715,6 +730,7 @@
       "entryEndAt": null,
       "benefit": "Apple Pay利用額の50％を現金キャッシュバック",
       "cap": "上限1,500円／登録カード（口座）",
+      "capScope": null,
       "efficientSpend": "3,000円利用で上限到達",
       "conditions": [
         "エントリー必須",
@@ -766,6 +782,7 @@
       "entryEndAt": null,
       "benefit": "被紹介者の特典：招待コード入力＋本人確認完了でCOIN+残高1,000円分［〜1/18］／紹介者の特典：10名以上紹介で抽選30名に100,000円分（合計に含めない）\n初回登録の特典：新規登録＋本人確認＋累計15,000円以上チャージで2,000Pontaポイント［〜1/18］\n三菱UFJ初回チャージ：三菱UFJ銀行から初回チャージで5,000円分［エントリー受付一時停止中・参考］初回登録の特典と併用不可のため合計に含めない\nQR決済：15％還元・上限500円分（3,334円の利用まで）［〜1/5］\nVisaカード初回決済：20％還元・上限1,000円分（5,000円の利用まで）［〜3/31］\nファミチキ：初回チャージ累計3,000円以上でファミチキ2個無料クーポン［〜1/7］現物のため合計に含めない\nLINE／KONAMI：LINE友だち追加でCOIN+残高500円分＋KONAMI GamesストアVisa決済50％還元・上限1,000円分（2,000円の利用まで）［〜1/12］\nVisa決済抽選：4回に1回で100％／4％還元［〜1/5］抽選のため合計に含めない",
       "cap": "新規向け本人合計6,000円相当（招待1,000円＋初回登録2,000P＋QR決済500円＋Visa初回決済1,000円＋LINE／KONAMI 1,500円。三菱UFJ・ファミチキ・抽選は含めない）",
+      "capScope": "total",
       "efficientSpend": null,
       "conditions": [
         "特典ごとにエントリーが必要なものがあるため、各公式ページで確認",
@@ -877,6 +894,7 @@
       "entryEndAt": null,
       "benefit": "モバイルICOCAへの月間累計チャージ金額の10％分をWESTERポイント（期間・用途限定）で還元",
       "cap": "上限500P（5,000円チャージ分）。期間中1人1回のみ",
+      "capScope": null,
       "efficientSpend": "5,000円チャージで上限500Pに到達",
       "conditions": [
         "Wesmo!オンラインカードを発行（本人確認が必要）",

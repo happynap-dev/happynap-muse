@@ -370,6 +370,35 @@ function benefitEntries(item) {
     });
 }
 
+// 上限の書き方（相談16、2026-12-30ユーザー決定）:
+//   🔺上限
+//   特典　ｘｘｘ
+//   利用金額　ｘｘｘ
+// 合計上限を訴求している案件（capScope="total"、メルカード・
+// ビックカメラ等）は特典リストの1⃣より上に「🔺合計上限」として出し、
+// 個別の上限は特典の最後に「🔺上限」で出す。特典文の言い換えになる
+// 上限（App Store PayPay「上限1,000P」等）も、統一的に上限が書いて
+// あった方が分かりやすいため残す（削除しない）。
+// cap は上限の特典額、efficientSpend は上限到達の利用金額。
+function capBlock(cap, efficientSpend, isTotal) {
+  if (!cap && !efficientSpend) return null;
+  const block = el("div", "cap-block" + (isTotal ? " cap-block-total" : ""));
+  const heading = el("p", "cap-heading");
+  heading.appendChild(headingLabel(isTotal ? "🔺合計上限" : "🔺上限"));
+  block.appendChild(heading);
+  const dl = el("dl", "cap-rows");
+  if (cap) {
+    dl.appendChild(el("dt", null, "特典"));
+    dl.appendChild(el("dd", null, cap));
+  }
+  if (efficientSpend) {
+    dl.appendChild(el("dt", null, "利用金額"));
+    dl.appendChild(el("dd", null, efficientSpend));
+  }
+  block.appendChild(dl);
+  return block;
+}
+
 // 当サイトの紹介コード（招待コード）は、本文に埋めず太字・等幅・
 // 大きめの専用表示にし、PR表記とコピーボタンを付ける
 // （2026-12-30ユーザー決定）。データは benefits[].referralCode
@@ -624,12 +653,9 @@ function renderCard(item, today) {
   if (item.audienceNote) {
     rows.splice(1, 0, ["👤対象者", item.audienceNote]);
   }
-  // 上限が特典文にそのまま含まれる案件（Apple・メルカード等）は
-  // 隣接行で同じ数字を繰り返さない
-  if (item.cap && !(item.benefit && item.benefit.includes(item.cap))) {
-    rows.push(["上限", item.cap]);
-  }
-  if (item.efficientSpend) rows.push(["上限到達の支払額", item.efficientSpend]);
+  // 上限（cap / efficientSpend）は独立行にせず、🎁特典の中で
+  // 🔺上限ブロックとして出す（相談16）。合計上限は特典リストの
+  // 1⃣より上、個別上限は特典の最後。言い換えの上限も統一的に残す
   // 付与時期・ポイント有効期限は専用行（相談3、2026-12-30決定）。
   // ⚠️注意に埋めず payoutTiming / pointExpiry に持つ。特典ごとに
   // 違う場合は benefits[] 側に持ち、特典セット／一覧の中で出す
@@ -661,23 +687,21 @@ function renderCard(item, today) {
   // 短い項目はラベル列＋値列のグリッド、長い項目（特典の内訳等）は
   // ラベルを上に置いて全幅で出す。値列はスマホ幅で約200pxしかなく、
   // 長文を入れると何行にも折り返して読みにくいため。
-  // 上限・上限到達の支払額は特典の補足なのでラベルを一段落とす
+  // 🔺上限は特典の補足なので見出しを一段落とす（capBlock）
   // 全幅項目を挟むとグリッドが分かれるため、ラベル列幅はカード内で
   // 統一する（分かれたグリッドごとに最長ラベルが違うと値の左端がずれる）
   // ラベル列幅は見出しの左バー＋絵文字スロット分も含めて見積もる
   // （絵文字は1文字分でなく固定幅スロット1.25emで描画される）
   const shortLabelEm = Math.max(0, ...rows
     .filter(([term, value]) => value &&
-      !(term === "🎁特典" && (String(value).includes("\n") ||
-        (Array.isArray(item.benefitLinks) && item.benefitLinks.length > 0) ||
-        (Array.isArray(item.benefits) && item.benefits.length > 0))) &&
+      term !== "🎁特典" &&
       String(value).length <= 36)
     .map(([term]) => [...term.replace(/\uFE0F/g, "")].length + 0.8));
   let metaGrid = null;
   let benefitAnchor = null;
   for (const [term, value] of rows) {
     if (!value) continue;
-    const sub = term === "上限" || term === "上限到達の支払額";
+    const sub = false;
     // 複数特典は特典ごとに分けて出す（混ぜない）。詳細の記載方法は
     // detailMode で指定する:
     //   benefit-sets（デフォルト）: 特典1件ごとに特典・条件・注意等の
@@ -688,8 +712,7 @@ function renderCard(item, today) {
     const entries = benefitEntries(item);
     const hasBenefitRecords = Array.isArray(item.benefits) && item.benefits.length > 0;
     const benefitsOnly = item.detailMode === "benefits-only";
-    if (term === "🎁特典" && (entries.length > 1 || entries.some((entry) => entry.url) ||
-        (hasBenefitRecords && !benefitsOnly))) {
+    if (term === "🎁特典") {
       metaGrid = null;
       const wide = el("div", "meta-wide");
       benefitAnchor = wide;
@@ -698,6 +721,13 @@ function renderCard(item, today) {
       benefitHeading.appendChild(headingLabel(
         term + (entries.length > 1 ? "（" + entries.length + "件）" : "")));
       wide.appendChild(benefitHeading);
+      // 合計上限を訴求している案件は、内訳を読む前に合計が分かるよう
+      // 特典リストの1⃣より上に置く（相談16）
+      const isTotalCap = item.capScope === "total";
+      if (isTotalCap) {
+        const totalBlock = capBlock(item.cap, item.efficientSpend, true);
+        if (totalBlock) wide.appendChild(totalBlock);
+      }
       if (hasBenefitRecords && !benefitsOnly) {
         entries.forEach((entry, index) => {
           const set = el("div", "benefit-set");
@@ -719,10 +749,6 @@ function renderCard(item, today) {
             const codeP = el("p", "referral-code-row");
             codeP.appendChild(referralCodeBox(entry.referralCode, entry.referralCodeLabel));
             set.appendChild(codeP);
-          }
-          if (entry.cap) set.appendChild(el("p", "benefit-set-sub", "上限：" + entry.cap));
-          if (entry.efficientSpend) {
-            set.appendChild(el("p", "benefit-set-sub", "上限到達の支払額：" + entry.efficientSpend));
           }
           if (entry.payoutTiming) {
             set.appendChild(el("p", "benefit-set-sub", "付与時期：" + entry.payoutTiming));
@@ -749,6 +775,9 @@ function renderCard(item, today) {
           // （X投稿案の区分に合わせる。相談11、2026-12-30ユーザー決定）
           addSetList("📌備考", entry.notes);
           addSetList("⚠️注意", entry.cautions, "detail-heading-caution");
+          // 個別の上限はその特典の最後に🔺上限ブロックで出す（相談16）
+          const entryCapBlock = capBlock(entry.cap, entry.efficientSpend, false);
+          if (entryCapBlock) set.appendChild(entryCapBlock);
           const setLinks = el("p", "benefit-set-links");
           const urlButton = benefitUrlButton(entry);
           if (urlButton) setLinks.appendChild(urlButton);
@@ -783,6 +812,8 @@ function renderCard(item, today) {
             codeRow.appendChild(referralCodeBox(entry.referralCode, entry.referralCodeLabel));
             li.appendChild(codeRow);
           }
+          const entryCapBlock = capBlock(entry.cap, entry.efficientSpend, false);
+          if (entryCapBlock) li.appendChild(entryCapBlock);
           const urlButton = benefitUrlButton(entry);
           if (urlButton) {
             li.appendChild(document.createTextNode(" "));
@@ -795,6 +826,14 @@ function renderCard(item, today) {
           ul.appendChild(li);
         });
         wide.appendChild(ul);
+      }
+      // 個別上限（合計でない案件側 cap）は特典の最後に🔺上限で出す。
+      // benefit-sets表示で特典ごとの cap がある場合は各セット内に出るため、
+      // 案件側 cap は合計上限のときだけ（上で表示済み）扱い、ここでは出さない
+      if (!isTotalCap && !(hasBenefitRecords && !benefitsOnly &&
+          entries.some((entry) => entry.cap || entry.efficientSpend))) {
+        const block = capBlock(item.cap, item.efficientSpend, false);
+        if (block) wide.appendChild(block);
       }
       details.appendChild(wide);
     } else if (String(value).length > 36) {
