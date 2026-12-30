@@ -22,7 +22,7 @@
 body{margin:0 auto;max-width:880px;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--fg);background:var(--bg);line-height:1.7}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
-.site-header{border-bottom:6px solid var(--stripe-a);box-shadow:0 6px 0 var(--stripe-b);padding-bottom:12px;margin-bottom:8px}
+.site-header{padding-bottom:12px;margin-bottom:8px}
 .site-kicker{margin:0;font-size:.9rem}
 h1{margin:.2em 0;font-size:1.7rem}
 .site-description{color:var(--muted);margin:.2em 0}

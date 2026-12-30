@@ -34,11 +34,14 @@ const DEFAULT_CONFIG = {
 };
 
 // 自治体案件も通常の厳選キャンペーンとして扱う（2026-12-31ユーザー
-// 決定。旧「自治体キャンペーンまとめ」セクションは廃止）
-const SECTIONS = [
-  { type: "curated", title: "厳選キャンペーン" },
-  { type: "pickup", title: "とりあエントリー当たればラッキー🎯" }
-];
+// 決定。旧「自治体キャンペーンまとめ」セクションは廃止）。
+// 「とりあエントリー当たればラッキー🎯」（type=pickup）も
+// 2026-12-31ユーザー決定でこのページから削除し、別ページ作成を
+// 残タスクとした。pickup案件はデータには残すが、このページでは
+// 表示・件数に入れない。セクション見出しも置かない
+function isDisplayedOnThisPage(item) {
+  return item.type === "curated";
+}
 
 const CATEGORIES = [
   "決済", "EC", "カード", "銀行・証券", "ギフトカード",
@@ -1450,13 +1453,12 @@ function render() {
   container.textContent = "";
   let shown = 0;
 
-  for (const section of SECTIONS) {
-    const items = sortItems(
-      allItems.filter((item) => item.type === section.type && matchesFilters(item, filters, today)),
-      filters.sort
-    );
-    if (items.length === 0) continue;
-    container.appendChild(el("h2", null, section.title + "（" + items.length + "件）"));
+  const items = sortItems(
+    allItems.filter((item) => isDisplayedOnThisPage(item) &&
+      matchesFilters(item, filters, today)),
+    filters.sort
+  );
+  if (items.length > 0) {
     const grid = el("div", "card-grid");
     for (const item of items) {
       grid.appendChild(renderCard(item, today));
@@ -1496,7 +1498,7 @@ const categoryTiles = new Map();
 // 数値タグ・性質タグ・文字列検索のすべてに追随する
 function updateCategoryCounts(filters, today) {
   for (const [id, tile] of categoryTiles) {
-    const count = allItems.filter((item) =>
+    const count = allItems.filter((item) => isDisplayedOnThisPage(item) &&
       matchesFilters(item, { ...filters, category: id }, today)).length;
     tile.countEl.textContent = String(count);
     tile.chip.classList.toggle("chip-zero", count === 0);
