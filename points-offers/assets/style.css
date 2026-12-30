@@ -74,7 +74,7 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#282020;color:#fdfdfd;paddin
 .banner-headline{font-weight:800;font-size:1.4rem;line-height:1.35;padding:0 8px;text-align:center}
 .card h3{margin:0 0 .3em;font-size:1.1rem}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 .5em;justify-content:center}
-.badge{background:var(--badge-bg);color:var(--badge-fg);border-radius:999px;padding:1px 10px;font-size:.8rem}
+.badge{background:var(--badge-bg);color:var(--badge-fg);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:600;line-height:1.5}
 .badge.urgent{background:var(--accent);color:#fff}
 .headline{margin:.2em 0;font-size:1.05rem;font-weight:700}
 .headline mark{background:linear-gradient(transparent 55%,var(--marker) 55%);color:inherit;padding:0 2px}

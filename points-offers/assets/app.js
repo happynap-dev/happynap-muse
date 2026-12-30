@@ -447,51 +447,32 @@ function renderCard(item, today) {
   const badges = el("p", "badges");
   const entryStart = parseDate(item.entryStartAt);
   const entryEnd = parseDate(item.entryEndAt);
+  // バッジは全部「期限の注意喚起」に寄せて統一する
+  // （2026-12-30ユーザー決定）。形・色は全て同じ赤いピル型で、
+  // 文言は日付が分かるものは期限明示に揃える
+  // （「エントリーは○/○まで」「終了は○/○まで」「○/○に終了」）。
+  // 中止・早期終了は日付を持たないため状態名だけ出す。
+  // 「開始前」「エントリー受付中」「エントリー終了」はバッジにしない
+  // （期間タイルのm/d〜m/dとエントリータイル「要エントリー／
+  // エントリー終了」で足りる）。抽選・先着は属性タイル側に出す
   if (item.statusOverride === "cancelled") {
     badges.appendChild(badge("中止", true));
   } else if (item.statusOverride === "ended-early") {
     badges.appendChild(badge("早期終了", true));
-  } else if (status === "upcoming") {
-    // 日付バッジ（「○/○開始」等）は期間タイルと重複するため出さない
-    // （2026-12-30ユーザー決定）。バッジは状態だけに絞る
-    badges.appendChild(badge("開始前"));
-    if (entryStart && today >= entryStart &&
-        (!entryEnd || today <= new Date(entryEnd.getTime() + 24 * 3600 * 1000 - 1))) {
-      badges.appendChild(badge("エントリー受付中"));
-    }
   } else if (status === "endingSoon") {
-    badges.appendChild(badge("終了間近", true));
+    badges.appendChild(badge("終了は" + fmtMonthDay(item.endAt) + "まで", true));
   } else if (status === "ended") {
-    badges.appendChild(badge("終了"));
-  } else if (entryEnd && today > new Date(entryEnd.getTime() + 24 * 3600 * 1000 - 1)) {
-    badges.appendChild(badge("エントリー終了"));
+    badges.appendChild(badge(fmtMonthDay(item.endAt) + "に終了", true));
   }
-  // 開催中案件の「エントリー受付中」は属性タイル「要エントリー」と
-  // 重複し、期限も示さないため出さない。開始前案件で先にエントリー
-  // できる場合（上の upcoming 分岐）だけ意味がある
-  // エントリー開始日の日付はバッジでなく属性タイル側に出す
-  // （下の entry 値。日付バッジ廃止、2026-12-30ユーザー決定）。
-  // ただし「エントリーは○/○まで」は注意喚起としてバッジに残す
-  // （同日ユーザー訂正。期間タイルだけでは期限を見落とすため）
+  // 「エントリーは○/○まで」は注意喚起としてバッジに残す
+  // （期間終了より早い事前エントリー型のみ。期間タイルだけでは
+  // 期限を見落とすため。2026-12-30ユーザー決定）
   const endD = parseDate(item.endAt);
   const entryEnded = entryEnd && today > new Date(entryEnd.getTime() + 24 * 3600 * 1000 - 1);
-  if (entryEnd && status !== "ended" && !item.statusOverride) {
-    if (entryEnded && status !== "active") {
-      badges.appendChild(badge("エントリー終了", true));
-    } else if (!entryEnded && endD && entryEnd < endD) {
-      const urgent = calendarDaysUntil(entryEnd, today) <= 3;
-      badges.appendChild(badge(
-        "エントリーは" + fmtMonthDay(item.entryEndAt) + "まで", urgent));
-    }
-  }
-  // 終了扱いの案件では抽選・先着バッジを出さない（状態バッジだけで
-  // 足り、参加できない案件の性質を並べても判断材料にならない）
-  if (!endedLike && (item.type === "pickup" ||
-      (Array.isArray(item.tags) && item.tags.includes("抽選")))) {
-    badges.appendChild(badge("抽選"));
-  }
-  if (!endedLike && Array.isArray(item.tags) && item.tags.includes("先着")) {
-    badges.appendChild(badge("先着"));
+  if (entryEnd && !entryEnded && status !== "ended" && !item.statusOverride &&
+      endD && entryEnd < endD) {
+    badges.appendChild(badge(
+      "エントリーは" + fmtMonthDay(item.entryEndAt) + "まで", true));
   }
   if (item.ovss && typeof item.ovss.score === "number") {
     badges.appendChild(badge("お得指数 " + item.ovss.score));
@@ -510,8 +491,8 @@ function renderCard(item, today) {
   const audience = tags.includes("新規向け") ? "新規向け"
     : tags.includes("対象者限定") ? "対象者限定"
     : tags.includes("既存OK") ? "既存OK" : null;
-  // エントリーが終わった後もタイルが「要エントリー」のままだと
-  // バッジ「エントリー終了」と矛盾する（事前エントリー型で顕在化）
+  // エントリー終了はバッジにせず、このタイルの値で示す
+  // （2026-12-30ユーザー決定。事前エントリー型で顕在化）
   const entryRequired = tags.includes("エントリー必須") || item.entryEndAt;
   // エントリー開始がまだ先の案件は、タイル「要エントリー」だけだと
   // 今すぐできると読めるため開始日をタイルに出す（日付バッジ廃止）。
@@ -536,6 +517,15 @@ function renderCard(item, today) {
         : daysLeft != null && daysLeft > 0 ? "（あと" + daysLeft + "日）" : "");
   // 読み順は「いくら・還元率・上限」→「期限」→「エントリー・対象者」。
   // 作業時間は補助情報なので最後に置く（期間を1行目に残すため）
+  // 抽選・先着はバッジでなく属性タイルに出す（2026-12-30ユーザー決定）。
+  // 終了扱いの案件では出さない（参加できない案件の性質を並べても
+  // 判断材料にならないため。旧バッジ時代の扱いを維持）
+  const natureParts = [];
+  if (!endedLike && (item.type === "pickup" || tags.includes("抽選"))) {
+    natureParts.push("抽選");
+  }
+  if (!endedLike && tags.includes("先着")) natureParts.push("先着");
+  const nature = natureParts.length > 0 ? natureParts.join("・") : null;
   const tiles = [
     ["🉐", "還元率", item.ratePercent != null ? item.ratePercent + "%" : null],
     ["🎁", tags.includes("抽選") || item.type === "pickup" ? "最大特典（抽選）" : "特典の上限",
@@ -543,6 +533,7 @@ function renderCard(item, today) {
         ? (tags.includes("抽選") || item.type === "pickup" ? "最大" : "") +
           Number(item.maxBenefitYen).toLocaleString("ja-JP") + "円分" : null],
     ["📅", status === "upcoming" ? "期間" : "期間（終了日）", period],
+    ["🎯", "特典の性質", nature],
     ["✅", "エントリー", entry],
     ["👤", "対象者", audience],
     ["⏱", "作業時間の目安", item.effortMinutes != null ? "約" + item.effortMinutes + "分" : null]
@@ -810,7 +801,7 @@ function renderCard(item, today) {
   }
   if (item.ovss && item.ovss.note) details.appendChild(el("p", null, "お得指数: " + item.ovss.note));
   // タグは特典→条件→注意の流れを切らないよう詳細の末尾に置く。
-  // 対象者・エントリー・抽選・先着はタイル／バッジで出ているため
+  // 対象者・エントリー・抽選・先着は属性タイルで出ているため
   // 詳細では繰り返さず、性質タグ（期間限定ポイント等）だけ出す
   const detailTags = (Array.isArray(item.tags) ? item.tags : []).filter((tag) =>
     !["エントリー必須", "エントリー不要", "新規向け", "既存OK",
