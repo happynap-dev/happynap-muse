@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T21:11:16+09:00",
+  "generatedAt": "2026-12-30T23:37:10+09:00",
   "source": "厳選キャンペーン速報",
   "deletedIds": [],
   "linkswitchVcPid": "890030181",
@@ -95,8 +95,22 @@
       "ratePercent": null,
       "maxBenefitYen": 48000,
       "image": null,
-      "detailMode": null,
-      "benefits": null,
+      "detailMode": "benefit-sets",
+      "benefits": [
+        {
+          "label": "Apple Gift Card",
+          "benefit": "対象製品購入でApple Gift Card（最高48,000円分）",
+          "cap": "最高48,000円分"
+        },
+        {
+          "label": "AirTag",
+          "benefit": "対象iPhone購入でDarumaデザインAirTag（先着115,000名）",
+          "cap": "先着115,000名",
+          "notes": [
+            "現物・先着"
+          ]
+        }
+      ],
       "relatedLinks": null,
       "payoutTiming": null,
       "pointExpiry": null
@@ -151,10 +165,24 @@
         "capturedAt": "2026-12-30"
       },
       "statusOverride": "ended-early",
-      "detailMode": null,
-      "benefits": null,
+      "detailMode": "benefit-sets",
+      "benefits": [
+        {
+          "label": "確定分",
+          "benefit": "購入額の最大20％分のGoogle Playギフトコード（5,000円購入で1,000円分、10,000円以上で2,000円分など）",
+          "cap": "特典上限60,000円分（3ターム計300,000円分購入）",
+          "efficientSpend": "購入1回あたり10,000円ちょうどが最大効率（購入金額の合算不可）",
+          "payoutTiming": "2027年2月2日メール配信予定"
+        },
+        {
+          "label": "抽選分",
+          "benefit": "抽選555名にUberギフトカード10,000円分（合計に含めない）",
+          "cap": "10,000円分（抽選555名）",
+          "payoutTiming": "当選者のみに2027年1月22日配信予定"
+        }
+      ],
       "relatedLinks": null,
-      "payoutTiming": "Google Playギフトコードは2027年2月2日メール配信予定（Uberギフトカードは当選者のみに2027年1月22日配信予定）",
+      "payoutTiming": null,
       "pointExpiry": null
     },
     {
@@ -201,7 +229,8 @@
       "benefits": null,
       "relatedLinks": null,
       "payoutTiming": "2027年3月15日頃進呈",
-      "pointExpiry": "期間限定ポイント（180日間）"
+      "pointExpiry": "期間限定ポイント（180日間）",
+      "benefitCount": 1
     },
     {
       "id": "googleplay-yahoo-coupon-20261229",
@@ -303,8 +332,34 @@
         "sourceUrl": "https://campaign.jp.mercari.com/pages/ex_mercard_1/index.html",
         "capturedAt": "2026-12-29"
       },
-      "detailMode": null,
-      "benefits": null,
+      "detailMode": "benefit-sets",
+      "benefits": [
+        {
+          "label": "99％OFFクーポン",
+          "benefit": "99％OFFクーポン（上限4,000円）",
+          "cap": "上限4,000円"
+        },
+        {
+          "label": "50％OFFクーポン",
+          "benefit": "50％OFFクーポン（上限1,000円）",
+          "cap": "上限1,000円"
+        },
+        {
+          "label": "1,000P",
+          "benefit": "1,000P",
+          "cap": "1,000P"
+        },
+        {
+          "label": "購入・販売",
+          "benefit": "購入・販売で最大2,000P",
+          "cap": "最大2,000P"
+        },
+        {
+          "label": "100％還元",
+          "benefit": "100％還元（上限4,500P）",
+          "cap": "上限4,500P"
+        }
+      ],
       "relatedLinks": null,
       "payoutTiming": null,
       "pointExpiry": null
@@ -324,8 +379,7 @@
       "capScope": null,
       "efficientSpend": "5,000円で上限到達",
       "conditions": [
-        "エントリー必須",
-        "dポイントを初めてAmazonに連携"
+        "エントリー必須"
       ],
       "notes": [],
       "cautions": [],
@@ -346,8 +400,26 @@
       "maxBenefitYen": 1000,
       "image": null,
       "affiliateUrl": "https://www.amazon.co.jp/b?ie=UTF8&node=224353495051&tag=happy-nap-22",
-      "detailMode": null,
-      "benefits": null,
+      "detailMode": "benefit-sets",
+      "benefits": [
+        {
+          "label": "dポイント初連携",
+          "benefit": "dポイント初連携で20％還元（上限1,000P）",
+          "cap": "上限1,000P",
+          "efficientSpend": "5,000円で上限到達",
+          "conditions": [
+            "dポイントを初めてAmazonに連携"
+          ]
+        },
+        {
+          "label": "抽選",
+          "benefit": "dポイント利用＋購入で抽選（最大100,000P、別条件）",
+          "cap": "最大100,000P",
+          "conditions": [
+            "dポイント利用＋購入"
+          ]
+        }
+      ],
       "relatedLinks": null,
       "payoutTiming": null,
       "pointExpiry": null
@@ -464,8 +536,7 @@
       ],
       "efficientSpend": "各40,000円で上限到達",
       "conditions": [
-        "エントリー必須",
-        "店舗・ネットそれぞれ合計5,000円以上利用"
+        "エントリー必須"
       ],
       "notes": [],
       "cautions": [],
@@ -492,8 +563,25 @@
         "sourceUrl": "https://dpoint.docomo.ne.jp/static/cp/lp_928074_PB7934/",
         "capturedAt": "2026-12-29"
       },
-      "detailMode": null,
-      "benefits": null,
+      "detailMode": "benefit-sets",
+      "benefits": [
+        {
+          "label": "店舗",
+          "benefit": "店舗でd払い利用により＋5％還元（上限2,000P）",
+          "cap": "上限2,000P",
+          "conditions": [
+            "店舗で合計5,000円以上利用"
+          ]
+        },
+        {
+          "label": "ネット",
+          "benefit": "ネットは店舗と同様に＋5％還元（上限2,000P）",
+          "cap": "上限2,000P",
+          "conditions": [
+            "ネットで合計5,000円以上利用"
+          ]
+        }
+      ],
       "relatedLinks": null,
       "payoutTiming": null,
       "pointExpiry": null
@@ -635,7 +723,8 @@
       "benefits": null,
       "relatedLinks": null,
       "payoutTiming": null,
-      "pointExpiry": null
+      "pointExpiry": null,
+      "benefitCount": 1
     },
     {
       "id": "welcia-card-20261214",
@@ -678,8 +767,19 @@
       "ratePercent": 10,
       "maxBenefitYen": 8000,
       "image": null,
-      "detailMode": null,
-      "benefits": null,
+      "detailMode": "benefit-sets",
+      "benefits": [
+        {
+          "label": "新規入会キャンペーン",
+          "benefit": "利用額の10％還元（上限7,000円分）",
+          "cap": "上限7,000円分"
+        },
+        {
+          "label": "恒常特典",
+          "benefit": "1,000WAON POINT",
+          "cap": "1,000WAON POINT"
+        }
+      ],
       "relatedLinks": null,
       "payoutTiming": null,
       "pointExpiry": null
@@ -730,8 +830,18 @@
         "sourceUrl": "https://r10.to/hYhw8D",
         "capturedAt": "2026-12-29"
       },
-      "detailMode": null,
-      "benefits": null,
+      "detailMode": "benefit-sets",
+      "benefits": [
+        {
+          "label": "抽選分",
+          "benefit": "超大吉10,000ポイント、大吉1,000ポイント、中吉100ポイント、小吉1ポイント（当選人数・確率は公式明記なし）",
+          "cap": "最大10,000ポイント"
+        },
+        {
+          "label": "確定分",
+          "benefit": "はじめて・久しぶりの利用者は100ポイント以上"
+        }
+      ],
       "relatedLinks": null,
       "payoutTiming": "2027年4月30日頃進呈予定",
       "pointExpiry": null

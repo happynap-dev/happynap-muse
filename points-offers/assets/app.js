@@ -385,8 +385,10 @@ function renderBanner(item) {
   // 件数は実数で数える：benefits[] があればその件数、無ければ
   // benefit の行数。ただし行の内訳書きで実数とずれる案件は
   // benefitCount で実数を指定する。同じ条件で金額だけ違う
-  // まとめ書き（秋田市の5決済等）は特典1件扱いで、件数ラベルも
-  // 特典番号も使わない（2026-12-30 23:27ユーザー決定）
+  // まとめ書き（秋田市の5決済等）や率積み上げ・還元率内訳の
+  // 内訳行（楽天リーベイツ・セブン・teppay等）は特典詳細1件扱いで、
+  // 件数ラベルも特典番号も使わない（2026-12-30 23:27・23:36
+  // ユーザー決定。定義は設計書3.3節）
   const benefitCount = displayedBenefitCount(item);
   if (benefitCount > 1) {
     labels.appendChild(el("span", "banner-benefit-count-label", "特典" + benefitCount + "件"));
@@ -608,6 +610,25 @@ function appendBenefitText(parent, line) {
   });
 }
 
+// headline のマーカーは数字部分（金額・還元率等の数値＋単位）に
+// だけ付ける（2026-12-30 23:37ユーザー決定）。全文に付けると
+// 目立たせたい数字が際立たないため。「最大」「上限」等の言葉や
+// 「OFF」は数字ではないので付けない
+const HEADLINE_NUMBER_RE = /[0-9０-９][0-9０-９,，]*(?:[.．][0-9０-９]+)?(?:円分|円相当|円|％|%|P|倍|決済|個|名|回|件|日|か月|ヶ月|ヵ月|年|万|億)?(?:以上|以下|まで)?/g;
+function appendHeadline(parent, text) {
+  let last = 0;
+  for (const match of text.matchAll(HEADLINE_NUMBER_RE)) {
+    if (match.index > last) {
+      parent.appendChild(document.createTextNode(text.slice(last, match.index)));
+    }
+    parent.appendChild(el("mark", null, match[0]));
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) {
+    parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+}
+
 // 特典の公式URLボタン。label の括弧内（「公式ページ（招待）」等）は
 // 行頭の太字ラベルと重複するため表示は「公式ページ」に短縮し、
 // 全文は aria-label に残す
@@ -661,10 +682,10 @@ function renderCard(item, today) {
   if (badges.childNodes.length > 0) card.appendChild(badges);
 
   // headline（数値強調）をタイトルより上に置く（2026-12-30ユーザー決定。
-  // 特典の大きさが先に目に入る順序にする）
+  // 特典の大きさが先に目に入る順序にする）。マーカーは数字部分だけ
   if (item.headline) {
     const headline = el("p", "headline");
-    headline.appendChild(el("mark", null, item.headline));
+    appendHeadline(headline, item.headline);
     card.appendChild(headline);
   }
   card.appendChild(el("h3", null, item.title));
@@ -928,11 +949,15 @@ function renderCard(item, today) {
         // 特典一覧は四角い数字バッジ付きリストにし、バナー画像の
         // 番号（エアウォレット特典1〜8等）と対応させる。番号表記は
         // X投稿の1⃣に揃える。特典が多い案件は項目の切れ目が
-        // 分かりにくいため区切り線も付ける
-        const ul = el("ol", "benefit-list" + (entries.length >= 5 ? " benefit-list-many" : ""));
+        // 分かりにくいため区切り線も付ける。ただし特典詳細1件扱いの
+        // 案件（benefitCount=1。率積み上げ・還元率内訳等の内訳行）は
+        // 番号を付けない（benefits[] の特典詳細と区別がつかなくなる
+        // ため。2026-12-30 23:36ユーザー決定）
+        const showNumbers = entries.length > 1 && shownCount > 1;
+        const ul = el("ol", "benefit-list" + (showNumbers && entries.length >= 5 ? " benefit-list-many" : ""));
         entries.forEach((entry, index) => {
           const li = el("li");
-          if (entries.length > 1) {
+          if (showNumbers) {
             li.appendChild(el("span", "benefit-number", String(index + 1)));
             li.appendChild(document.createTextNode(" "));
           }
@@ -1358,6 +1383,11 @@ function matchesFilters(item, filters, today) {
 function render() {
   const filters = currentFilters();
   const today = new Date();
+  // カテゴリタイルの件数は検索・絞り込み状態に応じた表示件数に
+  // 合わせる（2026-12-30 23:37ユーザー決定）。初期表示は終了扱いを
+  // 除いた件数、「終了済みも表示」ON時は終了扱い込み、詳細検索・
+  // 数値タグ等の絞り込み中はその状態で表示される件数にする
+  updateCategoryCounts(filters, today);
   const container = document.getElementById("sections");
   container.textContent = "";
   let shown = 0;
@@ -1400,27 +1430,38 @@ function buildChips(containerId, entries, selected) {
 }
 
 let selectedCategory = "";
-function buildControls() {
-  const counts = {};
-  for (const item of allItems) {
-    const key = item.type === "municipality" ? MUNICIPALITY_VALUE : item.category;
-    counts[key] = (counts[key] || 0) + 1;
+const categoryTiles = new Map();
+
+// カテゴリタイルの件数は、そのタイルを選んだときに現在の検索・
+// 絞り込み状態（カテゴリ選択自体は除く）で表示される件数にする
+// （2026-12-30 23:37ユーザー決定）。終了扱いの表示有無・詳細検索・
+// 数値タグ・性質タグ・文字列検索のすべてに追随する
+function updateCategoryCounts(filters, today) {
+  for (const [id, tile] of categoryTiles) {
+    const count = allItems.filter((item) =>
+      matchesFilters(item, { ...filters, category: id }, today)).length;
+    tile.countEl.textContent = String(count);
+    tile.chip.classList.toggle("chip-zero", count === 0);
+    tile.chip.disabled = count === 0 && selectedCategory !== id;
   }
+}
+
+function buildControls() {
   const container = document.getElementById("category-chips");
   const entries = [{ id: "", label: "すべて" }]
     .concat(CATEGORIES.map((cat) => ({ id: cat, label: cat })))
     .concat([{ id: MUNICIPALITY_VALUE, label: "自治体" }]);
   for (const entry of entries) {
-    const count = entry.id === "" ? allItems.length : (counts[entry.id] || 0);
-    const chip = el("button", "category-tile" + (count === 0 ? " chip-zero" : ""));
+    const chip = el("button", "category-tile");
     const emoji = entry.id === "" ? "📋" : entry.id === MUNICIPALITY_VALUE ? "🗾" : (CATEGORY_EMOJI[entry.id] || "📌");
     const iconCol = el("span", "category-tile-icon");
     iconCol.appendChild(el("span", "category-tile-emoji", emoji));
-    iconCol.appendChild(el("span", "category-tile-count", String(count)));
+    const countEl = el("span", "category-tile-count", "0");
+    iconCol.appendChild(countEl);
     chip.appendChild(iconCol);
     chip.appendChild(el("span", "category-tile-label", entry.label));
     chip.type = "button";
-    chip.disabled = count === 0;
+    categoryTiles.set(entry.id, { chip, countEl });
     chip.setAttribute("aria-pressed", selectedCategory === entry.id ? "true" : "false");
     if (selectedCategory === entry.id) chip.classList.add("selected");
     chip.addEventListener("click", () => {
