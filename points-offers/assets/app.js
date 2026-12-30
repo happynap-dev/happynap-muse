@@ -79,6 +79,9 @@ let config = { ...DEFAULT_CONFIG };
 let allItems = [];
 const selectedTags = new Set();
 const selectedPresets = new Set();
+// 詳細の開閉はカードごとに独立させる。絞り込み・並び替えで再描画しても
+// 開いていた詳細が閉じないよう、開いている案件IDを保持する
+const openDetailIds = new Set();
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -392,6 +395,11 @@ function renderCard(item, today) {
       fmtDateRange(item.entryStartAt, item.entryEndAt)]);
   }
   const details = el("details");
+  if (openDetailIds.has(item.id)) details.open = true;
+  details.addEventListener("toggle", () => {
+    if (details.open) openDetailIds.add(item.id);
+    else openDetailIds.delete(item.id);
+  });
   const summaryEl = el("summary", "details-summary");
   summaryEl.appendChild(document.createTextNode("詳細"));
   const chevron = el("span", "chevron");
@@ -404,6 +412,13 @@ function renderCard(item, today) {
   // ラベルを上に置いて全幅で出す。値列はスマホ幅で約200pxしかなく、
   // 長文を入れると何行にも折り返して読みにくいため。
   // 上限・上限到達の支払額は特典の補足なのでラベルを一段落とす
+  // 全幅項目を挟むとグリッドが分かれるため、ラベル列幅はカード内で
+  // 統一する（分かれたグリッドごとに最長ラベルが違うと値の左端がずれる）
+  const shortLabelEm = Math.max(0, ...rows
+    .filter(([term, value]) => value &&
+      !(term === "🎁特典" && String(value).includes("\n")) &&
+      String(value).length <= 36)
+    .map(([term]) => [...term].length));
   let metaGrid = null;
   for (const [term, value] of rows) {
     if (!value) continue;
@@ -411,11 +426,25 @@ function renderCard(item, today) {
     // 複数特典はbenefitを改行で分け、特典ごとに1項目で出す（混ぜない）
     if (term === "🎁特典" && String(value).includes("\n")) {
       metaGrid = null;
+      const lines = String(value).split("\n")
+        .map((line) => line.trim()).filter(Boolean);
       const wide = el("div", "meta-wide");
-      wide.appendChild(el("span", "meta-wide-label", term));
+      // 件数を出すと、開いた直後に内訳が何件あるか分かる
+      wide.appendChild(el("span", "meta-wide-label",
+        term + "（" + lines.length + "件）"));
       const ul = el("ul", "benefit-list");
-      for (const line of String(value).split("\n")) {
-        if (line.trim()) ul.appendChild(el("li", null, line.trim()));
+      for (const line of lines) {
+        const li = el("li");
+        // 「被紹介者の特典：…」のようなラベル部を太字にして、
+        // どの特典の話かを行頭で見分けられるようにする
+        const colon = line.indexOf("：");
+        if (colon > 0 && colon <= 30) {
+          li.appendChild(el("strong", null, line.slice(0, colon + 1)));
+          li.appendChild(document.createTextNode(line.slice(colon + 1)));
+        } else {
+          li.textContent = line;
+        }
+        ul.appendChild(li);
       }
       wide.appendChild(ul);
       details.appendChild(wide);
@@ -428,6 +457,9 @@ function renderCard(item, today) {
     } else {
       if (!metaGrid) {
         metaGrid = el("dl", "meta");
+        if (shortLabelEm > 0) {
+          metaGrid.style.gridTemplateColumns = (shortLabelEm + 0.4) + "em 1fr";
+        }
         details.appendChild(metaGrid);
       }
       metaGrid.appendChild(el("dt", sub ? "meta-sub" : null, term));
