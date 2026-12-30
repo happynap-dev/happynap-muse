@@ -375,7 +375,7 @@ function benefitEntries(item) {
 //   特典　ｘｘｘ
 //   利用金額　ｘｘｘ
 // 合計上限を訴求している案件（capScope="total"、メルカード・
-// ビックカメラ等）は特典リストの1⃣より上に「🔺合計上限」として出し、
+// ビックカメラ等）は特典リストの1⃣より上に単に「合計」として出し、
 // 個別の上限は特典の最後に「🔺上限」で出す。特典文の言い換えになる
 // 上限（App Store PayPay「上限1,000P」等）も、統一的に上限が書いて
 // あった方が分かりやすいため残す（削除しない）。
@@ -384,7 +384,7 @@ function capBlock(cap, efficientSpend, isTotal) {
   if (!cap && !efficientSpend) return null;
   const block = el("div", "cap-block" + (isTotal ? " cap-block-total" : ""));
   const heading = el("p", "cap-heading");
-  heading.appendChild(headingLabel(isTotal ? "🔺合計上限" : "🔺上限"));
+  heading.appendChild(headingLabel(isTotal ? "合計" : "🔺上限"));
   block.appendChild(heading);
   const dl = el("dl", "cap-rows");
   if (cap) {
