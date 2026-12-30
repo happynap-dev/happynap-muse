@@ -303,7 +303,7 @@ function renderCard(item, today) {
     ["🎁", tags.includes("抽選") || item.type === "pickup" ? "最大特典（抽選）" : "特典の上限",
       item.maxBenefitYen != null
         ? (tags.includes("抽選") || item.type === "pickup" ? "最大" : "") +
-          Number(item.maxBenefitYen).toLocaleString("ja-JP") + "円相当" : null],
+          Number(item.maxBenefitYen).toLocaleString("ja-JP") + "円分" : null],
     ["⏱", "作業時間の目安", item.effortMinutes != null ? "約" + item.effortMinutes + "分" : null],
     ["📅", status === "upcoming" ? "期間" : "期間（終了日）", period],
     ["✅", "エントリー", entry],
