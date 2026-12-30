@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T23:37:10+09:00",
+  "generatedAt": "2026-12-30T23:42:16+09:00",
   "source": "厳選キャンペーン速報",
   "deletedIds": [],
   "linkswitchVcPid": "890030181",
@@ -55,7 +55,13 @@
       "benefits": null,
       "relatedLinks": null,
       "payoutTiming": "2027年2月15日頃",
-      "pointExpiry": "2027年3月31日23:59まで"
+      "pointExpiry": "2027年3月31日23:59まで",
+      "totalBenefitNumbers": null,
+      "benefitCount": null,
+      "rateModifier": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null
     },
     {
       "id": "apple-hatsuuri-2027",
@@ -113,7 +119,13 @@
       ],
       "relatedLinks": null,
       "payoutTiming": null,
-      "pointExpiry": null
+      "pointExpiry": null,
+      "totalBenefitNumbers": null,
+      "benefitCount": null,
+      "rateModifier": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null
     },
     {
       "id": "googleplay-digital-gift-20261210",
@@ -164,7 +176,6 @@
         "sourceUrl": "https://vdpro.jp/google_gifting02/",
         "capturedAt": "2026-12-30"
       },
-      "statusOverride": "ended-early",
       "detailMode": "benefit-sets",
       "benefits": [
         {
@@ -182,8 +193,14 @@
         }
       ],
       "relatedLinks": null,
+      "statusOverride": "ended-early",
       "payoutTiming": null,
-      "pointExpiry": null
+      "pointExpiry": null,
+      "totalBenefitNumbers": null,
+      "benefitCount": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null
     },
     {
       "id": "rakuten-rebates-apple-2027",
@@ -198,6 +215,7 @@
       "benefit": "対象製品購入で3％還元\n事前エントリーで1.5％還元\n楽天カード分割払いで1.5％還元（上限3,000P）",
       "cap": "合計上限の明記なし（分割払い分は上限3,000P）",
       "capScope": null,
+      "benefitCount": 1,
       "efficientSpend": "分割払い分は税抜20万円で上限到達",
       "conditions": [
         "事前エントリー（2027/01/01 23:59まで）",
@@ -230,7 +248,10 @@
       "relatedLinks": null,
       "payoutTiming": "2027年3月15日頃進呈",
       "pointExpiry": "期間限定ポイント（180日間）",
-      "benefitCount": 1
+      "totalBenefitNumbers": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null
     },
     {
       "id": "googleplay-yahoo-coupon-20261229",
@@ -282,7 +303,13 @@
       "benefits": null,
       "relatedLinks": null,
       "payoutTiming": null,
-      "pointExpiry": null
+      "pointExpiry": null,
+      "totalBenefitNumbers": null,
+      "benefitCount": null,
+      "rateModifier": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null
     },
     {
       "id": "mercari-card-20261208",
@@ -362,7 +389,12 @@
       ],
       "relatedLinks": null,
       "payoutTiming": null,
-      "pointExpiry": null
+      "pointExpiry": null,
+      "benefitCount": null,
+      "rateModifier": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null
     },
     {
       "id": "amazon-dpoint-hatsuuri-2027",
@@ -422,7 +454,13 @@
       ],
       "relatedLinks": null,
       "payoutTiming": null,
-      "pointExpiry": null
+      "pointExpiry": null,
+      "totalBenefitNumbers": null,
+      "benefitCount": null,
+      "rateModifier": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null
     },
     {
       "id": "amazon-hatsuuri-pointup-2027",
@@ -470,7 +508,13 @@
       "benefits": null,
       "relatedLinks": null,
       "payoutTiming": null,
-      "pointExpiry": null
+      "pointExpiry": null,
+      "totalBenefitNumbers": null,
+      "benefitCount": null,
+      "rateModifier": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null
     },
     {
       "id": "appstore-paypay-20261228",
@@ -515,7 +559,13 @@
       "benefits": null,
       "relatedLinks": null,
       "payoutTiming": "公式ストーリーに明記なし",
-      "pointExpiry": null
+      "pointExpiry": null,
+      "totalBenefitNumbers": null,
+      "benefitCount": null,
+      "rateModifier": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null
     },
     {
       "id": "biccamera-dpay-20261226",
@@ -584,7 +634,11 @@
       ],
       "relatedLinks": null,
       "payoutTiming": null,
-      "pointExpiry": null
+      "pointExpiry": null,
+      "benefitCount": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null
     },
     {
       "id": "seven-vpoint-friday-20261225",
@@ -599,6 +653,7 @@
       "benefit": "キャンペーン分：対象金曜日のVポイントPayスマホVisaタッチ決済で10％還元（上限500P）\nその他分：通常0.5％＋セブン特典9.0％＋セブンマイル0.5％で合計10％還元",
       "cap": "合計上限の明記なし（キャンペーン分は上限500P）",
       "capScope": null,
+      "benefitCount": 1,
       "efficientSpend": "対象日合計5,000円でキャンペーン分上限到達",
       "conditions": [
         "エントリー必須",
@@ -628,7 +683,10 @@
       "relatedLinks": null,
       "payoutTiming": "キャンペーン分は2027年3月末頃",
       "pointExpiry": null,
-      "benefitCount": 1
+      "totalBenefitNumbers": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null
     },
     {
       "id": "akita-city-cashless-20270104",
@@ -675,7 +733,9 @@
       "relatedLinks": null,
       "audienceNote": "秋田市内の対象店舗で支払う人（市内在住問わず）",
       "payoutTiming": null,
-      "pointExpiry": null
+      "pointExpiry": null,
+      "referralCode": null,
+      "referralCodeLabel": null
     },
     {
       "id": "teppay-newoman-takanawa-20261214",
@@ -690,6 +750,7 @@
       "benefit": "利用金額の20％をteppayポイント（期間限定）で還元（上限5,000P）\nルミネカード連携時はルミネカード5％OFF特典と両方適用",
       "cap": "上限5,000P",
       "capScope": null,
+      "benefitCount": 1,
       "efficientSpend": "合計25,000円で上限5,000Pに到達",
       "conditions": [
         "買い物前にteppay内のキャンペーン詳細からエントリー必須",
@@ -718,13 +779,26 @@
       "effortMinutes": 5,
       "ratePercent": 20,
       "maxBenefitYen": 5000,
-      "image": null,
+      "image": {
+        "url": "images/teppay-newoman-takanawa-20261214.webp",
+        "alt": "teppay公式ページのバナー",
+        "kind": "banner",
+        "sourceUrl": "https://www.teppay.jp/campaign/newoman-takanawa-cp",
+        "capturedAt": "2026-12-30"
+      },
       "detailMode": null,
       "benefits": null,
       "relatedLinks": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "benefitCount": 1
+      "totalBenefitNumbers": null,
+      "rateModifier": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
+      "statusOverride": null
     },
     {
       "id": "welcia-card-20261214",
@@ -782,7 +856,12 @@
       ],
       "relatedLinks": null,
       "payoutTiming": null,
-      "pointExpiry": null
+      "pointExpiry": null,
+      "benefitCount": null,
+      "rateModifier": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null
     },
     {
       "id": "rakutenpay-newyear-omikuji-2027",
@@ -844,7 +923,13 @@
       ],
       "relatedLinks": null,
       "payoutTiming": "2027年4月30日頃進呈予定",
-      "pointExpiry": null
+      "pointExpiry": null,
+      "totalBenefitNumbers": null,
+      "benefitCount": null,
+      "rateModifier": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null
     },
     {
       "id": "mufg-debit-applepay-20261221",
@@ -896,7 +981,13 @@
       "benefits": null,
       "relatedLinks": null,
       "payoutTiming": "2027年4月末までに決済口座へ入金",
-      "pointExpiry": null
+      "pointExpiry": null,
+      "totalBenefitNumbers": null,
+      "benefitCount": null,
+      "rateModifier": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null
     },
     {
       "id": "airwallet-referral-202612",
@@ -932,6 +1023,7 @@
         "三菱UFJ銀行主催のCOIN+初回チャージキャンペーンはエントリー受付一時停止中。初回登録の特典とは併用不可（2026年8月25日以降にそのキャンペーンへエントリーした人は初回登録プレゼントの対象外）",
         "KONAMI GamesストアはVisaカード初回決済の対象外加盟店のため、Visa初回決済分とLINE／KONAMI分は別々の支払いが必要"
       ],
+      "officialUrl": null,
       "sourceName": "エアウォレット",
       "firstReportedAt": "2026-12-24T05:00:00+09:00",
       "updatedAt": "2026-12-30T21:00:00+09:00",
@@ -953,8 +1045,8 @@
         "url": "images/airwallet-referral-202612.webp",
         "alt": "エアウォレット キャンペーン情報（特典1〜8のバナー集約画像）",
         "kind": "banner",
-        "capturedAt": "2026-12-30",
-        "sourceUrl": "https://x.com/happynapx/status/2136091081825538481"
+        "sourceUrl": "https://x.com/happynapx/status/2136091081825538481",
+        "capturedAt": "2026-12-30"
       },
       "additionalLinks": [
         {
@@ -1013,9 +1105,13 @@
           "url": "https://x.com/happynapx/status/2136091081825538481"
         }
       ],
-      "officialUrl": null,
       "payoutTiming": null,
-      "pointExpiry": null
+      "pointExpiry": null,
+      "benefitCount": null,
+      "rateModifier": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null
     },
     {
       "id": "wesmo-icoca-charge-20261201",
@@ -1059,12 +1155,27 @@
       "effortMinutes": null,
       "ratePercent": 10,
       "maxBenefitYen": 500,
-      "image": null,
+      "image": {
+        "url": "images/wesmo-icoca-charge-20261201.webp",
+        "alt": "Wesmo!公式ページのバナー",
+        "kind": "banner",
+        "sourceUrl": "https://wester.jr-odekake.net/campaign/detail/012027111301",
+        "capturedAt": "2026-12-30"
+      },
       "detailMode": null,
       "benefits": null,
       "relatedLinks": null,
       "payoutTiming": "翌月下旬（期間・用途限定ポイント）",
-      "pointExpiry": "還元後〜翌月末"
+      "pointExpiry": "還元後〜翌月末",
+      "totalBenefitNumbers": null,
+      "benefitCount": null,
+      "rateModifier": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
+      "statusOverride": null
     }
   ]
 }
