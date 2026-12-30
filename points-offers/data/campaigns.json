@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T20:48:55+09:00",
+  "generatedAt": "2026-12-30T21:11:16+09:00",
   "source": "厳選キャンペーン速報",
   "deletedIds": [],
   "linkswitchVcPid": "890030181",
@@ -49,7 +49,10 @@
         "kind": "banner",
         "sourceUrl": "https://event.rakuten.co.jp/newyear/campaign/pointup/",
         "capturedAt": "2026-12-29"
-      }
+      },
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
     },
     {
       "id": "apple-hatsuuri-2027",
@@ -84,7 +87,61 @@
       "effortMinutes": null,
       "ratePercent": null,
       "maxBenefitYen": 48000,
-      "image": null
+      "image": null,
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
+    },
+    {
+      "id": "googleplay-digital-gift-20261210",
+      "type": "curated",
+      "title": "Google Play デジタルギフト 年末年始キャンペーン（最大20％分プレゼント）",
+      "category": "ギフトカード等",
+      "summary": "Google Playストア（Androidアプリのみ）でデジタルギフトカードを購入し応募すると最大20％分のGoogle Playギフトコード。ただし公式ページで特典金額が上限に達し早期終了済み",
+      "startAt": "2026-12-10",
+      "endAt": "2027-01-05",
+      "entryStartAt": "2026-12-10",
+      "entryEndAt": "2027-01-08",
+      "benefit": "確定分：購入額の最大20％分のGoogle Playギフトコード（5,000円購入で1,000円分、10,000円以上で2,000円分など）\n抽選分：抽選555名にUberギフトカード10,000円分（合計に含めない）",
+      "cap": "特典上限60,000円分（3ターム計300,000円分購入）。抽選分は含めない",
+      "efficientSpend": "購入1回あたり10,000円ちょうどが最大効率（購入金額の合算不可）",
+      "conditions": [
+        "Google Playストア（Androidアプリのみ）で対象のデジタルギフトカードを1回500円以上購入",
+        "注文番号を入力して応募（1ターム10回・全30回まで）",
+        "購入は2026年12月10日〜2027年1月5日、応募は2027年1月8日まで（3ターム制：第1ターム12/10〜20、第2ターム12/21〜28、第3ターム12/29〜1/8）"
+      ],
+      "cautions": [
+        "公式ページで「特典金額が上限に達したためキャンペーンを終了」と告知済み（2026年12月30日確認）。新規参加はできない",
+        "先着のため早期終了する場合があった。iOS・PCブラウザからは購入不可",
+        "Google Playギフトコードのプレゼントメールは2027年2月2日配信予定、Uberギフトカードは当選者のみに2027年1月22日配信予定（公式告知）"
+      ],
+      "officialUrl": "https://vdpro.jp/google_gifting02/",
+      "sourceName": "Google Play デジタルギフト キャンペーン事務局",
+      "firstReportedAt": "2026-12-30T21:10:00+09:00",
+      "updatedAt": "2026-12-30T21:10:00+09:00",
+      "ovss": null,
+      "headline": "最大20％還元・上限60,000円分",
+      "comment": "Androidでデジタルギフトカードを買う人向け",
+      "blogUrl": "https://happynap.net/google-play-store-digital-gift-cards-up-to-20-percent-rewards-202612/",
+      "tags": [
+        "エントリー必須",
+        "先着",
+        "抽選"
+      ],
+      "effortMinutes": null,
+      "ratePercent": 20,
+      "maxBenefitYen": 60000,
+      "image": {
+        "url": "images/googleplay-digital-gift-20261210.webp",
+        "alt": "Google Play デジタルギフト 年末年始キャンペーン公式ページの画像",
+        "kind": "ogp",
+        "sourceUrl": "https://vdpro.jp/google_gifting02/",
+        "capturedAt": "2026-12-30"
+      },
+      "statusOverride": "ended-early",
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
     },
     {
       "id": "rakuten-rebates-apple-2027",
@@ -123,7 +180,10 @@
       "effortMinutes": null,
       "ratePercent": 6,
       "maxBenefitYen": null,
-      "image": null
+      "image": null,
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
     },
     {
       "id": "googleplay-yahoo-coupon-20261229",
@@ -165,7 +225,10 @@
         "kind": "banner",
         "sourceUrl": "https://shopping.yahoo.co.jp/coupon/others/YjUwMmU2YTFlMzMwZmYzYjk2YzVlMzU0OTY5",
         "capturedAt": "2026-12-29"
-      }
+      },
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
     },
     {
       "id": "mercari-card-20261208",
@@ -204,7 +267,10 @@
         "kind": "banner",
         "sourceUrl": "https://campaign.jp.mercari.com/pages/ex_mercard_1/index.html",
         "capturedAt": "2026-12-29"
-      }
+      },
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
     },
     {
       "id": "amazon-dpoint-hatsuuri-2027",
@@ -240,7 +306,10 @@
       "ratePercent": 20,
       "maxBenefitYen": 1000,
       "image": null,
-      "affiliateUrl": "https://www.amazon.co.jp/b?ie=UTF8&node=224353495051&tag=happy-nap-22"
+      "affiliateUrl": "https://www.amazon.co.jp/b?ie=UTF8&node=224353495051&tag=happy-nap-22",
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
     },
     {
       "id": "amazon-hatsuuri-pointup-2027",
@@ -279,7 +348,10 @@
       "ratePercent": null,
       "maxBenefitYen": 5000,
       "image": null,
-      "affiliateUrl": "https://www.amazon.co.jp/hatsuuri?tag=happy-nap-22"
+      "affiliateUrl": "https://www.amazon.co.jp/hatsuuri?tag=happy-nap-22",
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
     },
     {
       "id": "appstore-paypay-20261228",
@@ -315,7 +387,10 @@
       "effortMinutes": null,
       "ratePercent": null,
       "maxBenefitYen": 1000,
-      "image": null
+      "image": null,
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
     },
     {
       "id": "biccamera-dpay-20261226",
@@ -355,7 +430,10 @@
         "kind": "banner",
         "sourceUrl": "https://dpoint.docomo.ne.jp/static/cp/lp_928074_PB7934/",
         "capturedAt": "2026-12-29"
-      }
+      },
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
     },
     {
       "id": "seven-vpoint-friday-20261225",
@@ -391,7 +469,10 @@
       "effortMinutes": null,
       "ratePercent": 20,
       "maxBenefitYen": 500,
-      "image": null
+      "image": null,
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
     },
     {
       "id": "akita-city-cashless-20270104",
@@ -426,7 +507,10 @@
       "effortMinutes": null,
       "ratePercent": 30,
       "maxBenefitYen": 30000,
-      "image": null
+      "image": null,
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
     },
     {
       "id": "teppay-newoman-takanawa-20261214",
@@ -465,7 +549,10 @@
       "effortMinutes": 5,
       "ratePercent": 20,
       "maxBenefitYen": 5000,
-      "image": null
+      "image": null,
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
     },
     {
       "id": "welcia-card-20261214",
@@ -500,7 +587,10 @@
       "effortMinutes": null,
       "ratePercent": 10,
       "maxBenefitYen": 8000,
-      "image": null
+      "image": null,
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
     },
     {
       "id": "rakutenpay-newyear-omikuji-2027",
@@ -545,7 +635,10 @@
         "kind": "banner",
         "sourceUrl": "https://r10.to/hYhw8D",
         "capturedAt": "2026-12-29"
-      }
+      },
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
     },
     {
       "id": "mufg-debit-applepay-20261221",
@@ -591,7 +684,10 @@
         "kind": "banner",
         "sourceUrl": "https://www.bk.mufg.jp/tsukau/debit/lp/202612/index.html",
         "capturedAt": "2026-12-29"
-      }
+      },
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
     },
     {
       "id": "airwallet-referral-202612",
@@ -647,6 +743,7 @@
           "url": "https://coinplus.go.link/jH372"
         }
       ],
+      "detailMode": "benefits-only",
       "benefits": [
         {
           "label": "招待",
@@ -689,13 +786,58 @@
           "url": "https://point.recruit.co.jp/recruitid/doc/campaign/aw/airwallet202612_visa_lottery/aa22/"
         }
       ],
-      "detailMode": "benefits-only",
       "relatedLinks": [
         {
           "label": "X投稿",
           "url": "https://x.com/happynapx/status/2136091081825538481"
         }
-      ]
+      ],
+      "officialUrl": null
+    },
+    {
+      "id": "wesmo-icoca-charge-20261201",
+      "type": "curated",
+      "title": "Wesmo!オンラインカード スタートキャンペーン（モバイルICOCAチャージ10％還元）",
+      "category": "決済",
+      "summary": "Wesmo!オンラインカード発行月にモバイルICOCAへチャージすると、月間累計チャージ金額の10％分をWESTERポイント（期間・用途限定）で還元、上限500P",
+      "startAt": "2026-12-01",
+      "endAt": "2027-03-31",
+      "entryStartAt": null,
+      "entryEndAt": null,
+      "benefit": "モバイルICOCAへの月間累計チャージ金額の10％分をWESTERポイント（期間・用途限定）で還元",
+      "cap": "上限500P（5,000円チャージ分）。期間中1人1回のみ",
+      "efficientSpend": "5,000円チャージで上限500Pに到達",
+      "conditions": [
+        "Wesmo!オンラインカードを発行（本人確認が必要）",
+        "発行した月のうちにWesmo!オンラインカードからモバイルICOCAへチャージ（月間累計チャージ金額で判定、ICOCA（TOICAモデル）も対象）",
+        "エントリー不要",
+        "2026年11月24日〜30日に発行した場合は2026年12月中のチャージが対象"
+      ],
+      "cautions": [
+        "Wesmo!とモバイルICOCAのWESTER IDが同一であること。特典は期間中1人1回のみ",
+        "通常のチャージはポイント還元対象外。還元ポイントは小数点以下切り捨て",
+        "ポイントは翌月下旬に期間・用途限定ポイントで付与予定、有効期限は還元後〜翌月末。Wesmo!での支払いやICOCAへのチャージには利用不可"
+      ],
+      "officialUrl": "https://wester.jr-odekake.net/campaign/detail/012027111301",
+      "sourceName": "WESTERポータル",
+      "firstReportedAt": "2026-12-30T21:10:00+09:00",
+      "updatedAt": "2026-12-30T21:10:00+09:00",
+      "ovss": null,
+      "headline": "10％還元・上限500P",
+      "comment": "モバイルICOCAを使う人向け",
+      "blogUrl": "https://happynap.net/wesmo-to-icoca-charge-10-percent-rewards-campaign-202612/",
+      "tags": [
+        "エントリー不要",
+        "チャージ系",
+        "期間限定ポイント"
+      ],
+      "effortMinutes": null,
+      "ratePercent": 10,
+      "maxBenefitYen": 500,
+      "image": null,
+      "detailMode": null,
+      "benefits": null,
+      "relatedLinks": null
     }
   ]
 }

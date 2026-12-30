@@ -376,6 +376,8 @@ function renderCard(item, today) {
   const entryEnd = parseDate(item.entryEndAt);
   if (item.statusOverride === "cancelled") {
     badges.appendChild(badge("中止", true));
+  } else if (item.statusOverride === "ended-early") {
+    badges.appendChild(badge("早期終了", true));
   } else if (status === "upcoming") {
     // 開始バッジは利用期間の開始日。エントリー開始日を出すと
     // 過去の日付が「開始」と表示され、もう始まったように読める
@@ -397,7 +399,7 @@ function renderCard(item, today) {
   // （例: 事前エントリー型。期間タイルだけでは見落とす）
   const endD = parseDate(item.endAt);
   const entryEnded = entryEnd && today > new Date(entryEnd.getTime() + 24 * 3600 * 1000 - 1);
-  if (entryEnd && status !== "ended" && item.statusOverride !== "cancelled") {
+  if (entryEnd && status !== "ended" && !item.statusOverride) {
     if (entryEnded && status !== "active") {
       badges.appendChild(badge("エントリー終了", true));
     } else if (!entryEnded && endD && entryEnd < endD) {
@@ -700,7 +702,7 @@ function renderCard(item, today) {
     // 終了・中止案件はボタンの赤を落とす（バッジとカードの薄表示だけでは
     // 赤ボタンが現行案件と同じ強さで残り、誤って進みやすい）
     const a = el("a", "cta-button" +
-      (status === "ended" || item.statusOverride === "cancelled" ? " cta-ended" : ""));
+      (status === "ended" || item.statusOverride ? " cta-ended" : ""));
     const host0 = (() => { try { return new URL(item.officialUrl || item.affiliateUrl).hostname; } catch (e) { return ""; } })();
     const brand = host0.endsWith("amazon.co.jp") ? ["brand-amazon", "a"]
       : host0.endsWith("rakuten.co.jp") ? ["brand-rakuten", "R"]
