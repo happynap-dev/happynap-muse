@@ -38,6 +38,11 @@ h1{margin:.2em 0;font-size:1.7rem}
 .controls label{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted)}
 .controls input[type=search],.controls select{font-size:1rem;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--fg)}
 .controls .checkbox{flex-direction:row;align-items:center;gap:6px;font-size:.95rem;color:var(--fg)}
+.detail-search{flex-basis:100%}
+.detail-search summary{font-weight:700;cursor:pointer;list-style:none}
+.detail-search summary::-webkit-details-marker{display:none}
+.detail-search[open] summary .chevron{display:inline-block;transform:rotate(180deg)}
+.detail-search-body{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .chip-row{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .chip-label{font-size:.85rem;color:var(--muted);margin-right:2px}
 .chip{font:inherit;font-size:.85rem;background:var(--chip-bg);color:var(--fg);border:1px solid var(--border);border-radius:999px;padding:2px 12px;cursor:pointer}

@@ -464,7 +464,13 @@ function currentFilters() {
     query: document.getElementById("search").value.trim().toLowerCase(),
     category: selectedCategory,
     sort: document.getElementById("sort").value,
-    showEnded: document.getElementById("show-ended").checked
+    showEnded: document.getElementById("show-ended").checked,
+    audience: document.getElementById("filter-audience").value,
+    entry: document.getElementById("filter-entry").value,
+    rate: document.getElementById("filter-rate").value,
+    cap: document.getElementById("filter-cap").value,
+    effort: document.getElementById("filter-effort").value,
+    deadline: document.getElementById("filter-deadline").value
   };
 }
 
@@ -491,6 +497,16 @@ function matchesFilters(item, filters, today) {
   }
   for (const tag of selectedTags) {
     if (!Array.isArray(item.tags) || !item.tags.includes(tag)) return false;
+  }
+  const tags = Array.isArray(item.tags) ? item.tags : [];
+  if (filters.audience && !tags.includes(filters.audience)) return false;
+  if (filters.entry && !tags.includes(filters.entry)) return false;
+  if (filters.rate && !(item.ratePercent != null && item.ratePercent >= Number(filters.rate))) return false;
+  if (filters.cap && !(item.maxBenefitYen != null && item.maxBenefitYen >= Number(filters.cap))) return false;
+  if (filters.effort && !(item.effortMinutes != null && item.effortMinutes <= Number(filters.effort))) return false;
+  if (filters.deadline) {
+    const end = parseDate(item.endAt);
+    if (!end || (end - today) / 86400000 > Number(filters.deadline) || end < today) return false;
   }
   for (const preset of PRESETS) {
     if (selectedPresets.has(preset.id) && !preset.test(item)) return false;
@@ -670,7 +686,7 @@ async function init() {
     document.getElementById("generated-at").textContent = "取得失敗";
   }
 
-  for (const id of ["search", "sort", "show-ended"]) {
+  for (const id of ["search", "sort", "show-ended", "filter-audience", "filter-entry", "filter-rate", "filter-cap", "filter-effort", "filter-deadline"]) {
     document.getElementById(id).addEventListener("input", render);
     document.getElementById(id).addEventListener("change", render);
   }
