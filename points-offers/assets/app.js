@@ -581,9 +581,11 @@ function renderCard(item, today) {
         entries.forEach((entry, index) => {
           const set = el("div", "benefit-set");
           const text = el("p", "benefit-set-text");
-          // 複数特典は番号を付け、バナー画像等の番号と対応させる
+          // 複数特典は四角い数字バッジを付け、バナー画像等の番号と
+          // 対応させる（X投稿の1⃣表記に揃える）
           if (entries.length > 1) {
-            text.appendChild(el("span", "benefit-number", (index + 1) + ". "));
+            text.appendChild(el("span", "benefit-number", String(index + 1)));
+            text.appendChild(document.createTextNode(" "));
           }
           // 本文冒頭に既にラベル（「被紹介者の特典：」等）がある場合は
           // label を重ねない（「招待：被紹介者の特典：…」になるため）
@@ -615,12 +617,17 @@ function renderCard(item, today) {
           wide.appendChild(set);
         });
       } else {
-        // 特典一覧は番号付きリストにし、バナー画像の番号（エア
-        // ウォレット特典1〜8等）と対応させる。特典が多い案件は
-        // 項目の切れ目が分かりにくいため区切り線も付ける
+        // 特典一覧は四角い数字バッジ付きリストにし、バナー画像の
+        // 番号（エアウォレット特典1〜8等）と対応させる。番号表記は
+        // X投稿の1⃣に揃える。特典が多い案件は項目の切れ目が
+        // 分かりにくいため区切り線も付ける
         const ul = el("ol", "benefit-list" + (entries.length >= 5 ? " benefit-list-many" : ""));
-        for (const entry of entries) {
+        entries.forEach((entry, index) => {
           const li = el("li");
+          if (entries.length > 1) {
+            li.appendChild(el("span", "benefit-number", String(index + 1)));
+            li.appendChild(document.createTextNode(" "));
+          }
           appendBenefitText(li, entry.text);
           const urlButton = benefitUrlButton(entry);
           if (urlButton) {
@@ -632,7 +639,7 @@ function renderCard(item, today) {
             li.appendChild(smallLinkButton(link.label || "関連リンク", link.url));
           }
           ul.appendChild(li);
-        }
+        });
         wide.appendChild(ul);
       }
       details.appendChild(wide);
