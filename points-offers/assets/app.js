@@ -578,9 +578,13 @@ function renderCard(item, today) {
       wide.appendChild(el("span", "meta-wide-label",
         term + (entries.length > 1 ? "（" + entries.length + "件）" : "")));
       if (hasBenefitRecords && !benefitsOnly) {
-        for (const entry of entries) {
+        entries.forEach((entry, index) => {
           const set = el("div", "benefit-set");
           const text = el("p", "benefit-set-text");
+          // 複数特典は番号を付け、バナー画像等の番号と対応させる
+          if (entries.length > 1) {
+            text.appendChild(el("span", "benefit-number", (index + 1) + ". "));
+          }
           // 本文冒頭に既にラベル（「被紹介者の特典：」等）がある場合は
           // label を重ねない（「招待：被紹介者の特典：…」になるため）
           if (entry.label && !/^[^：]{1,30}：/.test(entry.text)) {
@@ -609,11 +613,12 @@ function renderCard(item, today) {
           }
           if (setLinks.childNodes.length > 0) set.appendChild(setLinks);
           wide.appendChild(set);
-        }
+        });
       } else {
-        // 特典が多い案件（エアウォレット8件等）は項目の切れ目が
-        // 分かりにくいため、区切り線付きのリストにする
-        const ul = el("ul", "benefit-list" + (entries.length >= 5 ? " benefit-list-many" : ""));
+        // 特典一覧は番号付きリストにし、バナー画像の番号（エア
+        // ウォレット特典1〜8等）と対応させる。特典が多い案件は
+        // 項目の切れ目が分かりにくいため区切り線も付ける
+        const ul = el("ol", "benefit-list" + (entries.length >= 5 ? " benefit-list-many" : ""));
         for (const entry of entries) {
           const li = el("li");
           appendBenefitText(li, entry.text);

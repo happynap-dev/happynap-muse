@@ -89,8 +89,10 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#282020;color:#fdfdfd;paddin
 /* 長い項目はラベルを上に置いて全幅表示（値列の折り返しを減らす） */
 .meta-wide{margin:.4em 0;font-size:.95rem}
 .meta-wide-label{display:block;font-weight:700}
-.benefit-list{margin:.2em 0;padding-left:1.2em}
+.benefit-list{margin:.2em 0;padding-left:1.6em}
 .benefit-list li{margin:.15em 0}
+.benefit-list li::marker{font-weight:700;color:#0b84c6}
+.benefit-number{font-weight:700;color:#0b84c6}
 /* 特典が多い案件は区切り線で項目の切れ目を示す */
 .benefit-list-many li+li{border-top:1px dashed var(--border);padding-top:.35em;margin-top:.35em}
 /* 特典ごとの期限・状態［〜m/d］はピル表示で拾い読みできるようにする */
