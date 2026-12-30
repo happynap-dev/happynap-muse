@@ -59,26 +59,19 @@ const PRESETS = [
       item.maxBenefitYen != null && item.maxBenefitYen >= 300
   },
   {
-    id: "hour-thousands",
-    label: "1時間以内で数千P",
-    test: (item) => item.effortMinutes != null && item.effortMinutes <= 60 &&
-      item.maxBenefitYen != null && item.maxBenefitYen >= 3000
+    id: "thousands",
+    label: "数千P～",
+    test: (item) => item.maxBenefitYen != null && item.maxBenefitYen >= 3000
   },
   {
-    id: "big",
-    label: "1時間以上で1万P以上",
-    test: (item) => item.effortMinutes != null && item.effortMinutes > 60 &&
-      item.maxBenefitYen != null && item.maxBenefitYen >= 10000
-  },
-  {
-    id: "rate10",
-    label: "還元率10%以上",
-    test: (item) => item.ratePercent != null && item.ratePercent >= 10
-  },
-  {
-    id: "cap10000",
-    label: "上限1万円以上",
+    id: "ten-thousand",
+    label: "1万P～",
     test: (item) => item.maxBenefitYen != null && item.maxBenefitYen >= 10000
+  },
+  {
+    id: "high-rate",
+    label: "高還元",
+    test: (item) => item.ratePercent != null && item.ratePercent >= 10
   }
 ];
 
@@ -592,16 +585,7 @@ function buildControls() {
     container.appendChild(chip);
   }
 
-  buildChips("preset-chips", PRESETS, selectedPresets);
-  const tagSet = new Set();
-  for (const item of allItems) {
-    if (Array.isArray(item.tags)) for (const tag of item.tags) tagSet.add(tag);
-  }
-  buildChips(
-    "tag-chips",
-    ["新規向け","既存OK","対象者限定","エントリー必須","エントリー不要","先着","抽選","チャージ系","紹介","コンボ","ポイントサイト経由","期間限定ポイント","現金還元"].filter((tag) => tagSet.has(tag)).map((tag) => ({ id: tag, label: tag })),
-    selectedTags
-  );
+  buildChips("tag-chips", PRESETS, selectedPresets);
 }
 
 function setupCriteriaPopover() {
