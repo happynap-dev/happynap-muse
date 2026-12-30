@@ -1,6 +1,7 @@
 "use strict";
 /* コスパ×タイパで選ぶ厳選ポイ活案件: config.json を読み、設定に応じて
-   GTM / AdSense を注入し、data/campaigns.json を描画する。
+   GTM / AdSense を注入し、data/ のv2分割ファイル
+   （points-offers.json / benefits.json / combos.json / meta.json）を描画する。
    描画は textContent ベース（XSS回避）、URL は https のみ許可。 */
 
 // 還元率タイルの修飾（相談9）。データ側は固定enumで、表示文言は
@@ -13,7 +14,7 @@ const RATE_MODIFIER_LABELS = {
 const DEFAULT_CONFIG = {
   siteTitle: "コスパ×タイパで選ぶ厳選ポイ活案件",
   siteDescription: "",
-  dataUrl: "data/campaigns.json",
+  dataUrl: "data/points-offers.json",
   gtm: { enabled: false, container_id: "" },
   adsense: { enabled: false, client_id: "" },
   moneytizer: { enabled: false, site_id: "", format_id: "", slot_id: "" },
@@ -429,6 +430,12 @@ function smallLinkButton(label, url, ariaLabel) {
 // 「特典○件」の件数（実数）。benefitCount 指定が最優先、次に
 // benefits[] の件数、無ければ benefit の行数
 function displayedBenefitCount(item) {
+  // v2では参照している特典詳細の件数が実数。1件扱い案件は参照1件で、
+  // 件数ラベルも特典番号も出ない（2026-12-30決定）
+  if (Array.isArray(item.referencedBenefitIds) &&
+      item.referencedBenefitIds.length > 0) {
+    return item.referencedBenefitIds.length;
+  }
   if (Number.isInteger(item.benefitCount) && item.benefitCount >= 1) {
     return item.benefitCount;
   }
@@ -438,6 +445,7 @@ function displayedBenefitCount(item) {
 function benefitEntries(item) {
   if (Array.isArray(item.benefits) && item.benefits.length > 0) {
     return item.benefits.map((entry) => ({
+      includeInTotal: entry.includeInTotal !== false,
       label: entry.label || null,
       text: String(entry.benefit || ""),
       cap: entry.cap || null,
@@ -463,6 +471,7 @@ function benefitEntries(item) {
     .map((line, index) => {
       const blink = benefitLinks[index];
       return {
+        includeInTotal: true,
         label: null, text: line, cap: null, efficientSpend: null,
         conditions: [], notes: [], cautions: [], referralCode: null, referralCodeLabel: null,
         url: blink && isHttps(blink.url) ? blink.url : null,
@@ -572,6 +581,16 @@ function appendWithReferralHighlight(parent, text, appendPlain) {
 // ［〜m/d］のような期限・状態はピル表示にして、特典ごとに期限が違う
 // 束ね案件でも期限だけ拾い読みできるようにする
 function appendBenefitText(parent, line) {
+  // 特典詳細1件扱いの内訳行（楽天リーベイツ・セブン・teppay等）は
+  // 1レコードの文章に改行で入る。行ごとに分けて改行を保つ
+  const lines = String(line || "").split("\n");
+  if (lines.length > 1) {
+    lines.forEach((part, index) => {
+      if (index > 0) parent.appendChild(el("br"));
+      appendBenefitText(parent, part);
+    });
+    return;
+  }
   const appendText = (text, isFirst) => {
     let rest = text;
     let first = true;
@@ -858,7 +877,18 @@ function renderCard(item, today) {
     //     注意は案件側にまとめる（エアウォレット型の束ね案件）
     // benefits[] が無い従来データは1セット相当として従来表示のまま
     const entries = benefitEntries(item);
-    const hasBenefitRecords = Array.isArray(item.benefits) && item.benefits.length > 0;
+    // 特典詳細1件で固有の条件・URL等を持たない案件は、従来表示
+    // （特典文の行リスト＋案件側🔺上限）のままにする。v2では全案件が
+    // 特典詳細レコードを持つため、ここで区別しないと単独特典の
+    // 表示だけが変わってしまう
+    const plainSingle = entries.length === 1 &&
+      item.detailMode !== "benefit-sets" &&
+      entries[0].conditions.length === 0 && entries[0].notes.length === 0 &&
+      entries[0].cautions.length === 0 && !entries[0].url &&
+      !entries[0].referralCode && !entries[0].payoutTiming &&
+      !entries[0].pointExpiry && entries[0].relatedLinks.length === 0;
+    const hasBenefitRecords = Array.isArray(item.benefits) &&
+      item.benefits.length > 0 && !plainSingle;
     const benefitsOnly = item.detailMode === "benefits-only";
     if (term === "🎁特典") {
       metaGrid = null;
@@ -874,8 +904,14 @@ function renderCard(item, today) {
       // 特典リストの1⃣より上に置く（相談16）
       const isTotalCap = item.capScope === "total";
       if (isTotalCap) {
+        // 合計に含む特典番号は includeInTotal から導出する（v2。
+        // 旧 totalBenefitNumbers はフォールバック）
+        const totalNumbers = entries.some((entry) => !entry.includeInTotal)
+          ? entries.map((entry, index) => entry.includeInTotal ? index + 1 : null)
+              .filter((n) => n != null)
+          : item.totalBenefitNumbers;
         const totalBlock = capBlock(item.cap, item.efficientSpend, true,
-          item.totalBenefitNumbers, entries.length);
+          totalNumbers, entries.length);
         if (totalBlock) wide.appendChild(totalBlock);
       }
       if (hasBenefitRecords && !benefitsOnly) {
@@ -955,7 +991,13 @@ function renderCard(item, today) {
         // ため。2026-12-30 23:36ユーザー決定）
         const showNumbers = entries.length > 1 && shownCount > 1;
         const ul = el("ol", "benefit-list" + (showNumbers && entries.length >= 5 ? " benefit-list-many" : ""));
-        entries.forEach((entry, index) => {
+        // 特典詳細1件扱いの内訳行は行ごとに分ける（番号は付けない）
+        const listEntries = plainSingle
+          ? entries[0].text.split("\n").map((line) => line.trim())
+              .filter(Boolean)
+              .map((line) => ({ ...entries[0], text: line }))
+          : entries;
+        listEntries.forEach((entry, index) => {
           const li = el("li");
           if (showNumbers) {
             li.appendChild(el("span", "benefit-number", String(index + 1)));
@@ -974,7 +1016,9 @@ function renderCard(item, today) {
             codeRow.appendChild(referralCodeBox(entry.referralCode, entry.referralCodeLabel));
             li.appendChild(codeRow);
           }
-          const entryCapBlock = capBlock(entry.cap, entry.efficientSpend, false);
+          // 単独特典の上限は案件側capとしてリストの後に1回だけ出す
+          const entryCapBlock = plainSingle ? null
+            : capBlock(entry.cap, entry.efficientSpend, false);
           if (entryCapBlock) li.appendChild(entryCapBlock);
           const urlButton = benefitUrlButton(entry);
           if (urlButton) {
@@ -1373,7 +1417,8 @@ function matchesFilters(item, filters, today) {
       item.referralCode || "",
       Array.isArray(item.benefits)
         ? item.benefits.map((entry) =>
-            [entry.label, entry.benefit, entry.referralCode].join(" ")).join(" ") : "",
+            [entry.label, entry.benefit, entry.referralCode,
+             entry.pointType, entry.note].join(" ")).join(" ") : "",
       Array.isArray(item.tags) ? item.tags.join(" ") : ""
     ].join(" ").toLowerCase();
     if (!haystack.includes(filters.query)) return false;
@@ -1520,6 +1565,102 @@ async function fetchJson(url) {
   return res.json();
 }
 
+// v2データ読み込み（設計書5.2節）。config.dataUrl はデータ置き場の
+// 指定として解釈する: 旧指定 data/campaigns.json でも、そのフォルダの
+// v2ファイルを読むため、サーバ側 config.json の変更なしで切替できる。
+// benefits.json / combos.json / meta.json が読めなくても案件だけは出す
+// （pull途中の混在や一部欠落で真っ白にしない）
+function dataBaseDir(dataUrl) {
+  const url = String(dataUrl || "data/points-offers.json");
+  if (url.endsWith("/")) return url;
+  const slash = url.lastIndexOf("/");
+  return slash >= 0 ? url.slice(0, slash + 1) : "";
+}
+
+async function fetchJsonOrNull(url) {
+  try {
+    return await fetchJson(url);
+  } catch (e) {
+    return null;
+  }
+}
+
+// 特典詳細の現在有効な版を解決する（設計書6.4節）。参照がレコードid
+// 直接ならそのレコード、lineageIdならhead（子を持たないレコード）の
+// うち施行済みで記録が最も新しいもの。施行前しかない場合は最も
+// 新しいheadを使う（開始前案件の特典詳細も表示するため）
+function resolveBenefitRecords(benefits, deletedIds) {
+  const byId = new Map();
+  const byLineage = new Map();
+  const hasChild = new Set();
+  for (const record of benefits) {
+    if (!record || !record.id) continue;
+    byId.set(record.id, record);
+    if (!byLineage.has(record.lineageId)) byLineage.set(record.lineageId, []);
+    byLineage.get(record.lineageId).push(record);
+    for (const parent of record.parents || []) hasChild.add(parent);
+  }
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+  const currentByLineage = new Map();
+  for (const [lineageId, records] of byLineage) {
+    const heads = records.filter((r) => !hasChild.has(r.id) &&
+      !deletedIds.has(r.id) && !deletedIds.has(lineageId));
+    if (heads.length === 0) continue;
+    const effective = heads.filter((r) => !r.effectiveFrom || r.effectiveFrom <= today);
+    const pool = effective.length > 0 ? effective : heads;
+    pool.sort((a, b) => String(b.recordedAt || "").localeCompare(String(a.recordedAt || "")));
+    currentByLineage.set(lineageId, pool[0]);
+  }
+  return (refId) => {
+    if (deletedIds.has(refId)) return null;
+    return byId.get(refId) || currentByLineage.get(refId) || null;
+  };
+}
+
+async function loadV2Data(dataUrl) {
+  const base = dataBaseDir(dataUrl);
+  const [points, benefitsDoc, combosDoc, meta] = await Promise.all([
+    fetchJson(base + "points-offers.json"),
+    fetchJsonOrNull(base + "benefits.json"),
+    fetchJsonOrNull(base + "combos.json"),
+    fetchJsonOrNull(base + "meta.json")
+  ]);
+  const items = Array.isArray(points.items) ? points.items : [];
+  const deletedIds = new Set(
+    (meta && Array.isArray(meta.deletedBenefitIds)) ? meta.deletedBenefitIds : []);
+  const resolve = resolveBenefitRecords(
+    (benefitsDoc && Array.isArray(benefitsDoc.benefits)) ? benefitsDoc.benefits : [],
+    deletedIds);
+  for (const item of items) {
+    const refs = Array.isArray(item.referencedBenefitIds)
+      ? item.referencedBenefitIds : [];
+    const records = [];
+    for (const ref of refs) {
+      const refId = ref && typeof ref === "object" ? ref.id : ref;
+      const record = resolve(refId);
+      if (record) {
+        records.push({
+          ...record,
+          includeInTotal: !(ref && typeof ref === "object") ||
+            ref.includeInTotal !== false
+        });
+      }
+    }
+    // 特典詳細が引けない案件は benefits を付けず、案件側の benefit
+    // 文章で表示する（フォールバック）
+    if (records.length > 0) item.benefits = records;
+  }
+  const generatedValues = [points, benefitsDoc, combosDoc, meta]
+    .filter((doc) => doc && doc.generatedAt)
+    .map((doc) => doc.generatedAt);
+  return {
+    items,
+    generatedAt: (meta && meta.generatedAt) || points.generatedAt,
+    linkswitchVcPid: (meta && meta.linkswitchVcPid) || points.linkswitchVcPid,
+    versionMismatch: new Set(generatedValues).size > 1
+  };
+}
+
 async function init() {
   try {
     config = { ...DEFAULT_CONFIG, ...(await fetchJson("config.json")) };
@@ -1553,12 +1694,13 @@ async function init() {
   setupCriteriaPopover();
 
   try {
-    const data = await fetchJson(config.dataUrl);
-    allItems = Array.isArray(data.items) ? data.items : [];
+    const data = await loadV2Data(config.dataUrl);
+    allItems = data.items;
     document.getElementById("generated-at").textContent = fmtGeneratedAt(data.generatedAt);
     const generated = new Date(data.generatedAt);
     const staleHours = Number(config.staleWarningHours) || 36;
-    if (!Number.isNaN(generated.getTime()) && Date.now() - generated.getTime() > staleHours * 3600000) {
+    if (data.versionMismatch ||
+        (!Number.isNaN(generated.getTime()) && Date.now() - generated.getTime() > staleHours * 3600000)) {
       document.getElementById("stale-warning").hidden = false;
     }
     buildControls();

@@ -1,9 +1,7 @@
 {
-  "schemaVersion": 1,
-  "generatedAt": "2026-12-30T23:42:16+09:00",
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T23:54:03+09:00",
   "source": "厳選キャンペーン速報",
-  "deletedIds": [],
-  "linkswitchVcPid": "890030181",
   "items": [
     {
       "id": "rakuten-ichiba-newyear-pointup-2027",
@@ -52,16 +50,19 @@
         "capturedAt": "2026-12-29"
       },
       "detailMode": null,
-      "benefits": null,
       "relatedLinks": null,
       "payoutTiming": "2027年2月15日頃",
       "pointExpiry": "2027年3月31日23:59まで",
-      "totalBenefitNumbers": null,
-      "benefitCount": null,
       "rateModifier": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "audienceNote": null
+      "audienceNote": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443916",
+          "includeInTotal": true
+        }
+      ]
     },
     {
       "id": "apple-hatsuuri-2027",
@@ -102,30 +103,23 @@
       "maxBenefitYen": 48000,
       "image": null,
       "detailMode": "benefit-sets",
-      "benefits": [
-        {
-          "label": "Apple Gift Card",
-          "benefit": "対象製品購入でApple Gift Card（最高48,000円分）",
-          "cap": "最高48,000円分"
-        },
-        {
-          "label": "AirTag",
-          "benefit": "対象iPhone購入でDarumaデザインAirTag（先着115,000名）",
-          "cap": "先着115,000名",
-          "notes": [
-            "現物・先着"
-          ]
-        }
-      ],
       "relatedLinks": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "totalBenefitNumbers": null,
-      "benefitCount": null,
       "rateModifier": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "audienceNote": null
+      "audienceNote": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443917",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798642443918",
+          "includeInTotal": false
+        }
+      ]
     },
     {
       "id": "googleplay-digital-gift-20261210",
@@ -177,30 +171,23 @@
         "capturedAt": "2026-12-30"
       },
       "detailMode": "benefit-sets",
-      "benefits": [
-        {
-          "label": "確定分",
-          "benefit": "購入額の最大20％分のGoogle Playギフトコード（5,000円購入で1,000円分、10,000円以上で2,000円分など）",
-          "cap": "特典上限60,000円分（3ターム計300,000円分購入）",
-          "efficientSpend": "購入1回あたり10,000円ちょうどが最大効率（購入金額の合算不可）",
-          "payoutTiming": "2027年2月2日メール配信予定"
-        },
-        {
-          "label": "抽選分",
-          "benefit": "抽選555名にUberギフトカード10,000円分（合計に含めない）",
-          "cap": "10,000円分（抽選555名）",
-          "payoutTiming": "当選者のみに2027年1月22日配信予定"
-        }
-      ],
       "relatedLinks": null,
       "statusOverride": "ended-early",
       "payoutTiming": null,
       "pointExpiry": null,
-      "totalBenefitNumbers": null,
-      "benefitCount": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "audienceNote": null
+      "audienceNote": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443919",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798642443920",
+          "includeInTotal": false
+        }
+      ]
     },
     {
       "id": "rakuten-rebates-apple-2027",
@@ -215,7 +202,6 @@
       "benefit": "対象製品購入で3％還元\n事前エントリーで1.5％還元\n楽天カード分割払いで1.5％還元（上限3,000P）",
       "cap": "合計上限の明記なし（分割払い分は上限3,000P）",
       "capScope": null,
-      "benefitCount": 1,
       "efficientSpend": "分割払い分は税抜20万円で上限到達",
       "conditions": [
         "事前エントリー（2027/01/01 23:59まで）",
@@ -244,14 +230,18 @@
       "maxBenefitYen": null,
       "image": null,
       "detailMode": null,
-      "benefits": null,
       "relatedLinks": null,
       "payoutTiming": "2027年3月15日頃進呈",
       "pointExpiry": "期間限定ポイント（180日間）",
-      "totalBenefitNumbers": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "audienceNote": null
+      "audienceNote": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443921",
+          "includeInTotal": true
+        }
+      ]
     },
     {
       "id": "googleplay-yahoo-coupon-20261229",
@@ -300,16 +290,19 @@
         "capturedAt": "2026-12-29"
       },
       "detailMode": null,
-      "benefits": null,
       "relatedLinks": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "totalBenefitNumbers": null,
-      "benefitCount": null,
       "rateModifier": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "audienceNote": null
+      "audienceNote": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443922",
+          "includeInTotal": true
+        }
+      ]
     },
     {
       "id": "mercari-card-20261208",
@@ -324,13 +317,6 @@
       "benefit": "99％OFFクーポン（上限4,000円）\n50％OFFクーポン（上限1,000円）\n1,000P\n購入・販売で最大2,000P\n100％還元（上限4,500P）",
       "cap": "合計最大12,500円分相当",
       "capScope": "total",
-      "totalBenefitNumbers": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
       "efficientSpend": null,
       "conditions": [
         "メルカードに初めて入会"
@@ -360,41 +346,35 @@
         "capturedAt": "2026-12-29"
       },
       "detailMode": "benefit-sets",
-      "benefits": [
-        {
-          "label": "99％OFFクーポン",
-          "benefit": "99％OFFクーポン（上限4,000円）",
-          "cap": "上限4,000円"
-        },
-        {
-          "label": "50％OFFクーポン",
-          "benefit": "50％OFFクーポン（上限1,000円）",
-          "cap": "上限1,000円"
-        },
-        {
-          "label": "1,000P",
-          "benefit": "1,000P",
-          "cap": "1,000P"
-        },
-        {
-          "label": "購入・販売",
-          "benefit": "購入・販売で最大2,000P",
-          "cap": "最大2,000P"
-        },
-        {
-          "label": "100％還元",
-          "benefit": "100％還元（上限4,500P）",
-          "cap": "上限4,500P"
-        }
-      ],
       "relatedLinks": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "benefitCount": null,
       "rateModifier": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "audienceNote": null
+      "audienceNote": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443923",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798642443924",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798642443925",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798642443926",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798642443927",
+          "includeInTotal": true
+        }
+      ]
     },
     {
       "id": "amazon-dpoint-hatsuuri-2027",
@@ -433,34 +413,23 @@
       "image": null,
       "affiliateUrl": "https://www.amazon.co.jp/b?ie=UTF8&node=224353495051&tag=happy-nap-22",
       "detailMode": "benefit-sets",
-      "benefits": [
-        {
-          "label": "dポイント初連携",
-          "benefit": "dポイント初連携で20％還元（上限1,000P）",
-          "cap": "上限1,000P",
-          "efficientSpend": "5,000円で上限到達",
-          "conditions": [
-            "dポイントを初めてAmazonに連携"
-          ]
-        },
-        {
-          "label": "抽選",
-          "benefit": "dポイント利用＋購入で抽選（最大100,000P、別条件）",
-          "cap": "最大100,000P",
-          "conditions": [
-            "dポイント利用＋購入"
-          ]
-        }
-      ],
       "relatedLinks": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "totalBenefitNumbers": null,
-      "benefitCount": null,
       "rateModifier": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "audienceNote": null
+      "audienceNote": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443928",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798642443929",
+          "includeInTotal": false
+        }
+      ]
     },
     {
       "id": "amazon-hatsuuri-pointup-2027",
@@ -505,16 +474,19 @@
       "image": null,
       "affiliateUrl": "https://www.amazon.co.jp/hatsuuri?tag=happy-nap-22",
       "detailMode": null,
-      "benefits": null,
       "relatedLinks": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "totalBenefitNumbers": null,
-      "benefitCount": null,
       "rateModifier": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "audienceNote": null
+      "audienceNote": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443930",
+          "includeInTotal": true
+        }
+      ]
     },
     {
       "id": "appstore-paypay-20261228",
@@ -556,16 +528,19 @@
       "maxBenefitYen": 1000,
       "image": null,
       "detailMode": null,
-      "benefits": null,
       "relatedLinks": null,
       "payoutTiming": "公式ストーリーに明記なし",
       "pointExpiry": null,
-      "totalBenefitNumbers": null,
-      "benefitCount": null,
       "rateModifier": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "audienceNote": null
+      "audienceNote": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443931",
+          "includeInTotal": true
+        }
+      ]
     },
     {
       "id": "biccamera-dpay-20261226",
@@ -580,10 +555,6 @@
       "benefit": "店舗でd払い利用により＋5％還元（上限2,000P）\nネットは店舗と同様に＋5％還元（上限2,000P）",
       "cap": "合計最大4,000P",
       "capScope": "total",
-      "totalBenefitNumbers": [
-        1,
-        2
-      ],
       "efficientSpend": "各40,000円で上限到達",
       "conditions": [
         "エントリー必須"
@@ -614,31 +585,22 @@
         "capturedAt": "2026-12-29"
       },
       "detailMode": "benefit-sets",
-      "benefits": [
-        {
-          "label": "店舗",
-          "benefit": "店舗でd払い利用により＋5％還元（上限2,000P）",
-          "cap": "上限2,000P",
-          "conditions": [
-            "店舗で合計5,000円以上利用"
-          ]
-        },
-        {
-          "label": "ネット",
-          "benefit": "ネットは店舗と同様に＋5％還元（上限2,000P）",
-          "cap": "上限2,000P",
-          "conditions": [
-            "ネットで合計5,000円以上利用"
-          ]
-        }
-      ],
       "relatedLinks": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "benefitCount": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "audienceNote": null
+      "audienceNote": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443932",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798642443933",
+          "includeInTotal": true
+        }
+      ]
     },
     {
       "id": "seven-vpoint-friday-20261225",
@@ -653,7 +615,6 @@
       "benefit": "キャンペーン分：対象金曜日のVポイントPayスマホVisaタッチ決済で10％還元（上限500P）\nその他分：通常0.5％＋セブン特典9.0％＋セブンマイル0.5％で合計10％還元",
       "cap": "合計上限の明記なし（キャンペーン分は上限500P）",
       "capScope": null,
-      "benefitCount": 1,
       "efficientSpend": "対象日合計5,000円でキャンペーン分上限到達",
       "conditions": [
         "エントリー必須",
@@ -679,14 +640,18 @@
       "maxBenefitYen": 500,
       "image": null,
       "detailMode": null,
-      "benefits": null,
       "relatedLinks": null,
       "payoutTiming": "キャンペーン分は2027年3月末頃",
       "pointExpiry": null,
-      "totalBenefitNumbers": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "audienceNote": null
+      "audienceNote": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443934",
+          "includeInTotal": true
+        }
+      ]
     },
     {
       "id": "akita-city-cashless-20270104",
@@ -701,8 +666,6 @@
       "benefit": "au PAY・d払い・AEON Pay・メルペイ・PayPay：各決済で最大30％還元（各上限6,000円相当）",
       "cap": "5決済すべて上限までで合計最大30,000円相当",
       "capScope": "total",
-      "totalBenefitNumbers": null,
-      "benefitCount": null,
       "efficientSpend": "各決済20,000円支払いで上限到達",
       "conditions": [
         "秋田市内の対象店舗で対象決済を利用"
@@ -729,13 +692,18 @@
       "maxBenefitYen": 30000,
       "image": null,
       "detailMode": null,
-      "benefits": null,
       "relatedLinks": null,
       "audienceNote": "秋田市内の対象店舗で支払う人（市内在住問わず）",
       "payoutTiming": null,
       "pointExpiry": null,
       "referralCode": null,
-      "referralCodeLabel": null
+      "referralCodeLabel": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443935",
+          "includeInTotal": true
+        }
+      ]
     },
     {
       "id": "teppay-newoman-takanawa-20261214",
@@ -750,7 +718,6 @@
       "benefit": "利用金額の20％をteppayポイント（期間限定）で還元（上限5,000P）\nルミネカード連携時はルミネカード5％OFF特典と両方適用",
       "cap": "上限5,000P",
       "capScope": null,
-      "benefitCount": 1,
       "efficientSpend": "合計25,000円で上限5,000Pに到達",
       "conditions": [
         "買い物前にteppay内のキャンペーン詳細からエントリー必須",
@@ -787,18 +754,22 @@
         "capturedAt": "2026-12-30"
       },
       "detailMode": null,
-      "benefits": null,
       "relatedLinks": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "totalBenefitNumbers": null,
       "rateModifier": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "additionalLinks": null,
       "benefitLinks": null,
-      "statusOverride": null
+      "statusOverride": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443936",
+          "includeInTotal": true
+        }
+      ]
     },
     {
       "id": "welcia-card-20261214",
@@ -813,10 +784,6 @@
       "benefit": "新規入会キャンペーン分：利用額の10％還元（上限7,000円分）\n恒常特典分：1,000WAON POINT",
       "cap": "合計最大8,000円相当",
       "capScope": "total",
-      "totalBenefitNumbers": [
-        1,
-        2
-      ],
       "efficientSpend": "7万円利用で上限到達",
       "conditions": [
         "Webで新規入会",
@@ -842,26 +809,23 @@
       "maxBenefitYen": 8000,
       "image": null,
       "detailMode": "benefit-sets",
-      "benefits": [
-        {
-          "label": "新規入会キャンペーン",
-          "benefit": "利用額の10％還元（上限7,000円分）",
-          "cap": "上限7,000円分"
-        },
-        {
-          "label": "恒常特典",
-          "benefit": "1,000WAON POINT",
-          "cap": "1,000WAON POINT"
-        }
-      ],
       "relatedLinks": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "benefitCount": null,
       "rateModifier": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "audienceNote": null
+      "audienceNote": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443937",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798642443938",
+          "includeInTotal": true
+        }
+      ]
     },
     {
       "id": "rakutenpay-newyear-omikuji-2027",
@@ -910,26 +874,23 @@
         "capturedAt": "2026-12-29"
       },
       "detailMode": "benefit-sets",
-      "benefits": [
-        {
-          "label": "抽選分",
-          "benefit": "超大吉10,000ポイント、大吉1,000ポイント、中吉100ポイント、小吉1ポイント（当選人数・確率は公式明記なし）",
-          "cap": "最大10,000ポイント"
-        },
-        {
-          "label": "確定分",
-          "benefit": "はじめて・久しぶりの利用者は100ポイント以上"
-        }
-      ],
       "relatedLinks": null,
       "payoutTiming": "2027年4月30日頃進呈予定",
       "pointExpiry": null,
-      "totalBenefitNumbers": null,
-      "benefitCount": null,
       "rateModifier": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "audienceNote": null
+      "audienceNote": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443939",
+          "includeInTotal": false
+        },
+        {
+          "id": "b-1798642443940",
+          "includeInTotal": true
+        }
+      ]
     },
     {
       "id": "mufg-debit-applepay-20261221",
@@ -978,16 +939,19 @@
         "capturedAt": "2026-12-29"
       },
       "detailMode": null,
-      "benefits": null,
       "relatedLinks": null,
       "payoutTiming": "2027年4月末までに決済口座へ入金",
       "pointExpiry": null,
-      "totalBenefitNumbers": null,
-      "benefitCount": null,
       "rateModifier": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "audienceNote": null
+      "audienceNote": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443941",
+          "includeInTotal": true
+        }
+      ]
     },
     {
       "id": "airwallet-referral-202612",
@@ -1002,13 +966,6 @@
       "benefit": "被紹介者の特典：招待コード入力＋本人確認完了でCOIN+残高1,000円分［〜1/18］／紹介者の特典：10名以上紹介で抽選30名に100,000円分（合計に含めない）\n初回登録の特典：新規登録＋本人確認＋累計15,000円以上チャージで2,000Pontaポイント［〜1/18］\n三菱UFJ初回チャージ：三菱UFJ銀行から初回チャージで5,000円分［エントリー受付一時停止中・参考］初回登録の特典と併用不可のため合計に含めない\nQR決済：15％還元・上限500円分（3,334円の利用まで）［〜1/5］\nVisaカード初回決済：20％還元・上限1,000円分（5,000円の利用まで）［〜3/31］\nファミチキ：初回チャージ累計3,000円以上でファミチキ2個無料クーポン［〜1/7］現物のため合計に含めない\nLINE／KONAMI：LINE友だち追加でCOIN+残高500円分＋KONAMI GamesストアVisa決済50％還元・上限1,000円分（2,000円の利用まで）［〜1/12］\nVisa決済抽選：4回に1回で100％／4％還元［〜1/5］抽選のため合計に含めない",
       "cap": "新規向け本人合計6,000円相当",
       "capScope": "total",
-      "totalBenefitNumbers": [
-        1,
-        2,
-        4,
-        5,
-        7
-      ],
       "efficientSpend": null,
       "conditions": [
         "特典ごとにエントリーが必要なものがあるため、各公式ページで確認",
@@ -1055,50 +1012,6 @@
         }
       ],
       "detailMode": "benefits-only",
-      "benefits": [
-        {
-          "label": "招待",
-          "benefit": "被紹介者の特典：招待コード入力＋本人確認完了でCOIN+残高1,000円分［〜1/18］／紹介者の特典：10名以上紹介で抽選30名に100,000円分（合計に含めない）",
-          "url": "https://point.recruit.co.jp/recruitid/doc/campaign/aw/airwallet202612_invitation/U7hf1/",
-          "referralCode": "q549dbh",
-          "referralCodeLabel": "招待コード"
-        },
-        {
-          "label": "初回登録",
-          "benefit": "初回登録の特典：新規登録＋本人確認＋累計15,000円以上チャージで2,000Pontaポイント［〜1/18］",
-          "url": "https://point.recruit.co.jp/recruitid/doc/campaign/aw/airwallet202612_charge/NfHc2d/"
-        },
-        {
-          "label": "三菱UFJ初回チャージ",
-          "benefit": "三菱UFJ初回チャージ：三菱UFJ銀行から初回チャージで5,000円分［エントリー受付一時停止中・参考］初回登録の特典と併用不可のため合計に含めない",
-          "url": "https://bk.mufg.jp/tsukau/lp/coin_202606_2/index.html"
-        },
-        {
-          "label": "QR決済",
-          "benefit": "QR決済：15％還元・上限500円分（3,334円の利用まで）［〜1/5］",
-          "url": "https://point.recruit.co.jp/recruitid/doc/campaign/aw/airwallet202612_value/"
-        },
-        {
-          "label": "Visaカード初回決済",
-          "benefit": "Visaカード初回決済：20％還元・上限1,000円分（5,000円の利用まで）［〜3/31］",
-          "url": "https://point.recruit.co.jp/recruitid/doc/campaign/aw/202611_visa_prepaid/"
-        },
-        {
-          "label": "ファミチキ",
-          "benefit": "ファミチキ：初回チャージ累計3,000円以上でファミチキ2個無料クーポン［〜1/7］現物のため合計に含めない",
-          "url": "https://point.recruit.co.jp/recruitid/doc/campaign/aw/familymart202612/"
-        },
-        {
-          "label": "LINE／KONAMI",
-          "benefit": "LINE／KONAMI：LINE友だち追加でCOIN+残高500円分＋KONAMI GamesストアVisa決済50％還元・上限1,000円分（2,000円の利用まで）［〜1/12］",
-          "url": "https://airwallet-konami-202612.belugacpn.jp/KGS"
-        },
-        {
-          "label": "Visa決済抽選",
-          "benefit": "Visa決済抽選：4回に1回で100％／4％還元［〜1/5］抽選のため合計に含めない",
-          "url": "https://point.recruit.co.jp/recruitid/doc/campaign/aw/airwallet202612_visa_lottery/aa22/"
-        }
-      ],
       "relatedLinks": [
         {
           "label": "X投稿",
@@ -1107,11 +1020,44 @@
       ],
       "payoutTiming": null,
       "pointExpiry": null,
-      "benefitCount": null,
       "rateModifier": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "audienceNote": null
+      "audienceNote": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443942",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798642443943",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798642443944",
+          "includeInTotal": false
+        },
+        {
+          "id": "b-1798642443945",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798642443946",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798642443947",
+          "includeInTotal": false
+        },
+        {
+          "id": "b-1798642443948",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798642443949",
+          "includeInTotal": false
+        }
+      ]
     },
     {
       "id": "wesmo-icoca-charge-20261201",
@@ -1163,19 +1109,22 @@
         "capturedAt": "2026-12-30"
       },
       "detailMode": null,
-      "benefits": null,
       "relatedLinks": null,
       "payoutTiming": "翌月下旬（期間・用途限定ポイント）",
       "pointExpiry": "還元後〜翌月末",
-      "totalBenefitNumbers": null,
-      "benefitCount": null,
       "rateModifier": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "additionalLinks": null,
       "benefitLinks": null,
-      "statusOverride": null
+      "statusOverride": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798642443950",
+          "includeInTotal": true
+        }
+      ]
     }
   ]
 }
