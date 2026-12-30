@@ -743,7 +743,7 @@ function renderCard(item, today) {
             }
             set.appendChild(ul);
           };
-          addSetList("✅条件", entry.conditions);
+          addSetList("📋条件", entry.conditions);
           // 📌備考（補足）と⚠️注意（落とし穴・警告）は分ける
           // （X投稿案の区分に合わせる。相談11、2026-12-30ユーザー決定）
           addSetList("📌備考", entry.notes);
@@ -852,7 +852,7 @@ function renderCard(item, today) {
   const setsHaveOwn = item.detailMode !== "benefits-only" &&
     Array.isArray(item.benefits) &&
     setEntries.some((entry) => entry.conditions.length > 0 || entry.notes.length > 0 || entry.cautions.length > 0);
-  addList(setsHaveOwn ? "✅共通条件" : "✅条件", conditions);
+  addList(setsHaveOwn ? "📋共通条件" : "📋条件", conditions);
   // 📌備考は補足、⚠️注意は落とし穴・警告（X投稿案の区分に合わせる。
   // 相談11、2026-12-30ユーザー決定）
   addList(setsHaveOwn ? "📌共通の備考" : "📌備考", item.notes);
