@@ -1,7 +1,7 @@
 "use strict";
 /* コスパ×タイパで選ぶ厳選ポイ活案件: config.json を読み、設定に応じて
    GTM / AdSense を注入し、data/ のv2分割ファイル
-   （points-offers.json / benefits.json / combos.json / meta.json）を描画する。
+   （points-offers.json / benefits.json / meta.json）を描画する。
    描画は textContent ベース（XSS回避）、URL は https のみ許可。 */
 
 // 還元率タイルの修飾（相談9）。データ側は固定enumで、表示文言は
@@ -1568,12 +1568,12 @@ async function fetchJson(url) {
 // v2データ読み込み（設計書5.2節）。config.dataUrl はデータ置き場の
 // 指定として解釈する: 旧指定 data/campaigns.json でも、そのフォルダの
 // v2ファイルを読むため、サーバ側 config.json の変更なしで切替できる。
-// benefits.json / combos.json / meta.json が読めなくても案件だけは出す
+// benefits.json / meta.json が読めなくても案件だけは出す
 // （pull途中の混在や一部欠落で真っ白にしない）
 // コンボは2種類（2026-12-31ユーザー決定）: 特典詳細コンボは案件側
 // isBenefitDetailCombo フラグ＋referencedBenefitIds.includeInTotal で
-// 表し表示は案件側で完結する。combos.json は複数案件を組み合わせる
-// ポイ活案件コンボ（将来拡張）用で、現時点では生成日時の照合だけに使う
+// 表し表示は案件側で完結する。複数案件を組み合わせるポイ活案件
+// コンボは将来拡張で、現時点では定義のみ（実装ファイルは置かない）
 function dataBaseDir(dataUrl) {
   const url = String(dataUrl || "data/points-offers.json");
   if (url.endsWith("/")) return url;
@@ -1623,10 +1623,9 @@ function resolveBenefitRecords(benefits, deletedIds) {
 
 async function loadV2Data(dataUrl) {
   const base = dataBaseDir(dataUrl);
-  const [points, benefitsDoc, combosDoc, meta] = await Promise.all([
+  const [points, benefitsDoc, meta] = await Promise.all([
     fetchJson(base + "points-offers.json"),
     fetchJsonOrNull(base + "benefits.json"),
-    fetchJsonOrNull(base + "combos.json"),
     fetchJsonOrNull(base + "meta.json")
   ]);
   const items = Array.isArray(points.items) ? points.items : [];
@@ -1654,7 +1653,7 @@ async function loadV2Data(dataUrl) {
     // 文章で表示する（フォールバック）
     if (records.length > 0) item.benefits = records;
   }
-  const generatedValues = [points, benefitsDoc, combosDoc, meta]
+  const generatedValues = [points, benefitsDoc, meta]
     .filter((doc) => doc && doc.generatedAt)
     .map((doc) => doc.generatedAt);
   return {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T07:55:50+09:00",
+  "generatedAt": "2026-12-31T07:58:52+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -51,13 +51,13 @@
         "capturedAt": "2026-12-29"
       },
       "detailMode": null,
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": "2027年2月15日頃",
       "pointExpiry": "2027年3月31日23:59まで",
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443916",
@@ -105,13 +105,13 @@
       "maxBenefitYen": 48000,
       "image": null,
       "detailMode": "benefit-sets",
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443917",
@@ -173,6 +173,7 @@
         "capturedAt": "2026-12-30"
       },
       "detailMode": "benefit-sets",
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "statusOverride": "ended-early",
       "referralCode": null,
@@ -180,7 +181,6 @@
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443919",
@@ -233,13 +233,13 @@
       "maxBenefitYen": null,
       "image": null,
       "detailMode": null,
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": "2027年3月15日頃進呈",
       "pointExpiry": "期間限定ポイント（180日間）",
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443921",
@@ -295,13 +295,13 @@
         "capturedAt": "2026-12-29"
       },
       "detailMode": null,
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443922",
@@ -352,13 +352,13 @@
         "capturedAt": "2026-12-29"
       },
       "detailMode": "benefit-sets",
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443923",
@@ -420,13 +420,13 @@
       "image": null,
       "affiliateUrl": "https://www.amazon.co.jp/b?ie=UTF8&node=224353495051&tag=happy-nap-22",
       "detailMode": "benefit-sets",
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443928",
@@ -482,13 +482,13 @@
       "image": null,
       "affiliateUrl": "https://www.amazon.co.jp/hatsuuri?tag=happy-nap-22",
       "detailMode": null,
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443930",
@@ -537,13 +537,13 @@
       "maxBenefitYen": 1000,
       "image": null,
       "detailMode": null,
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": "公式ストーリーに明記なし",
       "pointExpiry": null,
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443931",
@@ -594,13 +594,13 @@
         "capturedAt": "2026-12-29"
       },
       "detailMode": "benefit-sets",
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443932",
@@ -650,13 +650,13 @@
       "maxBenefitYen": 500,
       "image": null,
       "detailMode": null,
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": "キャンペーン分は2027年3月末頃",
       "pointExpiry": null,
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443934",
@@ -703,13 +703,13 @@
       "maxBenefitYen": 30000,
       "image": null,
       "detailMode": null,
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": "秋田市内の対象店舗で支払う人（市内在住問わず）",
       "payoutTiming": null,
       "pointExpiry": null,
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443935",
@@ -769,6 +769,7 @@
       "additionalLinks": null,
       "benefitLinks": null,
       "detailMode": null,
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "statusOverride": null,
       "referralCode": null,
@@ -776,7 +777,6 @@
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443936",
@@ -823,13 +823,13 @@
       "maxBenefitYen": 8000,
       "image": null,
       "detailMode": "benefit-sets",
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443937",
@@ -889,13 +889,13 @@
         "capturedAt": "2026-12-29"
       },
       "detailMode": "benefit-sets",
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": "2027年4月30日頃進呈予定",
       "pointExpiry": null,
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443939",
@@ -957,6 +957,7 @@
       "additionalLinks": null,
       "benefitLinks": null,
       "detailMode": null,
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "statusOverride": null,
       "referralCode": null,
@@ -964,7 +965,6 @@
       "audienceNote": null,
       "payoutTiming": "2027年4月末までに決済口座へ入金",
       "pointExpiry": null,
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443941",
@@ -1132,6 +1132,7 @@
       "additionalLinks": null,
       "benefitLinks": null,
       "detailMode": null,
+      "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "statusOverride": null,
       "referralCode": null,
@@ -1139,7 +1140,6 @@
       "audienceNote": null,
       "payoutTiming": "翌月下旬（期間・用途限定ポイント）",
       "pointExpiry": "還元後〜翌月末",
-      "isBenefitDetailCombo": false,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443950",
