@@ -294,7 +294,9 @@ function benefitEntries(item) {
       conditions: Array.isArray(entry.conditions) ? entry.conditions : [],
       cautions: Array.isArray(entry.cautions) ? entry.cautions : [],
       url: isHttps(entry.url) ? entry.url : null,
-      urlLabel: "公式ページ",
+      // 表示は「公式ページ」に短縮されるが、読み上げではどの特典の
+      // ページか分かるよう特典名を残す（同じ文言のボタンが並ぶため）
+      urlLabel: entry.label ? "公式ページ（" + entry.label + "）" : "公式ページ",
       relatedLinks: (Array.isArray(entry.relatedLinks) ? entry.relatedLinks : [])
         .filter((link) => link && isHttps(link.url))
     }));
@@ -515,6 +517,7 @@ function renderCard(item, today) {
       String(value).length <= 36)
     .map(([term]) => [...term].length));
   let metaGrid = null;
+  let benefitAnchor = null;
   for (const [term, value] of rows) {
     if (!value) continue;
     const sub = term === "上限" || term === "上限到達の支払額";
@@ -532,6 +535,7 @@ function renderCard(item, today) {
         (hasBenefitRecords && !benefitsOnly))) {
       metaGrid = null;
       const wide = el("div", "meta-wide");
+      benefitAnchor = wide;
       // 件数を出すと、開いた直後に内訳が何件あるか分かる
       wide.appendChild(el("span", "meta-wide-label",
         term + (entries.length > 1 ? "（" + entries.length + "件）" : "")));
@@ -539,7 +543,9 @@ function renderCard(item, today) {
         for (const entry of entries) {
           const set = el("div", "benefit-set");
           const text = el("p", "benefit-set-text");
-          if (entry.label && !entry.text.startsWith(entry.label)) {
+          // 本文冒頭に既にラベル（「被紹介者の特典：」等）がある場合は
+          // label を重ねない（「招待：被紹介者の特典：…」になるため）
+          if (entry.label && !/^[^：]{1,30}：/.test(entry.text)) {
             text.appendChild(el("strong", null, entry.label + "："));
           }
           appendBenefitText(text, entry.text);
@@ -628,19 +634,13 @@ function renderCard(item, today) {
     conditions.length > 0 ? conditions : item.conditions);
   // 注意は落とし穴（対象外・期限等）なので見出しを赤くし条件と区別する（設計書1.1）
   addList(setsHaveOwn ? "⚠️共通の注意" : "⚠️注意", item.cautions, "detail-heading-caution");
-  // 関連URL（X投稿・ブログ記事等。公式URLとは別枠、小さめボタン）
-  const relatedLinks = (Array.isArray(item.relatedLinks) ? item.relatedLinks : [])
-    .filter((link) => link && isHttps(link.url));
-  if (relatedLinks.length > 0) {
-    const p = el("p", "extra-links");
-    for (const link of relatedLinks) {
-      p.appendChild(smallLinkButton(link.label || "関連リンク", link.url));
-    }
-    details.appendChild(p);
-  }
-  // 追加リンク（ダウンロード等。特典ごとのURLはbenefitLinks側）
-  const extraLinks = (Array.isArray(item.additionalLinks) ? item.additionalLinks : [])
-    .filter((link) => link && isHttps(link.url));
+  // 関連URL（X投稿等）と追加リンク（ダウンロード等）は、どちらも
+  // ラベルで中身が分かる小さめボタンなので1行にまとめる
+  // （別々の行にすると見出しもないのに縦に2段になる）
+  const extraLinks = [
+    ...(Array.isArray(item.relatedLinks) ? item.relatedLinks : []),
+    ...(Array.isArray(item.additionalLinks) ? item.additionalLinks : [])
+  ].filter((link) => link && isHttps(link.url));
   if (extraLinks.length > 0) {
     const p = el("p", "extra-links");
     for (const link of extraLinks) {
@@ -690,7 +690,9 @@ function renderCard(item, today) {
     note.type = "button";
     note.addEventListener("click", () => {
       details.open = true;
-      summaryEl.scrollIntoView({ block: "center" });
+      // 案内文の目的は各特典のURLなので、コメント・期間を挟まず
+      // 特典一覧の見出しへ直接送る（スマホ幅では一覧が画面外になる）
+      (benefitAnchor || summaryEl).scrollIntoView({ block: "start" });
     });
     links.appendChild(note);
   }
