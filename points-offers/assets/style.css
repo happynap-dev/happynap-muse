@@ -44,6 +44,7 @@ h1{margin:.2em 0;font-size:1.7rem}
 .detail-search[open] summary .chevron{display:inline-block;transform:rotate(180deg)}
 .detail-search-body{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .tag-filter{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.category-note{flex-basis:100%;color:var(--muted);font-size:.8rem;margin:0}
 .chip-row{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .chip-label{font-size:.85rem;color:var(--muted);margin-right:2px}
 .chip{font:inherit;font-size:.85rem;background:var(--chip-bg);color:var(--fg);border:1px solid var(--border);border-radius:999px;padding:2px 12px;cursor:pointer}

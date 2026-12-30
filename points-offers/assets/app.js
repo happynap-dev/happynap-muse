@@ -45,8 +45,7 @@ function isDisplayedOnThisPage(item) {
 
 const CATEGORIES = [
   "決済", "EC", "カード", "銀行・証券", "ギフトカード",
-  "店舗・外食", "ポイント交換", "ふるさと納税",
-  "各種サービス", "その他"
+  "店舗・外食", "ポイント交換", "その他"
 ];
 
 const CATEGORY_EMOJI = {
@@ -57,8 +56,6 @@ const CATEGORY_EMOJI = {
   "ギフトカード": "🎁",
   "店舗・外食": "🍽️",
   "ポイント交換": "🔁",
-  "ふるさと納税": "🌾",
-  "各種サービス": "🎬",
   "その他": "📌"
 };
 
@@ -1671,9 +1668,13 @@ async function loadV2Data(dataUrl) {
     // 文章で表示する（フォールバック）
     if (records.length > 0) item.benefits = records;
   }
-  // カテゴリ改名（2026-12-31）: 旧名のデータが混ざっても新名で扱う
+  // カテゴリ改名・統合（2026-12-31）: 旧名のデータが混ざっても
+  // 新名で扱う（ギフトカード等→ギフトカード、各種サービス→その他、
+  // ふるさと納税→EC）
   for (const item of items) {
     if (item.category === "ギフトカード等") item.category = "ギフトカード";
+    if (item.category === "各種サービス") item.category = "その他";
+    if (item.category === "ふるさと納税") item.category = "EC";
   }
   const generatedValues = [points, benefitsDoc, meta]
     .filter((doc) => doc && doc.generatedAt)
