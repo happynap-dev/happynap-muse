@@ -97,7 +97,8 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#282020;color:#fdfdfd;paddin
 .benefit-deadline{display:inline-block;background:var(--chip-bg);border:1px solid var(--border);border-radius:999px;padding:0 7px;margin:0 2px;font-size:.85em;line-height:1.5;white-space:nowrap;vertical-align:baseline}
 .benefit-link{white-space:nowrap;font-size:.88em}
 /* 特典ごとの公式URL・関連URLは小さめのボタン（主ボタンと同格にしない） */
-.small-link-button{display:inline-flex;align-items:center;white-space:nowrap;font-size:.82rem;font-weight:700;line-height:1.4;color:var(--link);background:var(--card);border:1px solid var(--link);border-radius:999px;padding:.12em .8em;vertical-align:baseline;text-decoration:none}
+/* 特典ごとの公式URLボタンはスマホで押しやすい高さにする（主ボタンよりは小さいまま） */
+.small-link-button{display:inline-flex;align-items:center;white-space:nowrap;font-size:.82rem;font-weight:700;line-height:1.4;color:var(--link);background:var(--card);border:1px solid var(--link);border-radius:999px;padding:.38em .9em;margin:.15em 0;vertical-align:middle;text-decoration:none}
 .small-link-button:hover{background:var(--chip-bg);text-decoration:none}
 /* benefit-sets表示: 特典1件ごとのセットを枠で区切る */
 .benefit-set{border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:.5em 0}
@@ -151,7 +152,7 @@ details li+li{margin-top:.3em}
 
 .share-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:.7em 0 0}
 .share-label{font-size:.85rem;color:var(--muted)}
-.share-btn{position:relative;font:inherit;background:var(--chip-bg);color:var(--fg);border:1px solid var(--border);border-radius:50%;width:34px;height:34px;padding:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.share-btn{position:relative;font:inherit;background:var(--chip-bg);color:var(--fg);border:1px solid var(--border);border-radius:50%;width:40px;height:40px;padding:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .share-btn:hover{border-color:var(--badge-bg)}
 .card{scroll-margin-top:16px}
 /* シェアリンクの着地先カードを枠で示す */

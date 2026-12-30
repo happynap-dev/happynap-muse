@@ -365,7 +365,8 @@ function appendBenefitText(parent, line) {
   line.split(/(［[^］]*］)/).forEach((part, partIndex) => {
     if (!part) return;
     if (part.startsWith("［")) {
-      parent.appendChild(el("span", "benefit-deadline", part));
+      // ピルの枠と［］が重なると二重の囲みになるため、括弧は外して出す
+      parent.appendChild(el("span", "benefit-deadline", part.slice(1, -1)));
     } else {
       appendText(part, partIndex === 0);
     }
@@ -752,6 +753,8 @@ function renderCard(item, today) {
       a.appendChild(icon);
     }
     a.appendChild(document.createTextNode("キャンペーンページ（" + (item.sourceName || "公式") + "）"));
+    a.setAttribute("aria-label",
+      "キャンペーンページ（" + (item.sourceName || "公式") + "）（別タブで開く）");
     a.href = isHttps(item.affiliateUrl) ? item.affiliateUrl : item.officialUrl;
     a.target = "_blank";
     a.rel = "noopener sponsored";
@@ -761,6 +764,7 @@ function renderCard(item, today) {
     // 解説記事は赤ボタンと同格にせず輪郭ボタンにする（現行16件は未設定だが、
     // 素のリンクだとボタン列の中で埋もれて押せる場所に見えない）
     const a = el("a", "cta-button cta-secondary", "解説記事");
+    a.setAttribute("aria-label", "解説記事（別タブで開く）");
     a.href = item.blogUrl;
     a.target = "_blank";
     a.rel = "noopener";
@@ -794,6 +798,7 @@ function renderCard(item, today) {
     }
     a.appendChild(icon2);
     a.appendChild(document.createTextNode(top.label || "トップページ"));
+    a.setAttribute("aria-label", (top.label || "トップページ") + "（別タブで開く）");
     a.href = top.url;
     a.target = "_blank";
     a.rel = "noopener sponsored";
