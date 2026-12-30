@@ -167,13 +167,38 @@ function fmtDate(value) {
   return d.toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric" });
 }
 
+// 日付文字列（YYYY-MM-DD）は日本時間の暦日そのものなので、
+// 年・月・日は文字列から取る。Dateのローカル時刻getterを使うと
+// 閲覧者のタイムゾーン次第で前日にずれる
+function dateParts(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value || "");
+  return match ? { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) } : null;
+}
+
+// 詳細の期間は同年なら終了側の年を省く（2027/1/1〜1/3）。
+// 両側フル表記だとスマホ幅で折り返し、年も重複する
+function fmtDateRange(startValue, endValue) {
+  const start = dateParts(startValue);
+  const end = dateParts(endValue);
+  if (!start && !end) return "";
+  if (!start) return "〜" + fmtDate(endValue);
+  if (!end) return fmtDate(startValue) + "〜";
+  const endText = start.year === end.year
+    ? end.month + "/" + end.day : fmtDate(endValue);
+  return fmtDate(startValue) + "〜" + endText;
+}
+
 function fmtDateShort(value, today) {
+  const parts = dateParts(value);
   const d = parseDate(value);
-  if (!d) return "未定";
-  const md = (d.getMonth() + 1) + "/" + d.getDate();
+  if (!parts || !d) return "未定";
+  const md = parts.month + "/" + parts.day;
+  const todayYear = Number(new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo", year: "numeric"
+  }).format(today));
   // 属性タイルは幅が狭いため原則m/d。遠い翌年以降だけ年を付ける
-  return d.getFullYear() !== today.getFullYear() && (d - today) / 86400000 > 60
-    ? d.getFullYear() + "/" + md : md;
+  return parts.year !== todayYear && (d - today) / 86400000 > 60
+    ? parts.year + "/" + md : md;
 }
 
 function fmtGeneratedAt(value) {
@@ -347,7 +372,7 @@ function renderCard(item, today) {
 
   const meta = el("dl", "meta"); // 詳細折りたたみ内へ入れる
   const rows = [
-    ["📅期間", fmtDate(item.startAt) + "〜" + fmtDate(item.endAt)],
+    ["📅期間", fmtDateRange(item.startAt, item.endAt)],
     ["🎁特典", item.benefit]
   ];
   // 上限が特典文にそのまま含まれる案件（Apple・メルカード等）は
@@ -359,8 +384,7 @@ function renderCard(item, today) {
   if ((item.entryStartAt || item.entryEndAt) &&
       !(item.entryStartAt === item.startAt && item.entryEndAt === item.endAt)) {
     rows.splice(1, 0, ["✅エントリー期間",
-      (item.entryStartAt ? fmtDate(item.entryStartAt) : "") + "〜" +
-      (item.entryEndAt ? fmtDate(item.entryEndAt) : "")]);
+      fmtDateRange(item.entryStartAt, item.entryEndAt)]);
   }
   for (const [term, value] of rows) {
     if (!value) continue;
@@ -412,7 +436,10 @@ function renderCard(item, today) {
 
   const links = el("p", "card-links");
   if (isHttps(item.officialUrl)) {
-    const a = el("a", "cta-button");
+    // 終了・中止案件はボタンの赤を落とす（バッジとカードの薄表示だけでは
+    // 赤ボタンが現行案件と同じ強さで残り、誤って進みやすい）
+    const a = el("a", "cta-button" +
+      (status === "ended" || item.statusOverride === "cancelled" ? " cta-ended" : ""));
     const host0 = (() => { try { return new URL(item.officialUrl).hostname; } catch (e) { return ""; } })();
     const brand = host0.endsWith("amazon.co.jp") ? ["brand-amazon", "a"]
       : host0.endsWith("rakuten.co.jp") ? ["brand-rakuten", "R"]
@@ -443,7 +470,9 @@ function renderCard(item, today) {
     links.appendChild(a);
   }
   if (isHttps(item.blogUrl)) {
-    const a = el("a", null, "解説記事");
+    // 解説記事は赤ボタンと同格にせず輪郭ボタンにする（現行16件は未設定だが、
+    // 素のリンクだとボタン列の中で埋もれて押せる場所に見えない）
+    const a = el("a", "cta-button cta-secondary", "解説記事");
     a.href = item.blogUrl;
     a.target = "_blank";
     a.rel = "noopener";
