@@ -520,10 +520,6 @@ function renderCard(item, today) {
     card.appendChild(headline);
   }
   card.appendChild(el("h3", null, item.title));
-  // 一言コメント（誰向けか）は詳細の折りたたみ内ではなく初期表示で
-  // タイトルの直下、「詳細」より上に出す（相談6、2026-12-30ユーザー
-  // 決定）。順序は headline→タイトル→一言コメント→属性タイル
-  if (item.comment) card.appendChild(el("p", "comment", item.comment));
 
   // 属性タイル: アイコン＋値。意味はホバー（title）とタップ／クリックで表示
   const tags = Array.isArray(item.tags) ? item.tags : [];
@@ -613,6 +609,11 @@ function renderCard(item, today) {
     }
     card.appendChild(grid);
   }
+  // 一言コメント（誰向けか）は詳細の折りたたみ内ではなく初期表示で
+  // 属性タイル（パネル）の下、「詳細」より上に出す（相談6、2026-12-30
+  // ユーザー決定。位置は同日「パネルの下がいいな」で変更）。
+  // 順序は headline→タイトル→属性タイル→一言コメント→詳細
+  if (item.comment) card.appendChild(el("p", "comment", item.comment));
 
   const rows = [
     ["📅期間", fmtDateRange(item.startAt, item.endAt)],
@@ -653,7 +654,7 @@ function renderCard(item, today) {
   summaryEl.appendChild(chevron);
   details.appendChild(summaryEl);
   // 詳細の冒頭は概要文（どんなキャンペーンかの一文）→期間の順。
-  // 一言コメントは初期表示（タイトル直下）へ出したため詳細には出さない。
+  // 一言コメントは初期表示（属性タイルの下）へ出したため詳細には出さない。
   // 概要文に数字・固有条件は書かず特典・条件側に一本化する決まりなので、
   // 期間より前に置いても数字の繰り返しにならない（2026-12-30ユーザー決定）
   if (item.summary) details.appendChild(el("p", "summary", item.summary));
@@ -743,7 +744,7 @@ function renderCard(item, today) {
             }
             set.appendChild(ul);
           };
-          addSetList("✅条件", entry.conditions);
+          addSetList("📋条件", entry.conditions);
           // 📌備考（補足）と⚠️注意（落とし穴・警告）は分ける
           // （X投稿案の区分に合わせる。相談11、2026-12-30ユーザー決定）
           addSetList("📌備考", entry.notes);
@@ -852,7 +853,7 @@ function renderCard(item, today) {
   const setsHaveOwn = item.detailMode !== "benefits-only" &&
     Array.isArray(item.benefits) &&
     setEntries.some((entry) => entry.conditions.length > 0 || entry.notes.length > 0 || entry.cautions.length > 0);
-  addList(setsHaveOwn ? "✅共通条件" : "✅条件", conditions);
+  addList(setsHaveOwn ? "📋共通条件" : "📋条件", conditions);
   // 📌備考は補足、⚠️注意は落とし穴・警告（X投稿案の区分に合わせる。
   // 相談11、2026-12-30ユーザー決定）
   addList(setsHaveOwn ? "📌共通の備考" : "📌備考", item.notes);
