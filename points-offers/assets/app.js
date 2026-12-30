@@ -657,7 +657,6 @@ async function init() {
   document.getElementById("disclaimer").textContent = config.disclaimer || "";
   const blogLink = document.getElementById("blog-link");
   blogLink.href = config.blogUrl;
-  blogLink.textContent = config.blogName;
   document.getElementById("blog-link-footer").href = config.blogUrl;
   document.getElementById("x-link").href = config.xUrl;
   const regularLink = document.getElementById("regular-offers-link");
