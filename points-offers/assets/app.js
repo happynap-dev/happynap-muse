@@ -229,7 +229,7 @@ function renderBanner(item) {
   } else {
     banner.classList.add("banner-placeholder");
     banner.appendChild(el("span", "banner-emoji", CATEGORY_EMOJI[item.category] || "📌"));
-    banner.appendChild(el("span", "banner-category", item.category));
+    // カテゴリ名は左上ラベルで出ているため中央では繰り返さない
     if (item.sourceName) banner.appendChild(el("span", "banner-source", item.sourceName));
   }
   return banner;
@@ -334,7 +334,12 @@ function renderCard(item, today) {
       tile.appendChild(el("span", "attr-icon", icon));
       tile.appendChild(el("span", "attr-label", label));
       tile.appendChild(el("span", "attr-value", value));
-      tile.addEventListener("click", () => tile.classList.toggle("show-label"));
+      tile.addEventListener("click", () => {
+        // ラベルは1枚だけ開く（複数開くと互いやheadlineに重なる）
+        const wasOpen = tile.classList.contains("show-label");
+        for (const other of grid.children) other.classList.remove("show-label");
+        if (!wasOpen) tile.classList.add("show-label");
+      });
       grid.appendChild(tile);
     }
     card.appendChild(grid);
@@ -381,7 +386,11 @@ function renderCard(item, today) {
     for (const entry of list) ul.appendChild(el("li", null, String(entry)));
     details.appendChild(ul);
   };
-  addList("✅条件", item.conditions);
+  // 「エントリー必須」だけの行は属性タイル（要エントリー）と重複するため
+  // 出さない。場所や期限を含む文（teppay等）は固有情報なので残す
+  const conditions = (Array.isArray(item.conditions) ? item.conditions : [])
+    .filter((condition) => String(condition).trim() !== "エントリー必須");
+  addList("✅条件", conditions.length > 0 ? conditions : item.conditions);
   addList("⚠️注意", item.cautions);
   if (item.ovss && item.ovss.note) details.appendChild(el("p", null, "お得指数: " + item.ovss.note));
   // タグは特典→条件→注意の流れを切らないよう詳細の末尾に置く。
