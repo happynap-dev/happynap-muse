@@ -343,6 +343,20 @@ function fmtGeneratedAt(value) {
     get("hour") + ":" + get("minute") + " JST";
 }
 
+// ページタイトルの行頭に【x/x更新】（最終更新日の月/日、JST）を付ける
+// （2026-12-31ユーザー決定）。最終更新日はデータの generatedAt で、
+// 更新のたびに書き換わる。静的HTMLの<title>も publish.sh が同じ形に
+// 書き換える（JS実行前・検索結果用）。日付が読めなければ付けない
+function titleWithUpdateDate(generatedAt, baseTitle) {
+  const d = new Date(generatedAt);
+  if (Number.isNaN(d.getTime())) return baseTitle;
+  const parts = new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo", month: "numeric", day: "numeric"
+  }).formatToParts(d);
+  const get = (type) => parts.find((part) => part.type === type).value;
+  return "【" + get("month") + "/" + get("day") + "更新】" + baseTitle;
+}
+
 // 日本時間の暦日で数えた残日数。時刻で割って丸めると、終了前日の夜に
 // 「あと0日」になったり最終日の夜に残日数が消えたりする
 function calendarDaysUntil(date, today) {
@@ -1572,8 +1586,11 @@ async function fetchJson(url) {
 // （pull途中の混在や一部欠落で真っ白にしない）
 // コンボは2種類（2026-12-31ユーザー決定）: 特典詳細コンボは案件側
 // isBenefitDetailCombo フラグ＋referencedBenefitIds.includeInTotal で
-// 表し表示は案件側で完結する。複数案件を組み合わせるポイ活案件
-// コンボは将来拡張で、現時点では定義のみ（実装ファイルは置かない）
+// 表し表示は案件側で完結する。構造は非コンボ=1:1（特典詳細1件）、
+// コンボ=1:N（2件以上）で、複数特典の案件は全部コンボ。合計訴求が
+// デフォルトだが、同一人物で合計できない場合は合計表現を外してよい。
+// 複数案件を組み合わせるポイ活案件コンボは将来拡張で、現時点では
+// 定義のみ（実装ファイルは置かない）
 function dataBaseDir(dataUrl) {
   const url = String(dataUrl || "data/points-offers.json");
   if (url.endsWith("/")) return url;
@@ -1700,6 +1717,8 @@ async function init() {
     const data = await loadV2Data(config.dataUrl);
     allItems = data.items;
     document.getElementById("generated-at").textContent = fmtGeneratedAt(data.generatedAt);
+    document.title = titleWithUpdateDate(
+      data.generatedAt, config.siteTitle + "｜朝から昼寝");
     const generated = new Date(data.generatedAt);
     const staleHours = Number(config.staleWarningHours) || 36;
     if (data.versionMismatch ||

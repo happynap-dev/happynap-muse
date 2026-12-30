@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T07:58:52+09:00",
+  "generatedAt": "2026-12-31T08:22:37+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -105,7 +105,7 @@
       "maxBenefitYen": 48000,
       "image": null,
       "detailMode": "benefit-sets",
-      "isBenefitDetailCombo": false,
+      "isBenefitDetailCombo": true,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
@@ -173,7 +173,7 @@
         "capturedAt": "2026-12-30"
       },
       "detailMode": "benefit-sets",
-      "isBenefitDetailCombo": false,
+      "isBenefitDetailCombo": true,
       "relatedLinks": null,
       "statusOverride": "ended-early",
       "referralCode": null,
@@ -352,7 +352,7 @@
         "capturedAt": "2026-12-29"
       },
       "detailMode": "benefit-sets",
-      "isBenefitDetailCombo": false,
+      "isBenefitDetailCombo": true,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
@@ -420,7 +420,7 @@
       "image": null,
       "affiliateUrl": "https://www.amazon.co.jp/b?ie=UTF8&node=224353495051&tag=happy-nap-22",
       "detailMode": "benefit-sets",
-      "isBenefitDetailCombo": false,
+      "isBenefitDetailCombo": true,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
@@ -594,7 +594,7 @@
         "capturedAt": "2026-12-29"
       },
       "detailMode": "benefit-sets",
-      "isBenefitDetailCombo": false,
+      "isBenefitDetailCombo": true,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
@@ -823,7 +823,7 @@
       "maxBenefitYen": 8000,
       "image": null,
       "detailMode": "benefit-sets",
-      "isBenefitDetailCombo": false,
+      "isBenefitDetailCombo": true,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
@@ -889,7 +889,7 @@
         "capturedAt": "2026-12-29"
       },
       "detailMode": "benefit-sets",
-      "isBenefitDetailCombo": false,
+      "isBenefitDetailCombo": true,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
