@@ -270,6 +270,99 @@ function renderBanner(item) {
   return banner;
 }
 
+
+// 特典ごとの公式URL・関連URLは小さめのボタンで出す（案件全体の
+// キャンペーンページボタンと同格にしない）
+function smallLinkButton(label, url, ariaLabel) {
+  const a = el("a", "small-link-button", label);
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  if (ariaLabel) a.setAttribute("aria-label", ariaLabel);
+  return a;
+}
+
+// 特典レコードの一覧に正規化する。benefits[] があればそれを使い、
+// 無ければ従来形式（benefit の行＋benefitLinks）から組み立てる
+function benefitEntries(item) {
+  if (Array.isArray(item.benefits) && item.benefits.length > 0) {
+    return item.benefits.map((entry) => ({
+      label: entry.label || null,
+      text: String(entry.benefit || ""),
+      cap: entry.cap || null,
+      efficientSpend: entry.efficientSpend || null,
+      conditions: Array.isArray(entry.conditions) ? entry.conditions : [],
+      cautions: Array.isArray(entry.cautions) ? entry.cautions : [],
+      url: isHttps(entry.url) ? entry.url : null,
+      urlLabel: "公式ページ",
+      relatedLinks: (Array.isArray(entry.relatedLinks) ? entry.relatedLinks : [])
+        .filter((link) => link && isHttps(link.url))
+    }));
+  }
+  const benefitLinks = Array.isArray(item.benefitLinks) ? item.benefitLinks : [];
+  return String(item.benefit || "").split("\n")
+    .map((line) => line.trim()).filter(Boolean)
+    .map((line, index) => {
+      const blink = benefitLinks[index];
+      return {
+        label: null, text: line, cap: null, efficientSpend: null,
+        conditions: [], cautions: [],
+        url: blink && isHttps(blink.url) ? blink.url : null,
+        urlLabel: (blink && blink.label) || "公式ページ",
+        relatedLinks: []
+      };
+    });
+}
+
+// 「被紹介者の特典：…」のようなラベル部を太字にして、どの特典の話か
+// 行頭で見分けられるようにする。行の途中のラベル
+// （「／紹介者の特典：…」）も同じく太字にする。
+// ［〜m/d］のような期限・状態はピル表示にして、特典ごとに期限が違う
+// 束ね案件でも期限だけ拾い読みできるようにする
+function appendBenefitText(parent, line) {
+  const appendText = (text, isFirst) => {
+    let rest = text;
+    let first = true;
+    while (rest) {
+      const labelRe = isFirst && first
+        ? /^([^：]{1,30}：)/
+        : /(／)([^／：、。]{1,20}：)/;
+      const match = labelRe.exec(rest);
+      if (!match) {
+        parent.appendChild(document.createTextNode(rest));
+        break;
+      }
+      if (isFirst && first) {
+        parent.appendChild(el("strong", null, match[1]));
+        rest = rest.slice(match[1].length);
+      } else {
+        parent.appendChild(document.createTextNode(rest.slice(0, match.index) + match[1]));
+        parent.appendChild(el("strong", null, match[2]));
+        rest = rest.slice(match.index + match[0].length);
+      }
+      first = false;
+    }
+  };
+  line.split(/(［[^］]*］)/).forEach((part, partIndex) => {
+    if (!part) return;
+    if (part.startsWith("［")) {
+      parent.appendChild(el("span", "benefit-deadline", part));
+    } else {
+      appendText(part, partIndex === 0);
+    }
+  });
+}
+
+// 特典の公式URLボタン。label の括弧内（「公式ページ（招待）」等）は
+// 行頭の太字ラベルと重複するため表示は「公式ページ」に短縮し、
+// 全文は aria-label に残す
+function benefitUrlButton(entry) {
+  if (!entry.url) return null;
+  const fullLabel = entry.urlLabel || "公式ページ";
+  const shortLabel = fullLabel.replace(/^公式ページ（[^）]*）$/, "公式ページ");
+  return smallLinkButton(shortLabel, entry.url, fullLabel + "（別タブで開く）");
+}
+
 function renderCard(item, today) {
   const status = statusOf(item, today);
   const card = el("article", status === "ended" ? "card ended" : "card");
@@ -417,82 +510,82 @@ function renderCard(item, today) {
   const shortLabelEm = Math.max(0, ...rows
     .filter(([term, value]) => value &&
       !(term === "🎁特典" && (String(value).includes("\n") ||
-        (Array.isArray(item.benefitLinks) && item.benefitLinks.length > 0))) &&
+        (Array.isArray(item.benefitLinks) && item.benefitLinks.length > 0) ||
+        (Array.isArray(item.benefits) && item.benefits.length > 0))) &&
       String(value).length <= 36)
     .map(([term]) => [...term].length));
   let metaGrid = null;
   for (const [term, value] of rows) {
     if (!value) continue;
     const sub = term === "上限" || term === "上限到達の支払額";
-    // 複数特典はbenefitを改行で分け、特典ごとに1項目で出す（混ぜない）
-    const benefitLinks = Array.isArray(item.benefitLinks) ? item.benefitLinks : [];
-    if (term === "🎁特典" && (String(value).includes("\n") || benefitLinks.length > 0)) {
+    // 複数特典は特典ごとに分けて出す（混ぜない）。詳細の記載方法は
+    // detailMode で指定する:
+    //   benefit-sets（デフォルト）: 特典1件ごとに特典・条件・注意等の
+    //     セットを記載する（benefits[] がある案件）
+    //   benefits-only（まとめる指定）: 特典のみ1件ずつ記載し、条件・
+    //     注意は案件側にまとめる（エアウォレット型の束ね案件）
+    // benefits[] が無い従来データは1セット相当として従来表示のまま
+    const entries = benefitEntries(item);
+    const hasBenefitRecords = Array.isArray(item.benefits) && item.benefits.length > 0;
+    const benefitsOnly = item.detailMode === "benefits-only";
+    if (term === "🎁特典" && (entries.length > 1 || entries.some((entry) => entry.url) ||
+        (hasBenefitRecords && !benefitsOnly))) {
       metaGrid = null;
-      const lines = String(value).split("\n")
-        .map((line) => line.trim()).filter(Boolean);
       const wide = el("div", "meta-wide");
       // 件数を出すと、開いた直後に内訳が何件あるか分かる
       wide.appendChild(el("span", "meta-wide-label",
-        term + "（" + lines.length + "件）"));
-      // 特典が多い案件（エアウォレット8件等）は項目の切れ目が
-      // 分かりにくいため、区切り線付きのリストにする
-      const ul = el("ul", "benefit-list" + (lines.length >= 5 ? " benefit-list-many" : ""));
-      lines.forEach((line, index) => {
-        const li = el("li");
-        // 「被紹介者の特典：…」のようなラベル部を太字にして、
-        // どの特典の話かを行頭で見分けられるようにする。
-        // 行の途中のラベル（「／紹介者の特典：…」）も同じく太字にする。
-        // ［〜m/d］のような期限・状態はピル表示にして、特典ごとに
-        // 期限が違う束ね案件でも期限だけ拾い読みできるようにする
-        const appendText = (text, isFirst) => {
-          let rest = text;
-          let first = true;
-          while (rest) {
-            const labelRe = isFirst && first
-              ? /^([^：]{1,30}：)/
-              : /(／)([^／：、。]{1,20}：)/;
-            const match = labelRe.exec(rest);
-            if (!match) {
-              li.appendChild(document.createTextNode(rest));
-              break;
-            }
-            if (isFirst && first) {
-              li.appendChild(el("strong", null, match[1]));
-              rest = rest.slice(match[1].length);
-            } else {
-              li.appendChild(document.createTextNode(rest.slice(0, match.index) + match[1]));
-              li.appendChild(el("strong", null, match[2]));
-              rest = rest.slice(match.index + match[0].length);
-            }
-            first = false;
+        term + (entries.length > 1 ? "（" + entries.length + "件）" : "")));
+      if (hasBenefitRecords && !benefitsOnly) {
+        for (const entry of entries) {
+          const set = el("div", "benefit-set");
+          const text = el("p", "benefit-set-text");
+          if (entry.label && !entry.text.startsWith(entry.label)) {
+            text.appendChild(el("strong", null, entry.label + "："));
           }
-        };
-        line.split(/(［[^］]*］)/).forEach((part, partIndex) => {
-          if (!part) return;
-          if (part.startsWith("［")) {
-            li.appendChild(el("span", "benefit-deadline", part));
-          } else {
-            appendText(part, partIndex === 0);
+          appendBenefitText(text, entry.text);
+          set.appendChild(text);
+          if (entry.cap) set.appendChild(el("p", "benefit-set-sub", "上限：" + entry.cap));
+          if (entry.efficientSpend) {
+            set.appendChild(el("p", "benefit-set-sub", "上限到達の支払額：" + entry.efficientSpend));
           }
-        });
-        // 特典ごとの公式URL（benefitLinks、benefitの行と同順）。
-        // ラベルの括弧内（「公式ページ（招待）」等）は行頭の太字ラベルと
-        // 重複するため表示は「公式ページ」に短縮し、全文はaria-labelに残す
-        const blink = benefitLinks[index];
-        if (blink && isHttps(blink.url)) {
-          li.appendChild(document.createTextNode(" "));
-          const fullLabel = blink.label || "公式ページ";
-          const shortLabel = fullLabel.replace(/^公式ページ（[^）]*）$/, "公式ページ");
-          const a = el("a", "benefit-link", shortLabel);
-          a.setAttribute("aria-label", fullLabel + "（別タブで開く）");
-          a.href = blink.url;
-          a.target = "_blank";
-          a.rel = "noopener";
-          li.appendChild(a);
+          const addSetList = (heading, list, headingClass) => {
+            if (list.length === 0) return;
+            set.appendChild(el("p", "detail-heading" + (headingClass ? " " + headingClass : ""), heading));
+            const ul = el("ul");
+            for (const line of list) ul.appendChild(el("li", null, String(line)));
+            set.appendChild(ul);
+          };
+          addSetList("✅条件", entry.conditions);
+          addSetList("⚠️注意", entry.cautions, "detail-heading-caution");
+          const setLinks = el("p", "benefit-set-links");
+          const urlButton = benefitUrlButton(entry);
+          if (urlButton) setLinks.appendChild(urlButton);
+          for (const link of entry.relatedLinks) {
+            setLinks.appendChild(smallLinkButton(link.label || "関連リンク", link.url));
+          }
+          if (setLinks.childNodes.length > 0) set.appendChild(setLinks);
+          wide.appendChild(set);
         }
-        ul.appendChild(li);
-      });
-      wide.appendChild(ul);
+      } else {
+        // 特典が多い案件（エアウォレット8件等）は項目の切れ目が
+        // 分かりにくいため、区切り線付きのリストにする
+        const ul = el("ul", "benefit-list" + (entries.length >= 5 ? " benefit-list-many" : ""));
+        for (const entry of entries) {
+          const li = el("li");
+          appendBenefitText(li, entry.text);
+          const urlButton = benefitUrlButton(entry);
+          if (urlButton) {
+            li.appendChild(document.createTextNode(" "));
+            li.appendChild(urlButton);
+          }
+          for (const link of entry.relatedLinks) {
+            li.appendChild(document.createTextNode(" "));
+            li.appendChild(smallLinkButton(link.label || "関連リンク", link.url));
+          }
+          ul.appendChild(li);
+        }
+        wide.appendChild(ul);
+      }
       details.appendChild(wide);
     } else if (String(value).length > 36) {
       metaGrid = null;
@@ -525,20 +618,33 @@ function renderCard(item, today) {
   // 出さない。場所や期限を含む文（teppay等）は固有情報なので残す
   const conditions = (Array.isArray(item.conditions) ? item.conditions : [])
     .filter((condition) => String(condition).trim() !== "エントリー必須");
-  addList("✅条件", conditions.length > 0 ? conditions : item.conditions);
+  // 特典ごとのセットに条件・注意がある案件では、案件側の条件・注意は
+  // 全特典共通のものとして見出しで区別する
+  const setEntries = benefitEntries(item);
+  const setsHaveOwn = item.detailMode !== "benefits-only" &&
+    Array.isArray(item.benefits) &&
+    setEntries.some((entry) => entry.conditions.length > 0 || entry.cautions.length > 0);
+  addList(setsHaveOwn ? "✅共通条件" : "✅条件",
+    conditions.length > 0 ? conditions : item.conditions);
   // 注意は落とし穴（対象外・期限等）なので見出しを赤くし条件と区別する（設計書1.1）
-  addList("⚠️注意", item.cautions, "detail-heading-caution");
+  addList(setsHaveOwn ? "⚠️共通の注意" : "⚠️注意", item.cautions, "detail-heading-caution");
+  // 関連URL（X投稿・ブログ記事等。公式URLとは別枠、小さめボタン）
+  const relatedLinks = (Array.isArray(item.relatedLinks) ? item.relatedLinks : [])
+    .filter((link) => link && isHttps(link.url));
+  if (relatedLinks.length > 0) {
+    const p = el("p", "extra-links");
+    for (const link of relatedLinks) {
+      p.appendChild(smallLinkButton(link.label || "関連リンク", link.url));
+    }
+    details.appendChild(p);
+  }
   // 追加リンク（ダウンロード等。特典ごとのURLはbenefitLinks側）
   const extraLinks = (Array.isArray(item.additionalLinks) ? item.additionalLinks : [])
     .filter((link) => link && isHttps(link.url));
   if (extraLinks.length > 0) {
     const p = el("p", "extra-links");
     for (const link of extraLinks) {
-      const a = el("a", "benefit-link", link.label || "関連リンク");
-      a.href = link.url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      p.appendChild(a);
+      p.appendChild(smallLinkButton(link.label || "関連リンク", link.url));
     }
     details.appendChild(p);
   }
@@ -577,12 +683,23 @@ function renderCard(item, today) {
   card.appendChild(details);
 
   const links = el("p", "card-links");
-  if (isHttps(item.officialUrl)) {
+  if (!isHttps(item.officialUrl) && !isHttps(item.affiliateUrl)) {
+    // 案件としてのURLが無い束ね案件（各特典が自分のURLを持つ）は
+    // キャンペーンページボタンの代わりに案内文を出す。押すと詳細が開く
+    const note = el("button", "no-official-url", "詳細から各特典のURLを参照");
+    note.type = "button";
+    note.addEventListener("click", () => {
+      details.open = true;
+      summaryEl.scrollIntoView({ block: "center" });
+    });
+    links.appendChild(note);
+  }
+  if (isHttps(item.officialUrl) || isHttps(item.affiliateUrl)) {
     // 終了・中止案件はボタンの赤を落とす（バッジとカードの薄表示だけでは
     // 赤ボタンが現行案件と同じ強さで残り、誤って進みやすい）
     const a = el("a", "cta-button" +
       (status === "ended" || item.statusOverride === "cancelled" ? " cta-ended" : ""));
-    const host0 = (() => { try { return new URL(item.officialUrl).hostname; } catch (e) { return ""; } })();
+    const host0 = (() => { try { return new URL(item.officialUrl || item.affiliateUrl).hostname; } catch (e) { return ""; } })();
     const brand = host0.endsWith("amazon.co.jp") ? ["brand-amazon", "a"]
       : host0.endsWith("rakuten.co.jp") ? ["brand-rakuten", "R"]
       : host0.endsWith("shopping.yahoo.co.jp") ? ["brand-yahoo", "Y!"] : null;
@@ -621,7 +738,7 @@ function renderCard(item, today) {
     links.appendChild(a);
   }
   // Amazon / 楽天 / Yahoo!ショッピング関連案件にはトップページへのリンクも載せる
-  const host = (() => { try { return new URL(item.officialUrl).hostname; } catch (e) { return ""; } })();
+  const host = (() => { try { return new URL(item.officialUrl || item.affiliateUrl || "").hostname; } catch (e) { return ""; } })();
   const topKey = host.endsWith("amazon.co.jp") ? "amazon"
     : host.endsWith("rakuten.co.jp") ? "rakuten"
     : host.endsWith("shopping.yahoo.co.jp") ? "yahooShopping" : null;
@@ -778,6 +895,8 @@ function matchesFilters(item, filters, today) {
     const haystack = [
       item.title, item.category, item.summary, item.benefit, item.sourceName,
       item.headline, item.comment,
+      Array.isArray(item.benefits)
+        ? item.benefits.map((entry) => [entry.label, entry.benefit].join(" ")).join(" ") : "",
       Array.isArray(item.tags) ? item.tags.join(" ") : ""
     ].join(" ").toLowerCase();
     if (!haystack.includes(filters.query)) return false;

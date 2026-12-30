@@ -617,10 +617,9 @@
         "KONAMI GamesストアはVisaカード初回決済の対象外加盟店のため、Visa初回決済分とLINE／KONAMI分は別々の支払いが必要",
         "紹介者の抽選分・ファミチキ（現物）・Visa決済抽選は本人合計6,000円相当に含めない"
       ],
-      "officialUrl": "https://point.recruit.co.jp/recruitid/doc/campaign/aw/airwallet202612_invitation/U7hf1/",
       "sourceName": "エアウォレット",
       "firstReportedAt": "2026-12-24T05:00:00+09:00",
-      "updatedAt": "2026-12-30T20:52:00+09:00",
+      "updatedAt": "2026-12-30T21:00:00+09:00",
       "ovss": null,
       "headline": "新規向け合計6,000円相当（招待1,000円＋初回登録2,000Pほか）",
       "comment": "エアウォレット未登録の人向け",
@@ -648,38 +647,53 @@
           "url": "https://coinplus.go.link/jH372"
         }
       ],
-      "benefitLinks": [
+      "benefits": [
         {
-          "label": "公式ページ（招待）",
+          "label": "招待",
+          "benefit": "被紹介者の特典：招待コード入力＋本人確認完了でCOIN+残高1,000円分［〜1/18］招待コード q549dbh（PR）／紹介者の特典：10名以上紹介で抽選30名に100,000円分（合計に含めない）",
           "url": "https://point.recruit.co.jp/recruitid/doc/campaign/aw/airwallet202612_invitation/U7hf1/"
         },
         {
-          "label": "公式ページ（初回登録）",
+          "label": "初回登録",
+          "benefit": "初回登録の特典：新規登録＋本人確認＋累計15,000円以上チャージで2,000Pontaポイント［〜1/18］",
           "url": "https://point.recruit.co.jp/recruitid/doc/campaign/aw/airwallet202612_charge/NfHc2d/"
         },
         {
-          "label": "公式ページ（三菱UFJ）",
+          "label": "三菱UFJ初回チャージ",
+          "benefit": "三菱UFJ初回チャージ：三菱UFJ銀行から初回チャージで5,000円分［エントリー受付一時停止中・参考］初回登録の特典と併用不可のため合計に含めない",
           "url": "https://bk.mufg.jp/tsukau/lp/coin_202606_2/index.html"
         },
         {
-          "label": "公式ページ（QR決済）",
+          "label": "QR決済",
+          "benefit": "QR決済：15％還元・上限500円分（3,334円の利用まで）［〜1/5］",
           "url": "https://point.recruit.co.jp/recruitid/doc/campaign/aw/airwallet202612_value/"
         },
         {
-          "label": "公式ページ（Visa初回決済）",
+          "label": "Visaカード初回決済",
+          "benefit": "Visaカード初回決済：20％還元・上限1,000円分（5,000円の利用まで）［〜3/31］",
           "url": "https://point.recruit.co.jp/recruitid/doc/campaign/aw/202611_visa_prepaid/"
         },
         {
-          "label": "公式ページ（ファミチキ）",
+          "label": "ファミチキ",
+          "benefit": "ファミチキ：初回チャージ累計3,000円以上でファミチキ2個無料クーポン［〜1/7］現物のため合計に含めない",
           "url": "https://point.recruit.co.jp/recruitid/doc/campaign/aw/familymart202612/"
         },
         {
-          "label": "公式ページ（LINE／KONAMI）",
+          "label": "LINE／KONAMI",
+          "benefit": "LINE／KONAMI：LINE友だち追加でCOIN+残高500円分＋KONAMI GamesストアVisa決済50％還元・上限1,000円分（2,000円の利用まで）［〜1/12］",
           "url": "https://airwallet-konami-202612.belugacpn.jp/KGS"
         },
         {
-          "label": "公式ページ（Visa決済抽選）",
+          "label": "Visa決済抽選",
+          "benefit": "Visa決済抽選：4回に1回で100％／4％還元［〜1/5］抽選のため合計に含めない",
           "url": "https://point.recruit.co.jp/recruitid/doc/campaign/aw/airwallet202612_visa_lottery/aa22/"
+        }
+      ],
+      "detailMode": "benefits-only",
+      "relatedLinks": [
+        {
+          "label": "X投稿",
+          "url": "https://x.com/happynapx/status/2136091081825538481"
         }
       ]
     }
