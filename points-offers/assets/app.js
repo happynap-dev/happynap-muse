@@ -604,7 +604,12 @@ function renderCard(item, today) {
   chevron.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>';
   summaryEl.appendChild(chevron);
   details.appendChild(summaryEl);
+  // 詳細の冒頭は一言コメント（誰向けか）→概要文（どんなキャンペーンか
+  // の一文）→期間の順。概要文に数字・固有条件は書かず特典・条件側に
+  // 一本化する決まりなので、期間より前に置いても数字の繰り返しにならない
+  // （2026-12-30ユーザー決定）
   if (item.comment) details.appendChild(el("p", "comment", item.comment));
+  if (item.summary) details.appendChild(el("p", "summary", item.summary));
   // 短い項目はラベル列＋値列のグリッド、長い項目（特典の内訳等）は
   // ラベルを上に置いて全幅で出す。値列はスマホ幅で約200pxしかなく、
   // 長文を入れると何行にも折り返して読みにくいため。
@@ -761,8 +766,6 @@ function renderCard(item, today) {
     codeP.appendChild(referralCodeBox(item.referralCode, item.referralCodeLabel));
     details.appendChild(codeP);
   }
-  // 概要文は期間・特典・上限の後。前に置くと数字の繰り返しが先に来る
-  if (item.summary) details.appendChild(el("p", "summary", item.summary));
   const addList = (heading, list, headingClass) => {
     if (!Array.isArray(list) || list.length === 0) return;
     details.appendChild(el("p", "detail-heading" + (headingClass ? " " + headingClass : ""), heading));
