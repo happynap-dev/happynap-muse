@@ -580,9 +580,11 @@ function buildControls() {
     const count = entry.id === "" ? allItems.length : (counts[entry.id] || 0);
     const chip = el("button", "category-tile" + (count === 0 ? " chip-zero" : ""));
     const emoji = entry.id === "" ? "📋" : entry.id === MUNICIPALITY_VALUE ? "🗾" : (CATEGORY_EMOJI[entry.id] || "📌");
-    chip.appendChild(el("span", "category-tile-emoji", emoji));
+    const iconCol = el("span", "category-tile-icon");
+    iconCol.appendChild(el("span", "category-tile-emoji", emoji));
+    iconCol.appendChild(el("span", "category-tile-count", String(count)));
+    chip.appendChild(iconCol);
     chip.appendChild(el("span", "category-tile-label", entry.label));
-    chip.appendChild(el("span", "category-tile-count", String(count)));
     chip.type = "button";
     chip.disabled = count === 0;
     chip.setAttribute("aria-pressed", selectedCategory === entry.id ? "true" : "false");
