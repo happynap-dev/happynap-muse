@@ -107,7 +107,7 @@ details ul{margin:.4em 0;padding-left:1.4em}
 .share-btn:hover .share-tip,.share-btn:focus-visible .share-tip{display:block}
 
 .ad-disclosure{border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:.4em 0;font-size:.85rem;color:var(--fg);text-align:left}
-.ad-disclosure summary{display:block;text-align:left;border:none;border-radius:0;padding:6px 2px;margin:0;max-width:none;color:var(--fg);cursor:pointer;list-style:none;position:relative}
+.ad-disclosure summary{font-weight:400;display:block;text-align:left;border:none;border-radius:0;padding:6px 2px;margin:0;max-width:none;color:var(--fg);cursor:pointer;list-style:none;position:relative}
 .ad-disclosure summary::-webkit-details-marker{display:none}
 .ad-disclosure summary::after{content:"∨";position:absolute;right:4px}
 .ad-disclosure[open] summary{background:none;color:var(--fg)}
