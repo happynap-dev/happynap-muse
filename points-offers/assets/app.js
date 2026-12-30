@@ -376,7 +376,6 @@ function renderCard(item, today) {
     card.appendChild(grid);
   }
 
-  const meta = el("dl", "meta"); // 詳細折りたたみ内へ入れる
   const rows = [
     ["📅期間", fmtDateRange(item.startAt, item.endAt)],
     ["🎁特典", item.benefit]
@@ -392,11 +391,6 @@ function renderCard(item, today) {
     rows.splice(1, 0, ["✅エントリー期間",
       fmtDateRange(item.entryStartAt, item.entryEndAt)]);
   }
-  for (const [term, value] of rows) {
-    if (!value) continue;
-    meta.appendChild(el("dt", null, term));
-    meta.appendChild(el("dd", null, value));
-  }
   const details = el("details");
   const summaryEl = el("summary", "details-summary");
   summaryEl.appendChild(document.createTextNode("詳細"));
@@ -406,7 +400,29 @@ function renderCard(item, today) {
   summaryEl.appendChild(chevron);
   details.appendChild(summaryEl);
   if (item.comment) details.appendChild(el("p", "comment", item.comment));
-  details.appendChild(meta);
+  // 短い項目はラベル列＋値列のグリッド、長い項目（特典の内訳等）は
+  // ラベルを上に置いて全幅で出す。値列はスマホ幅で約200pxしかなく、
+  // 長文を入れると何行にも折り返して読みにくいため。
+  // 上限・上限到達の支払額は特典の補足なのでラベルを一段落とす
+  let metaGrid = null;
+  for (const [term, value] of rows) {
+    if (!value) continue;
+    const sub = term === "上限" || term === "上限到達の支払額";
+    if (String(value).length > 36) {
+      metaGrid = null;
+      const wide = el("p", "meta-wide");
+      wide.appendChild(el("span", "meta-wide-label" + (sub ? " meta-sub" : ""), term));
+      wide.appendChild(document.createTextNode(value));
+      details.appendChild(wide);
+    } else {
+      if (!metaGrid) {
+        metaGrid = el("dl", "meta");
+        details.appendChild(metaGrid);
+      }
+      metaGrid.appendChild(el("dt", sub ? "meta-sub" : null, term));
+      metaGrid.appendChild(el("dd", null, value));
+    }
+  }
   // 概要文は期間・特典・上限の後。前に置くと数字の繰り返しが先に来る
   if (item.summary) details.appendChild(el("p", "summary", item.summary));
   const addList = (heading, list, headingClass) => {
