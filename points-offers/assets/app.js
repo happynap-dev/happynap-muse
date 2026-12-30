@@ -190,7 +190,7 @@ function badge(text, urgent) {
 
 function renderBanner(item) {
   const banner = el("div", "banner");
-  banner.appendChild(el("span", "banner-category-label", item.category));
+  banner.appendChild(el("span", "banner-category-label", (CATEGORY_EMOJI[item.category] || "📌") + " " + item.category));
   if (item.image && (isHttps(item.image.url) || /^images\/[a-z0-9][a-z0-9-]*\.webp$/.test(item.image.url))) {
     const img = el("img", "banner-img");
     img.src = item.image.url;
