@@ -33,7 +33,7 @@
       "updatedAt": "2026-12-27T05:00:00+09:00",
       "ovss": null,
       "headline": "45,000円以上で最大7倍・上限5,000P",
-      "comment": "初売りで買い物予定がある人は、買い物前にエントリーを",
+      "comment": "初売りで買う人は買い物前にエントリーを",
       "blogUrl": null,
       "tags": [
         "エントリー必須"
@@ -339,7 +339,8 @@
       ],
       "cautions": [
         "アップル製品など一部対象外商品あり",
-        "福袋は1月3日9:00発売でなくなり次第終了"
+        "福袋は1月3日9:00発売でなくなり次第終了",
+        "個別の還元率は公式明記なし。開始後に公式ページで確認を"
       ],
       "officialUrl": "https://www.amazon.co.jp/hatsuuri",
       "sourceName": "Amazon",
@@ -347,7 +348,7 @@
       "updatedAt": "2026-12-27T17:00:00+09:00",
       "ovss": null,
       "headline": "税込10,000円以上で上限5,000P",
-      "comment": "エントリーは12/29開始。個別の還元率は公式明記なしなので、開始後に公式ページで確認を",
+      "comment": "Amazonで初売りの買い物をする人向け",
       "blogUrl": null,
       "tags": [
         "エントリー必須"
@@ -549,7 +550,8 @@
       "cautions": [
         "teppay JCBプリカ払いは対象外",
         "予算上限到達で早期終了の場合あり",
-        "1万円以上は本人確認（eKYC）が必要"
+        "1万円以上は本人確認（eKYC）が必要",
+        "ルミネカード5％OFFと併用可"
       ],
       "officialUrl": "https://www.teppay.jp/campaign/newoman-takanawa-cp",
       "sourceName": "teppay",
@@ -557,7 +559,7 @@
       "updatedAt": "2026-12-11T17:00:00+09:00",
       "ovss": null,
       "headline": "25,000円利用で5,000P還元（20％）",
-      "comment": "高輪エリアで買い物する人向け。ルミネカード5％OFFと併用可",
+      "comment": "高輪で買い物する人向け。ルミネ併用可",
       "blogUrl": null,
       "tags": [
         "エントリー必須"
@@ -639,7 +641,7 @@
       "updatedAt": "2026-12-27T05:00:00+09:00",
       "ovss": null,
       "headline": "最大10,000P・はじめて／久しぶりは100P以上確定",
-      "comment": "普段使いの範囲で参加できる抽選型。とりあエントリーを",
+      "comment": "普段使いで参加できる抽選。とりあエントリー",
       "blogUrl": null,
       "tags": [
         "エントリー必須",

@@ -511,6 +511,10 @@ function renderCard(item, today) {
     card.appendChild(headline);
   }
   card.appendChild(el("h3", null, item.title));
+  // 一言コメント（誰向けか）は詳細の折りたたみ内ではなく初期表示で
+  // タイトルの直下、「詳細」より上に出す（相談6、2026-12-30ユーザー
+  // 決定）。順序は headline→タイトル→一言コメント→属性タイル
+  if (item.comment) card.appendChild(el("p", "comment", item.comment));
 
   // 属性タイル: アイコン＋値。意味はホバー（title）とタップ／クリックで表示
   const tags = Array.isArray(item.tags) ? item.tags : [];
@@ -623,11 +627,10 @@ function renderCard(item, today) {
   chevron.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>';
   summaryEl.appendChild(chevron);
   details.appendChild(summaryEl);
-  // 詳細の冒頭は一言コメント（誰向けか）→概要文（どんなキャンペーンか
-  // の一文）→期間の順。概要文に数字・固有条件は書かず特典・条件側に
-  // 一本化する決まりなので、期間より前に置いても数字の繰り返しにならない
-  // （2026-12-30ユーザー決定）
-  if (item.comment) details.appendChild(el("p", "comment", item.comment));
+  // 詳細の冒頭は概要文（どんなキャンペーンかの一文）→期間の順。
+  // 一言コメントは初期表示（タイトル直下）へ出したため詳細には出さない。
+  // 概要文に数字・固有条件は書かず特典・条件側に一本化する決まりなので、
+  // 期間より前に置いても数字の繰り返しにならない（2026-12-30ユーザー決定）
   if (item.summary) details.appendChild(el("p", "summary", item.summary));
   // 短い項目はラベル列＋値列のグリッド、長い項目（特典の内訳等）は
   // ラベルを上に置いて全幅で出す。値列はスマホ幅で約200pxしかなく、

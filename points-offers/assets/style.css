@@ -79,8 +79,8 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#282020;color:#fdfdfd;paddin
 .badge.urgent{background:var(--accent);color:#fff}
 .headline{margin:.2em 0;font-size:1.05rem;font-weight:700}
 .headline mark{background:linear-gradient(transparent 55%,var(--marker) 55%);color:inherit;padding:0 2px}
-/* 一言コメント（誰向けか）と概要文はどちらも見出しなし段落のため、
-   コメント側に地色を付けて見分ける（詳細を開いた直後の判断材料） */
+/* 一言コメント（誰向けか）は初期表示でタイトル直下に出す（相談6）。
+   地色＋太字でタイトル・headlineと見分ける。1行目安（24字以内目標） */
 .comment{margin:.3em 0;background:var(--chip-bg);border-radius:8px;padding:6px 10px;font-weight:700}
 .summary{margin:.4em 0}
 .metrics{margin:.4em 0;font-weight:700}
