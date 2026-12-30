@@ -189,12 +189,24 @@ function fmtGeneratedAt(value) {
     get("hour") + ":" + get("minute") + " JST";
 }
 
+// 日本時間の暦日で数えた残日数。時刻で割って丸めると、終了前日の夜に
+// 「あと0日」になったり最終日の夜に残日数が消えたりする
+function calendarDaysUntil(date, today) {
+  if (!date) return null;
+  const parts = new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(today);
+  const get = (type) => parts.find((p) => p.type === type).value;
+  const todayStart = new Date(get("year") + "-" + get("month") + "-" + get("day") + "T00:00:00+09:00");
+  return Math.round((date - todayStart) / 86400000);
+}
+
 function statusOf(item, today) {
   const start = parseDate(item.startAt);
   const end = parseDate(item.endAt);
   if (end && today > new Date(end.getTime() + 24 * 3600 * 1000 - 1)) return "ended";
   if (start && today < start) return "upcoming";
-  if (end && (end - today) / 86400000 <= 3) return "endingSoon";
+  if (end && calendarDaysUntil(end, today) <= 3) return "endingSoon";
   return "active";
 }
 
@@ -260,7 +272,7 @@ function renderCard(item, today) {
     if (entryEnded && status !== "active") {
       badges.appendChild(badge("エントリー終了", true));
     } else if (!entryEnded && endD && entryEnd < endD) {
-      const urgent = (entryEnd - today) / 86400000 <= 3;
+      const urgent = calendarDaysUntil(entryEnd, today) <= 3;
       badges.appendChild(badge(
         "エントリーは" + (entryEnd.getMonth() + 1) + "/" + entryEnd.getDate() + "まで", urgent));
     }
@@ -292,12 +304,13 @@ function renderCard(item, today) {
     : tags.includes("エントリー不要") ? "エントリー不要"
     : item.entryEndAt ? "要エントリー" : null;
   const endDate = parseDate(item.endAt);
-  const daysLeft = endDate ? Math.round((endDate - today) / 86400000) : null;
+  const daysLeft = calendarDaysUntil(endDate, today);
   // 開始前は終了日までの日数ではなく期間そのものを出す
   const period = status === "upcoming"
     ? fmtDateShort(item.startAt, today) + "〜" + fmtDateShort(item.endAt, today)
     : fmtDateShort(item.endAt, today) + "まで" +
-      (daysLeft != null && daysLeft >= 0 ? "（あと" + daysLeft + "日）" : "");
+      (daysLeft === 0 ? "（本日まで）"
+        : daysLeft != null && daysLeft > 0 ? "（あと" + daysLeft + "日）" : "");
   // 読み順は「いくら・還元率・上限」→「期限」→「エントリー・対象者」。
   // 作業時間は補助情報なので最後に置く（期間を1行目に残すため）
   const tiles = [
@@ -563,8 +576,8 @@ function matchesFilters(item, filters, today) {
   if (filters.cap && !(item.maxBenefitYen != null && item.maxBenefitYen >= Number(filters.cap))) return false;
   if (filters.effort && !(item.effortMinutes != null && item.effortMinutes <= Number(filters.effort))) return false;
   if (filters.deadline) {
-    const end = parseDate(item.endAt);
-    if (!end || (end - today) / 86400000 > Number(filters.deadline) || end < today) return false;
+    const days = calendarDaysUntil(parseDate(item.endAt), today);
+    if (days == null || days < 0 || days > Number(filters.deadline)) return false;
   }
   if (selectedPresets.size > 0 &&
       !PRESETS.some((preset) => selectedPresets.has(preset.id) && preset.test(item))) return false;
