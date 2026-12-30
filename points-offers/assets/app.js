@@ -262,8 +262,8 @@ function renderBanner(item) {
   const banner = el("div", "banner");
   const labels = el("span", "banner-labels");
   labels.appendChild(el("span", "banner-category-label", (CATEGORY_EMOJI[item.category] || "📌") + " " + item.category));
-  // 複数特典の件数はタイトルに入れず、カテゴリラベルの右横の
-  // ラベルで出す（1件の案件には出さない）
+  // 複数特典の件数はタイトルに入れず、カテゴリラベルの下の
+  // ラベルで出す（1件の案件には出さない。2026-12-30変更）
   const benefitCount = benefitEntries(item).length;
   if (benefitCount > 1) {
     labels.appendChild(el("span", "banner-benefit-count-label", "特典" + benefitCount + "件"));
@@ -568,6 +568,11 @@ function renderCard(item, today) {
     ["📅期間", fmtDateRange(item.startAt, item.endAt)],
     ["🎁特典", item.benefit]
   ];
+  // 対象者の短い注記は詳細の中だけに出す（初期表示のタイルは
+  // 「対象者限定」等の総称のまま。2026-12-30ユーザー決定）
+  if (item.audienceNote) {
+    rows.splice(1, 0, ["👤対象者", item.audienceNote]);
+  }
   // 上限が特典文にそのまま含まれる案件（Apple・メルカード等）は
   // 隣接行で同じ数字を繰り返さない
   if (item.cap && !(item.benefit && item.benefit.includes(item.cap))) {
@@ -1038,7 +1043,7 @@ function matchesFilters(item, filters, today) {
   if (filters.query) {
     const haystack = [
       item.title, item.category, item.summary, item.benefit, item.sourceName,
-      item.headline, item.comment,
+      item.headline, item.comment, item.audienceNote,
       item.referralCode || "",
       Array.isArray(item.benefits)
         ? item.benefits.map((entry) =>
