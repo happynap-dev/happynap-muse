@@ -33,8 +33,8 @@ const SECTIONS = [
 
 const CATEGORIES = [
   "決済", "EC", "カード", "銀行・証券", "ギフトカード・POSA",
-  "店舗・外食", "ポイント交換・増量", "ふるさと納税",
-  "サブスク・サービス", "その他"
+  "店舗・外食", "ポイント交換", "ふるさと納税",
+  "各種サービス", "その他"
 ];
 const MUNICIPALITY_VALUE = "__municipality__";
 
@@ -45,9 +45,9 @@ const CATEGORY_EMOJI = {
   "銀行・証券": "🏦",
   "ギフトカード・POSA": "🎁",
   "店舗・外食": "🍽️",
-  "ポイント交換・増量": "🔁",
+  "ポイント交換": "🔁",
   "ふるさと納税": "🌾",
-  "サブスク・サービス": "🎬",
+  "各種サービス": "🎬",
   "その他": "📌"
 };
 
@@ -558,7 +558,7 @@ function buildControls() {
     .concat([{ id: MUNICIPALITY_VALUE, label: "自治体" }]);
   for (const entry of entries) {
     const count = entry.id === "" ? allItems.length : (counts[entry.id] || 0);
-    const chip = el("button", "chip" + (count === 0 ? " chip-zero" : ""), entry.label + "（" + count + "）");
+    const chip = el("button", "chip" + (count === 0 ? " chip-zero" : ""), entry.label + " (" + count + ")");
     chip.type = "button";
     chip.disabled = count === 0;
     chip.setAttribute("aria-pressed", selectedCategory === entry.id ? "true" : "false");
