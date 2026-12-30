@@ -310,6 +310,8 @@ function benefitEntries(item) {
       efficientSpend: entry.efficientSpend || null,
       conditions: Array.isArray(entry.conditions) ? entry.conditions : [],
       cautions: Array.isArray(entry.cautions) ? entry.cautions : [],
+      referralCode: entry.referralCode || null,
+      referralCodeLabel: entry.referralCodeLabel || null,
       url: isHttps(entry.url) ? entry.url : null,
       // 表示は「公式ページ」に短縮されるが、読み上げではどの特典の
       // ページか分かるよう特典名を残す（同じ文言のボタンが並ぶため）
@@ -325,12 +327,58 @@ function benefitEntries(item) {
       const blink = benefitLinks[index];
       return {
         label: null, text: line, cap: null, efficientSpend: null,
-        conditions: [], cautions: [],
+        conditions: [], cautions: [], referralCode: null, referralCodeLabel: null,
         url: blink && isHttps(blink.url) ? blink.url : null,
         urlLabel: (blink && blink.label) || "公式ページ",
         relatedLinks: []
       };
     });
+}
+
+// 当サイトの紹介コード（招待コード）は、本文に埋めず太字・等幅・
+// 大きめの専用表示にし、PR表記とコピーボタンを付ける
+// （2026-12-30ユーザー決定）。データは benefits[].referralCode
+// （案件全体のコードは item.referralCode）に持ち、表示名が
+// 「招待コード」等の場合は referralCodeLabel で指定する
+function referralCodeBox(code, label) {
+  const box = el("span", "referral-code");
+  box.appendChild(el("span", "referral-code-label", (label || "紹介コード") + "（PR）"));
+  const strong = el("strong", "referral-code-value", code);
+  box.appendChild(strong);
+  const copy = el("button", "referral-code-copy", "コピー");
+  copy.type = "button";
+  copy.setAttribute("aria-label", (label || "紹介コード") + " " + code + " をコピー");
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      copy.textContent = "コピーしました";
+    } catch {
+      // clipboard が使えない環境ではコードを選択状態にして手動コピーを促す
+      const range = document.createRange();
+      range.selectNodeContents(strong);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent = "選択しました";
+    }
+    setTimeout(() => { copy.textContent = "コピー"; }, 2000);
+  });
+  box.appendChild(copy);
+  return box;
+}
+
+// 専用フィールドが無い従来データでも、文中の「紹介コード ○○」
+// 「招待コード ○○」はコード部分を太字・等幅で目立たせる
+const REFERRAL_CODE_RE = /((?:紹介コード|招待コード)\s+)([A-Za-z0-9][A-Za-z0-9_-]{2,})/g;
+function appendWithReferralHighlight(parent, text, appendPlain) {
+  let last = 0;
+  for (const match of text.matchAll(REFERRAL_CODE_RE)) {
+    if (match.index > last) appendPlain(text.slice(last, match.index));
+    parent.appendChild(document.createTextNode(match[1]));
+    parent.appendChild(el("strong", "referral-code-inline", match[2]));
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) appendPlain(text.slice(last));
 }
 
 // 「被紹介者の特典：…」のようなラベル部を太字にして、どの特典の話か
@@ -368,7 +416,11 @@ function appendBenefitText(parent, line) {
       // ピルの枠と［］が重なると二重の囲みになるため、括弧は外して出す
       parent.appendChild(el("span", "benefit-deadline", part.slice(1, -1)));
     } else {
-      appendText(part, partIndex === 0);
+      let firstPlain = partIndex === 0;
+      appendWithReferralHighlight(parent, part, (plain) => {
+        appendText(plain, firstPlain);
+        firstPlain = false;
+      });
     }
   });
 }
@@ -594,6 +646,11 @@ function renderCard(item, today) {
           }
           appendBenefitText(text, entry.text);
           set.appendChild(text);
+          if (entry.referralCode) {
+            const codeP = el("p", "referral-code-row");
+            codeP.appendChild(referralCodeBox(entry.referralCode, entry.referralCodeLabel));
+            set.appendChild(codeP);
+          }
           if (entry.cap) set.appendChild(el("p", "benefit-set-sub", "上限：" + entry.cap));
           if (entry.efficientSpend) {
             set.appendChild(el("p", "benefit-set-sub", "上限到達の支払額：" + entry.efficientSpend));
@@ -602,7 +659,12 @@ function renderCard(item, today) {
             if (list.length === 0) return;
             set.appendChild(el("p", "detail-heading" + (headingClass ? " " + headingClass : ""), heading));
             const ul = el("ul");
-            for (const line of list) ul.appendChild(el("li", null, String(line)));
+            for (const line of list) {
+              const li = el("li");
+              appendWithReferralHighlight(li, String(line),
+                (plain) => li.appendChild(document.createTextNode(plain)));
+              ul.appendChild(li);
+            }
             set.appendChild(ul);
           };
           addSetList("✅条件", entry.conditions);
@@ -629,6 +691,11 @@ function renderCard(item, today) {
             li.appendChild(document.createTextNode(" "));
           }
           appendBenefitText(li, entry.text);
+          if (entry.referralCode) {
+            const codeRow = el("span", "referral-code-row");
+            codeRow.appendChild(referralCodeBox(entry.referralCode, entry.referralCodeLabel));
+            li.appendChild(codeRow);
+          }
           const urlButton = benefitUrlButton(entry);
           if (urlButton) {
             li.appendChild(document.createTextNode(" "));
@@ -661,13 +728,26 @@ function renderCard(item, today) {
       metaGrid.appendChild(el("dd", null, value));
     }
   }
+  // 案件全体の紹介コード（特典に紐づかない場合）。特典側に同じ
+  // コードがある場合は重複表示しない
+  if (item.referralCode &&
+      !benefitEntries(item).some((entry) => entry.referralCode === item.referralCode)) {
+    const codeP = el("p", "referral-code-row");
+    codeP.appendChild(referralCodeBox(item.referralCode, item.referralCodeLabel));
+    details.appendChild(codeP);
+  }
   // 概要文は期間・特典・上限の後。前に置くと数字の繰り返しが先に来る
   if (item.summary) details.appendChild(el("p", "summary", item.summary));
   const addList = (heading, list, headingClass) => {
     if (!Array.isArray(list) || list.length === 0) return;
     details.appendChild(el("p", "detail-heading" + (headingClass ? " " + headingClass : ""), heading));
     const ul = el("ul");
-    for (const entry of list) ul.appendChild(el("li", null, String(entry)));
+    for (const entry of list) {
+      const li = el("li");
+      appendWithReferralHighlight(li, String(entry),
+        (plain) => li.appendChild(document.createTextNode(plain)));
+      ul.appendChild(li);
+    }
     details.appendChild(ul);
   };
   // 「エントリー必須」「エントリー不要」だけの行は属性タイルと重複する
@@ -959,8 +1039,10 @@ function matchesFilters(item, filters, today) {
     const haystack = [
       item.title, item.category, item.summary, item.benefit, item.sourceName,
       item.headline, item.comment,
+      item.referralCode || "",
       Array.isArray(item.benefits)
-        ? item.benefits.map((entry) => [entry.label, entry.benefit].join(" ")).join(" ") : "",
+        ? item.benefits.map((entry) =>
+            [entry.label, entry.benefit, entry.referralCode].join(" ")).join(" ") : "",
       Array.isArray(item.tags) ? item.tags.join(" ") : ""
     ].join(" ").toLowerCase();
     if (!haystack.includes(filters.query)) return false;

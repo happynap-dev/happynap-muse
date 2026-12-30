@@ -98,6 +98,14 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#282020;color:#fdfdfd;paddin
 /* 特典ごとの期限・状態［〜m/d］はピル表示で拾い読みできるようにする */
 .benefit-deadline{display:inline-block;background:var(--chip-bg);border:1px solid var(--border);border-radius:999px;padding:0 7px;margin:0 2px;font-size:.85em;line-height:1.5;white-space:nowrap;vertical-align:baseline}
 .benefit-link{white-space:nowrap;font-size:.88em}
+/* 当サイトの紹介コードは太字・等幅・大きめの専用表示＋PR表記＋コピー */
+.referral-code-row{display:block;margin:.35em 0}
+.referral-code{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.45em;background:var(--chip-bg);border:1px dashed var(--link);border-radius:8px;padding:.35em .7em}
+.referral-code-label{font-size:.85em;font-weight:700;color:var(--muted)}
+.referral-code-value{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.2em;font-weight:800;letter-spacing:.06em;user-select:all}
+.referral-code-copy{font:inherit;font-size:.8rem;font-weight:700;color:var(--link);background:var(--card);border:1px solid var(--link);border-radius:999px;padding:.25em .8em;cursor:pointer}
+.referral-code-copy:hover{background:var(--chip-bg)}
+.referral-code-inline{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.08em;font-weight:800;letter-spacing:.04em;background:var(--chip-bg);border-radius:4px;padding:0 .25em;user-select:all}
 /* 特典ごとの公式URL・関連URLは小さめのボタン（主ボタンと同格にしない） */
 /* 特典ごとの公式URLボタンはスマホで押しやすい高さにする（主ボタンよりは小さいまま） */
 .small-link-button{display:inline-flex;align-items:center;white-space:nowrap;font-size:.82rem;font-weight:700;line-height:1.4;color:var(--link);background:var(--card);border:1px solid var(--link);border-radius:999px;padding:.38em .9em;margin:.15em 0;vertical-align:middle;text-decoration:none}
