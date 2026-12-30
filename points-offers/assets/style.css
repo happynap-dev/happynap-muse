@@ -171,6 +171,8 @@ details li+li,.detail-modal-body li+li{margin-top:.3em}
 .brand-rakuten{color:#bf0000}
 .brand-yahoo{color:#ff0033;font-size:.8rem}
 .site-footer{margin-top:2.5em;padding-top:1em;border-top:1px solid var(--border);color:var(--footer-fg);font-size:.9rem}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.4em 1.2em;margin:.6em 0}
+.footer-top,.footer-copyright{text-align:center;margin:.6em 0}
 
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .header-image{position:relative;margin:0.5rem auto;text-align:center;max-width:848px}
