@@ -59,6 +59,18 @@ const PRESETS = [
       item.maxBenefitYen != null && item.maxBenefitYen >= 300
   },
   {
+    id: "hour-thousands",
+    label: "1時間以内で数千P",
+    test: (item) => item.effortMinutes != null && item.effortMinutes <= 60 &&
+      item.maxBenefitYen != null && item.maxBenefitYen >= 3000
+  },
+  {
+    id: "big",
+    label: "1時間以上で1万P以上",
+    test: (item) => item.effortMinutes != null && item.effortMinutes > 60 &&
+      item.maxBenefitYen != null && item.maxBenefitYen >= 10000
+  },
+  {
     id: "rate10",
     label: "還元率10%以上",
     test: (item) => item.ratePercent != null && item.ratePercent >= 10
