@@ -408,7 +408,18 @@ function renderCard(item, today) {
   for (const [term, value] of rows) {
     if (!value) continue;
     const sub = term === "上限" || term === "上限到達の支払額";
-    if (String(value).length > 36) {
+    // 複数特典はbenefitを改行で分け、特典ごとに1項目で出す（混ぜない）
+    if (term === "🎁特典" && String(value).includes("\n")) {
+      metaGrid = null;
+      const wide = el("div", "meta-wide");
+      wide.appendChild(el("span", "meta-wide-label", term));
+      const ul = el("ul", "benefit-list");
+      for (const line of String(value).split("\n")) {
+        if (line.trim()) ul.appendChild(el("li", null, line.trim()));
+      }
+      wide.appendChild(ul);
+      details.appendChild(wide);
+    } else if (String(value).length > 36) {
       metaGrid = null;
       const wide = el("p", "meta-wide");
       wide.appendChild(el("span", "meta-wide-label" + (sub ? " meta-sub" : ""), term));

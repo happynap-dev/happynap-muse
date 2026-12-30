@@ -61,8 +61,8 @@
       "endAt": "2027-01-05",
       "entryStartAt": null,
       "entryEndAt": null,
-      "benefit": "対象製品購入でApple Gift Card（最高48,000円分）",
-      "cap": "最高48,000円分",
+      "benefit": "対象製品購入でApple Gift Card（最高48,000円分）\n対象iPhone購入でDarumaデザインAirTag（先着115,000名）",
+      "cap": "Apple Gift Cardは最高48,000円分（AirTagは現物・先着）",
       "efficientSpend": null,
       "conditions": [
         "対象製品の購入"
@@ -75,7 +75,7 @@
       "firstReportedAt": "2026-12-28T12:00:00+09:00",
       "updatedAt": "2026-12-28T12:00:00+09:00",
       "ovss": null,
-      "headline": "Apple Gift Card最高48,000円分",
+      "headline": "Apple Gift Card最高48,000円分＋対象iPhoneはAirTag（先着）",
       "comment": "Apple製品を買う予定の人向け",
       "blogUrl": null,
       "tags": [
@@ -96,8 +96,8 @@
       "endAt": "2027-01-05",
       "entryStartAt": null,
       "entryEndAt": "2027-01-01",
-      "benefit": "最大6％楽天ポイント還元（対象3％＋エントリー1.5％＋分割払い1.5％）",
-      "cap": "分割払い分は上限3,000P",
+      "benefit": "対象製品購入で3％還元\n事前エントリーで1.5％還元\n楽天カード分割払いで1.5％還元（上限3,000P）",
+      "cap": "合計上限の明記なし（分割払い分は上限3,000P）",
       "efficientSpend": "分割払い分は税抜20万円で上限到達",
       "conditions": [
         "事前エントリー（2027/01/01 23:59まで）",
@@ -177,8 +177,8 @@
       "endAt": "2027-01-06",
       "entryStartAt": null,
       "entryEndAt": null,
-      "benefit": "最大12,500円分相当（99％OFFクーポン上限4,000円＋50％OFFクーポン上限1,000円＋1,000P＋購入・販売最大2,000P＋100％還元上限4,500P）",
-      "cap": "最大12,500円分相当",
+      "benefit": "99％OFFクーポン（上限4,000円）\n50％OFFクーポン（上限1,000円）\n1,000P\n購入・販売で最大2,000P\n100％還元（上限4,500P）",
+      "cap": "合計最大12,500円分相当",
       "efficientSpend": null,
       "conditions": [
         "メルカードに初めて入会"
@@ -216,16 +216,14 @@
       "endAt": "2027-01-07",
       "entryStartAt": "2026-12-27",
       "entryEndAt": "2027-01-07",
-      "benefit": "初連携で20％還元",
-      "cap": "上限1,000P",
+      "benefit": "dポイント初連携で20％還元（上限1,000P）\ndポイント利用＋購入で抽選（最大100,000P、別条件）",
+      "cap": "確定分の上限1,000P（抽選分は別）",
       "efficientSpend": "5,000円で上限到達",
       "conditions": [
         "エントリー必須",
         "dポイントを初めてAmazonに連携"
       ],
-      "cautions": [
-        "抽選分（最大100,000P）は別条件"
-      ],
+      "cautions": [],
       "officialUrl": "https://www.amazon.co.jp/b?ie=UTF8&node=224353495051",
       "sourceName": "Amazon",
       "firstReportedAt": "2026-12-29T05:00:00+09:00",
@@ -329,8 +327,8 @@
       "endAt": "2027-01-17",
       "entryStartAt": null,
       "entryEndAt": null,
-      "benefit": "d払い利用で＋5％還元（店舗・ネット各）",
-      "cap": "上限各2,000P・合計最大4,000P",
+      "benefit": "店舗でd払い利用により＋5％還元（上限2,000P）\nネットは店舗と同様に＋5％還元（上限2,000P）",
+      "cap": "合計最大4,000P",
       "efficientSpend": "各40,000円で上限到達",
       "conditions": [
         "エントリー必須",
@@ -369,8 +367,8 @@
       "endAt": "2027-01-18",
       "entryStartAt": null,
       "entryEndAt": null,
-      "benefit": "被紹介者にCOIN+残高1,000円、初回登録＋チャージで2,000Pontaポイント",
-      "cap": "招待する人は10名以上で抽選30名に100,000円分",
+      "benefit": "被紹介者の特典：招待リンクから登録するとCOIN+残高1,000円分\n初回登録の特典：初回登録＋累計15,000円以上チャージで2,000Pontaポイント\n紹介者の特典：10名以上紹介すると抽選で30名に100,000円分",
+      "cap": "被紹介者分と初回登録分の併用可否は公式表記が食い違うため、合計額は提示しない",
       "efficientSpend": null,
       "conditions": [
         "招待リンクから登録",
@@ -384,7 +382,7 @@
       "firstReportedAt": "2026-12-24T05:00:00+09:00",
       "updatedAt": "2026-12-24T05:00:00+09:00",
       "ovss": null,
-      "headline": "招待で1,000円＋初回登録2,000P",
+      "headline": "被紹介者1,000円分／初回登録2,000P",
       "comment": "エアウォレット未登録の人向け",
       "blogUrl": null,
       "tags": [
@@ -394,7 +392,7 @@
       ],
       "effortMinutes": null,
       "ratePercent": null,
-      "maxBenefitYen": 2000,
+      "maxBenefitYen": null,
       "image": {
         "url": "images/airwallet-referral-202612.webp",
         "alt": "エアウォレット公式ページのバナー",
@@ -413,8 +411,8 @@
       "endAt": "2027-01-29",
       "entryStartAt": "2026-12-24",
       "entryEndAt": "2027-01-29",
-      "benefit": "最大20％還元（通常0.5％＋セブン特典9.0％＋セブンマイル0.5％＋キャンペーン10％）",
-      "cap": "キャンペーン分上限500P",
+      "benefit": "キャンペーン分：対象金曜日のVポイントPayスマホVisaタッチ決済で10％還元（上限500P）\nその他分：通常0.5％＋セブン特典9.0％＋セブンマイル0.5％で合計10％還元",
+      "cap": "合計上限の明記なし（キャンペーン分は上限500P）",
       "efficientSpend": "対象日合計5,000円でキャンペーン分上限到達",
       "conditions": [
         "エントリー必須",
@@ -436,7 +434,7 @@
       ],
       "effortMinutes": null,
       "ratePercent": 20,
-      "maxBenefitYen": 500,
+      "maxBenefitYen": null,
       "image": null
     },
     {
@@ -449,8 +447,8 @@
       "endAt": "2027-01-31",
       "entryStartAt": null,
       "entryEndAt": null,
-      "benefit": "最大30％還元（5決済それぞれ）",
-      "cap": "上限6,000円相当／決済（5決済すべて上限までで最大30,000円相当）",
+      "benefit": "au PAY：最大30％還元（上限6,000円相当）\nd払い・AEON Pay・メルペイ・PayPay：au PAYと同様に最大30％還元（各上限6,000円相当）",
+      "cap": "5決済すべて上限までで合計最大30,000円相当",
       "efficientSpend": "各決済20,000円支払いで上限到達",
       "conditions": [
         "秋田市内の対象店舗で対象決済を利用"
@@ -463,7 +461,7 @@
       "firstReportedAt": "2026-12-21T12:00:00+09:00",
       "updatedAt": "2026-12-22T17:00:00+09:00",
       "ovss": null,
-      "headline": "最大30％還元・上限6,000円相当／決済",
+      "headline": "最大30％還元・5決済で最大30,000円相当",
       "comment": "秋田市で買い物する人向け",
       "blogUrl": null,
       "tags": [
@@ -471,7 +469,7 @@
       ],
       "effortMinutes": null,
       "ratePercent": 30,
-      "maxBenefitYen": 6000,
+      "maxBenefitYen": 30000,
       "image": null
     },
     {
@@ -484,7 +482,7 @@
       "endAt": "2027-01-31",
       "entryStartAt": "2026-12-12",
       "entryEndAt": null,
-      "benefit": "利用金額の20％をteppayポイント（期間限定）で還元",
+      "benefit": "利用金額の20％をteppayポイント（期間限定）で還元（上限5,000P）\nルミネカード連携時はルミネカード5％OFF特典と両方適用",
       "cap": "上限5,000P",
       "efficientSpend": "合計25,000円で上限5,000Pに到達",
       "conditions": [
@@ -523,8 +521,8 @@
       "endAt": "2027-01-31",
       "entryStartAt": null,
       "entryEndAt": null,
-      "benefit": "利用額の10％還元＋恒常特典1,000WAON POINT",
-      "cap": "上限7,000円分（恒常分と合わせて最大8,000円相当）",
+      "benefit": "新規入会キャンペーン分：利用額の10％還元（上限7,000円分）\n恒常特典分：1,000WAON POINT",
+      "cap": "合計最大8,000円相当",
       "efficientSpend": "7万円利用で上限到達",
       "conditions": [
         "Webで新規入会",
@@ -558,8 +556,8 @@
       "endAt": "2027-02-01",
       "entryStartAt": "2026-12-25",
       "entryEndAt": "2027-02-01",
-      "benefit": "超大吉10,000ポイント、大吉1,000ポイント、中吉100ポイント、小吉1ポイント（当選人数・確率は公式明記なし）",
-      "cap": "最大10,000ポイント",
+      "benefit": "抽選分：超大吉10,000ポイント、大吉1,000ポイント、中吉100ポイント、小吉1ポイント（当選人数・確率は公式明記なし）\n確定分：はじめて・久しぶりの利用者は100ポイント以上",
+      "cap": "抽選分は最大10,000ポイント（確定分は対象者により100ポイント以上）",
       "efficientSpend": null,
       "conditions": [
         "エントリーしておみくじを1回引く",
