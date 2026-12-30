@@ -247,8 +247,24 @@ function renderCard(item, today) {
   } else if (entryStart && entryEnd && today >= entryStart) {
     badges.appendChild(badge("エントリー受付中"));
   }
+  // エントリー期限が期間終了より早い案件は、期限を初期表示で知らせる
+  // （例: 事前エントリー型。期間タイルだけでは見落とす）
+  const endD = parseDate(item.endAt);
+  const entryEnded = entryEnd && today > new Date(entryEnd.getTime() + 24 * 3600 * 1000 - 1);
+  if (entryEnd && status !== "ended" && item.statusOverride !== "cancelled") {
+    if (entryEnded && status !== "active") {
+      badges.appendChild(badge("エントリー終了", true));
+    } else if (!entryEnded && endD && entryEnd < endD) {
+      const urgent = (entryEnd - today) / 86400000 <= 3;
+      badges.appendChild(badge(
+        "エントリーは" + (entryEnd.getMonth() + 1) + "/" + entryEnd.getDate() + "まで", urgent));
+    }
+  }
   if (item.type === "pickup" || (Array.isArray(item.tags) && item.tags.includes("抽選"))) {
     badges.appendChild(badge("抽選"));
+  }
+  if (Array.isArray(item.tags) && item.tags.includes("先着")) {
+    badges.appendChild(badge("先着"));
   }
   if (item.ovss && typeof item.ovss.score === "number") {
     badges.appendChild(badge("お得指数 " + item.ovss.score));
@@ -276,8 +292,10 @@ function renderCard(item, today) {
     (daysLeft != null && daysLeft >= 0 ? "（あと" + daysLeft + "日）" : "");
   const tiles = [
     ["🉐", "還元率", item.ratePercent != null ? item.ratePercent + "%" : null],
-    ["🎁", "特典の上限", item.maxBenefitYen != null
-      ? Number(item.maxBenefitYen).toLocaleString("ja-JP") + "円相当" : null],
+    ["🎁", tags.includes("抽選") || item.type === "pickup" ? "最大特典（抽選）" : "特典の上限",
+      item.maxBenefitYen != null
+        ? (tags.includes("抽選") || item.type === "pickup" ? "最大" : "") +
+          Number(item.maxBenefitYen).toLocaleString("ja-JP") + "円相当" : null],
     ["⏱", "作業時間の目安", item.effortMinutes != null ? "約" + item.effortMinutes + "分" : null],
     ["📅", "期間（終了日）", period],
     ["✅", "エントリー", entry],
@@ -306,6 +324,12 @@ function renderCard(item, today) {
     ["上限", item.cap]
   ];
   if (item.efficientSpend) rows.push(["上限到達の支払額", item.efficientSpend]);
+  if ((item.entryStartAt || item.entryEndAt) &&
+      !(item.entryStartAt === item.startAt && item.entryEndAt === item.endAt)) {
+    rows.splice(1, 0, ["✅エントリー期間",
+      (item.entryStartAt ? fmtDate(item.entryStartAt) : "") + "〜" +
+      (item.entryEndAt ? fmtDate(item.entryEndAt) : "")]);
+  }
   for (const [term, value] of rows) {
     if (!value) continue;
     meta.appendChild(el("dt", null, term));
