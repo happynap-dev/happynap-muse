@@ -245,6 +245,15 @@ function statusOf(item, today) {
   return "active";
 }
 
+// 中止・早期終了（statusOverride）は期間が残っていても終了扱いにする
+// （設計書第7章）。バッジだけ変えて一覧・残日数・薄表示が開催中の
+// ままだと、参加できない案件が参加できるように見える
+function isEndedLike(item, today) {
+  return statusOf(item, today) === "ended" ||
+    item.statusOverride === "cancelled" ||
+    item.statusOverride === "ended-early";
+}
+
 function badge(text, urgent) {
   return el("span", urgent ? "badge urgent" : "badge", text);
 }
@@ -375,7 +384,8 @@ function benefitUrlButton(entry) {
 
 function renderCard(item, today) {
   const status = statusOf(item, today);
-  const card = el("article", status === "ended" ? "card ended" : "card");
+  const endedLike = isEndedLike(item, today);
+  const card = el("article", endedLike ? "card ended" : "card");
   card.id = item.id;
   card.appendChild(renderBanner(item));
 
@@ -416,10 +426,13 @@ function renderCard(item, today) {
         "エントリーは" + fmtMonthDay(item.entryEndAt) + "まで", urgent));
     }
   }
-  if (item.type === "pickup" || (Array.isArray(item.tags) && item.tags.includes("抽選"))) {
+  // 終了扱いの案件では抽選・先着バッジを出さない（状態バッジだけで
+  // 足り、参加できない案件の性質を並べても判断材料にならない）
+  if (!endedLike && (item.type === "pickup" ||
+      (Array.isArray(item.tags) && item.tags.includes("抽選")))) {
     badges.appendChild(badge("抽選"));
   }
-  if (Array.isArray(item.tags) && item.tags.includes("先着")) {
+  if (!endedLike && Array.isArray(item.tags) && item.tags.includes("先着")) {
     badges.appendChild(badge("先着"));
   }
   if (item.ovss && typeof item.ovss.score === "number") {
@@ -445,7 +458,11 @@ function renderCard(item, today) {
   const endDate = parseDate(item.endAt);
   const daysLeft = calendarDaysUntil(endDate, today);
   // 開始前は終了日までの日数ではなく期間そのものを出す
-  const period = status === "upcoming"
+  // 終了扱いでは残日数を出さない（早期終了でも「あと○日」と出ると
+  // まだ参加できるように読める）。元の終了日だけ残す
+  const period = endedLike
+    ? (item.endAt ? fmtDateShort(item.endAt, today) + "まで" : "終了済み")
+    : status === "upcoming"
     ? fmtDateShort(item.startAt, today) + "〜" + fmtDateShort(item.endAt, today)
     : fmtDateShort(item.endAt, today) + "まで" +
       (daysLeft === 0 ? "（本日まで）"
@@ -630,18 +647,18 @@ function renderCard(item, today) {
     for (const entry of list) ul.appendChild(el("li", null, String(entry)));
     details.appendChild(ul);
   };
-  // 「エントリー必須」だけの行は属性タイル（要エントリー）と重複するため
-  // 出さない。場所や期限を含む文（teppay等）は固有情報なので残す
+  // 「エントリー必須」「エントリー不要」だけの行は属性タイルと重複する
+  // ため出さない。場所や期限を含む文（teppay等）は固有情報なので残す
   const conditions = (Array.isArray(item.conditions) ? item.conditions : [])
-    .filter((condition) => String(condition).trim() !== "エントリー必須");
+    .filter((condition) => !["エントリー必須", "エントリー不要"]
+      .includes(String(condition).trim()));
   // 特典ごとのセットに条件・注意がある案件では、案件側の条件・注意は
   // 全特典共通のものとして見出しで区別する
   const setEntries = benefitEntries(item);
   const setsHaveOwn = item.detailMode !== "benefits-only" &&
     Array.isArray(item.benefits) &&
     setEntries.some((entry) => entry.conditions.length > 0 || entry.cautions.length > 0);
-  addList(setsHaveOwn ? "✅共通条件" : "✅条件",
-    conditions.length > 0 ? conditions : item.conditions);
+  addList(setsHaveOwn ? "✅共通条件" : "✅条件", conditions);
   // 注意は落とし穴（対象外・期限等）なので見出しを赤くし条件と区別する（設計書1.1）
   addList(setsHaveOwn ? "⚠️共通の注意" : "⚠️注意", item.cautions, "detail-heading-caution");
   // 関連URL（X投稿等）と追加リンク（ダウンロード等）は、どちらも
@@ -882,7 +899,7 @@ function sortItems(items, sort) {
 }
 
 function matchesFilters(item, filters, today) {
-  if (!filters.showEnded && statusOf(item, today) === "ended") return false;
+  if (!filters.showEnded && isEndedLike(item, today)) return false;
   if (filters.category === MUNICIPALITY_VALUE) {
     if (item.type !== "municipality") return false;
   } else if (filters.category && item.category !== filters.category) {
@@ -898,6 +915,7 @@ function matchesFilters(item, filters, today) {
   if (filters.cap && !(item.maxBenefitYen != null && item.maxBenefitYen >= Number(filters.cap))) return false;
   if (filters.effort && !(item.effortMinutes != null && item.effortMinutes <= Number(filters.effort))) return false;
   if (filters.deadline) {
+    if (isEndedLike(item, today)) return false;
     const days = calendarDaysUntil(parseDate(item.endAt), today);
     if (days == null || days < 0 || days > Number(filters.deadline)) return false;
   }
