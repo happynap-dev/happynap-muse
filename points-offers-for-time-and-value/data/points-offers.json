@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T09:29:02+09:00",
+  "generatedAt": "2026-12-31T11:58:33+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -240,6 +240,8 @@
       "rateModifier": "max",
       "maxBenefitYen": null,
       "image": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
       "detailMode": null,
       "isBenefitDetailCombo": false,
       "relatedLinks": [
@@ -248,14 +250,12 @@
           "url": "https://www.rebates.jp/referrer?referrerid=yBpLT5jWueA%3D"
         }
       ],
+      "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": "2027年3月15日頃進呈",
       "pointExpiry": "期間限定ポイント（180日間）",
-      "additionalLinks": null,
-      "benefitLinks": null,
-      "statusOverride": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443921",
