@@ -217,7 +217,10 @@ function isHttps(url) {
 }
 
 function injectGtm(containerId) {
+  /* head の早期ローダーが注入済みなら二重注入しない */
+  if (window.__gtmInjected) return;
   if (!/^GTM-[A-Z0-9]+$/i.test(containerId || "")) return;
+  window.__gtmInjected = true;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
   const script = document.createElement("script");
@@ -227,7 +230,9 @@ function injectGtm(containerId) {
 }
 
 function injectAdsense(client, autoAds) {
+  if (window.__adsenseInjected) return;
   if (!autoAds || !/^ca-pub-\d+$/.test(client || "")) return;
+  window.__adsenseInjected = true;
   const script = document.createElement("script");
   script.async = true;
   script.crossOrigin = "anonymous";
