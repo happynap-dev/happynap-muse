@@ -1331,7 +1331,9 @@ function renderCard(item, today) {
     : status === "ended" ? "【終了】"
     : status === "upcoming" && item.startAt ? "【" + fmtMonthDay(item.startAt) + "開始】"
     : "";
-  const shareText = sharePrefix + item.title + (item.headline ? "｜" + item.headline : "");
+  // headlineとタイトルは改行で分ける（2026-12-31ユーザー指示）。
+  // headlineが無い案件はタイトルのみ
+  const shareText = sharePrefix + (item.headline ? item.headline + "\n" : "") + item.title;
   const ICONS = {
     x: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg>',
     line: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 5.7 2 10.2c0 4 3.5 7.4 8.2 8.1.3.1.8.2.9.5.1.3.1.7 0 1l-.1 1c0 .3-.2 1 .9.6 1.1-.5 5.9-3.5 8-6 .8-.9 1.1-1.9 1.1-3.2C21 5.7 16.5 2 12 2z"/></svg>',
@@ -1351,21 +1353,23 @@ function renderCard(item, today) {
   shareRow.appendChild(mkShare("x", "Xでシェア",
     "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText) +
     "&url=" + encodeURIComponent(pageUrl)));
+  // LINEはURLだけ渡す方式（lineit/share）だと文面が載らないため、
+  // 文面＋改行＋URLをtextで渡す方式にする（改行は%0Aで保持される）
   shareRow.appendChild(mkShare("line", "LINEでシェア",
-    "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(pageUrl)));
+    "https://line.me/R/share?text=" + encodeURIComponent(shareText + "\n" + pageUrl)));
   const copyBtn = el("button", "share-btn");
   copyBtn.type = "button";
-  copyBtn.innerHTML = ICONS.link + '<span class="share-tip">リンクをコピー</span>';
-  copyBtn.setAttribute("aria-label", "リンクをコピー");
+  copyBtn.innerHTML = ICONS.link + '<span class="share-tip">文面をコピー</span>';
+  copyBtn.setAttribute("aria-label", "文面をコピー");
   copyBtn.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(pageUrl);
+      await navigator.clipboard.writeText(shareText + "\n" + pageUrl);
       copyBtn.innerHTML = ICONS.check + '<span class="share-tip">コピーしました</span>';
     } catch (e) {
       copyBtn.innerHTML = ICONS.link + '<span class="share-tip">コピーできませんでした</span>';
     }
     setTimeout(() => {
-      copyBtn.innerHTML = ICONS.link + '<span class="share-tip">リンクをコピー</span>';
+      copyBtn.innerHTML = ICONS.link + '<span class="share-tip">文面をコピー</span>';
     }, 2000);
   });
   shareRow.appendChild(copyBtn);
@@ -1375,7 +1379,8 @@ function renderCard(item, today) {
     nativeBtn.innerHTML = ICONS.share + '<span class="share-tip">その他でシェア</span>';
     nativeBtn.setAttribute("aria-label", "その他でシェア");
     nativeBtn.addEventListener("click", () => {
-      navigator.share({ title: item.title, text: shareText, url: pageUrl }).catch(() => {});
+      // titleを渡すと受け側アプリがタイトルを前置して重複しうるため渡さない
+      navigator.share({ text: shareText, url: pageUrl }).catch(() => {});
     });
     shareRow.appendChild(nativeBtn);
   }
