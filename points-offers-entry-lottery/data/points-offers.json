@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T20:37:35+09:00",
+  "generatedAt": "2027-01-01T05:01:07+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -121,14 +121,14 @@
         "sourceUrl": "https://shopping.yahoo.co.jp/notice/giftcardstore/applegiftcard/",
         "capturedAt": "2026-12-31"
       },
-      "payoutTiming": "2027年2月5日付与予定（キャンペーン分）",
-      "pointExpiry": "付与翌日から最短30日以降の月末",
       "detailMode": null,
       "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
+      "payoutTiming": "2027年2月5日付与予定（キャンペーン分）",
+      "pointExpiry": "付与翌日から最短30日以降の月末",
       "referencedBenefitIds": [
         {
           "id": "b-1798717055410",
@@ -581,6 +581,72 @@
       "referencedBenefitIds": [
         {
           "id": "b-1798642443930",
+          "includeInTotal": true
+        }
+      ]
+    },
+    {
+      "id": "ana-mall-newyear-20261224",
+      "type": "curated",
+      "title": "【ANA Mall】年末年始6倍マイル",
+      "category": "EC",
+      "summary": "ANA Mallで参加登録のうえ購入するとマイルが通常より多く貯まるキャンペーン",
+      "startAt": "2026-12-24",
+      "endAt": "2027-01-12",
+      "entryStartAt": "2026-12-10",
+      "entryEndAt": "2027-01-12",
+      "benefit": "全商品100円につき6マイル（通常1＋ボーナス5）\n対象の食品・飲料・日用品は＋5マイル\n対象商品最大＋2・対象ショップ＋2・プレミアム等＋1で最大16マイル/100円",
+      "cap": "ボーナス上限30,000マイル（6倍分・カテゴリ分それぞれ）",
+      "capScope": null,
+      "efficientSpend": 600000,
+      "conditions": [
+        "参加登録必須（購入後の参加登録も対象）",
+        "ANAマイレージクラブ会員でANA Mall利用登録済み",
+        "ゲスト購入は対象外"
+      ],
+      "notes": [
+        "ANAカードマイルプラス1マイル/100円は最大16マイルの内訳に含まれず別途積算"
+      ],
+      "cautions": [
+        "マイル利用分・送料・クーポン適用分は積算対象外",
+        "最大16マイルは全条件を満たす場合のみ"
+      ],
+      "officialUrl": "https://anamall.ana.co.jp/shop/campaign/e/enewyear/",
+      "sourceName": "ANA Mall",
+      "firstReportedAt": "2027-01-01T05:00:00+09:00",
+      "updatedAt": "2027-01-01T05:00:00+09:00",
+      "ovss": null,
+      "headline": "全商品6マイル/100円・最大16マイル/100円",
+      "comment": "ANAマイルを貯める人向け",
+      "blogUrl": null,
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [],
+      "effortMinutes": null,
+      "ratePercent": null,
+      "rateModifier": null,
+      "maxBenefitYen": null,
+      "image": {
+        "url": "images/ana-mall-newyear-20261224.webp",
+        "alt": "ANA Mall公式ページのバナー",
+        "kind": "banner",
+        "sourceUrl": "https://anamall.ana.co.jp/shop/campaign/e/enewyear/",
+        "capturedAt": "2027-01-01"
+      },
+      "affiliateUrl": null,
+      "audienceNote": null,
+      "payoutTiming": "ボーナスマイルは商品発送から約2週間後を目途に積算",
+      "pointExpiry": "ボーナスマイルは積算月から36か月後の月末まで",
+      "detailMode": null,
+      "isBenefitDetailCombo": false,
+      "relatedLinks": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798747267758",
           "includeInTotal": true
         }
       ]
