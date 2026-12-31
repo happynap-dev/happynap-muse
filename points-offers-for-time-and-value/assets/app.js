@@ -45,7 +45,7 @@ function isDisplayedOnThisPage(item) {
 
 const CATEGORIES = [
   "決済", "EC", "カード", "銀行・証券", "ギフトカード",
-  "店舗・外食", "ポイント交換", "その他"
+  "店舗・外食", "その他"
 ];
 
 const CATEGORY_EMOJI = {
@@ -55,7 +55,6 @@ const CATEGORY_EMOJI = {
   "銀行・証券": "🏦",
   "ギフトカード": "🎁",
   "店舗・外食": "🍽️",
-  "ポイント交換": "🔁",
   "その他": "📌"
 };
 
@@ -1672,11 +1671,12 @@ async function loadV2Data(dataUrl) {
   }
   // カテゴリ改名・統合（2026-12-31）: 旧名のデータが混ざっても
   // 新名で扱う（ギフトカード等→ギフトカード、各種サービス→その他、
-  // ふるさと納税→EC）
+  // ふるさと納税→EC、ポイント交換→その他）
   for (const item of items) {
     if (item.category === "ギフトカード等") item.category = "ギフトカード";
     if (item.category === "各種サービス") item.category = "その他";
     if (item.category === "ふるさと納税") item.category = "EC";
+    if (item.category === "ポイント交換") item.category = "その他";
   }
   const generatedValues = [points, benefitsDoc, meta]
     .filter((doc) => doc && doc.generatedAt)
