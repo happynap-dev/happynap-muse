@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T17:01:00+09:00",
+  "generatedAt": "2026-12-31T20:37:35+09:00",
   "benefits": [
     {
       "id": "b-1798642443923",
@@ -1036,6 +1036,33 @@
       "conditions": [],
       "notes": [],
       "cautions": []
+    },
+    {
+      "id": "b-1798717055410",
+      "lineageId": "b-1798717055410",
+      "parents": [],
+      "effectiveFrom": "2026-12-28",
+      "recordedAt": "2026-12-31T20:36:00+09:00",
+      "subject": "本人",
+      "certainty": "確定",
+      "kind": "還元率型",
+      "pointType": "ポイント等",
+      "confirmStatus": "部分確認",
+      "validFrom": "2026-12-28",
+      "validUntil": "2027-01-04",
+      "audience": "既存OK",
+      "entryRequired": true,
+      "ratePercent": 10,
+      "maxBenefitYen": 9000,
+      "capStatus": "上限あり",
+      "entryEndAt": "2027-01-04",
+      "benefit": "キャンペーン分＋9％還元（上限9,000P）\n認定店ストアポイント＋1％還元",
+      "cap": "キャンペーン分上限9,000P（ストア分上限は公式ページに明記なし）",
+      "efficientSpend": "キャンペーン分は10万円購入で上限到達（ストア分と合わせて10,000P）",
+      "conditions": [],
+      "notes": [],
+      "cautions": [],
+      "label": null
     }
   ]
 }

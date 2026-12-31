@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T17:01:00+09:00",
+  "generatedAt": "2026-12-31T20:37:35+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -63,6 +63,75 @@
       "referencedBenefitIds": [
         {
           "id": "b-1798642443916",
+          "includeInTotal": true
+        }
+      ]
+    },
+    {
+      "id": "yahoo-apple-giftcard-20261228",
+      "type": "curated",
+      "title": "【Yahoo!ショッピング】Apple Gift Card認定店",
+      "category": "ギフトカード",
+      "summary": "Yahoo!ショッピングのApple Gift Card認定店で対象商品を購入するとPayPayポイントが還元されるキャンペーン",
+      "startAt": "2026-12-28",
+      "endAt": "2027-01-04",
+      "entryStartAt": "2026-12-28",
+      "entryEndAt": "2027-01-04",
+      "benefit": "キャンペーン分＋9％還元（上限9,000P）\n認定店ストアポイント＋1％還元",
+      "cap": "キャンペーン分上限9,000P（ストア分上限は公式ページに明記なし）",
+      "capScope": null,
+      "efficientSpend": "キャンペーン分は10万円購入で上限到達（ストア分と合わせて10,000P）",
+      "conditions": [
+        "エントリー必須（エントリー後の注文のみ対象）",
+        "Yahoo! JAPAN IDでログインし、Apple Gift Card認定店で対象商品を1点以上含む1注文10,000円以上決済",
+        "対象額面は10,000円・20,000円・50,000円・100,000円",
+        "開催は2026年12月28日10:00〜2027年1月4日00:00"
+      ],
+      "notes": [
+        "還元はPayPayポイント（期間限定）",
+        "他のキャンペーンと併用可能（公式明記。それぞれの条件を満たす場合）"
+      ],
+      "cautions": [
+        "数量限定のため、期間中でも終了する場合がある",
+        "初めて購入する人は、購入月の翌月末まで10万円まで",
+        "PayPayポイントの利用にはYahoo! JAPAN IDとPayPayアカウントの連携が必要",
+        "対象外カテゴリーの商品を含む注文は、同一注文の対象商品も対象外"
+      ],
+      "officialUrl": "https://shopping.yahoo.co.jp/notice/giftcardstore/applegiftcard/",
+      "sourceName": "Yahoo!ショッピング",
+      "firstReportedAt": "2026-12-28T17:00:00+09:00",
+      "updatedAt": "2026-12-31T20:36:00+09:00",
+      "ovss": null,
+      "headline": "最大10％還元・キャンペーン分上限9,000P",
+      "comment": "Apple残高を買う予定の人向け",
+      "blogUrl": null,
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [],
+      "effortMinutes": null,
+      "ratePercent": 10,
+      "rateModifier": "max",
+      "maxBenefitYen": 9000,
+      "image": {
+        "url": "images/yahoo-apple-giftcard-20261228.webp",
+        "alt": "Yahoo!ショッピング公式ページのApple Gift Card画像",
+        "kind": "banner",
+        "sourceUrl": "https://shopping.yahoo.co.jp/notice/giftcardstore/applegiftcard/",
+        "capturedAt": "2026-12-31"
+      },
+      "payoutTiming": "2027年2月5日付与予定（キャンペーン分）",
+      "pointExpiry": "付与翌日から最短30日以降の月末",
+      "detailMode": null,
+      "isBenefitDetailCombo": false,
+      "relatedLinks": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "audienceNote": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798717055410",
           "includeInTotal": true
         }
       ]
