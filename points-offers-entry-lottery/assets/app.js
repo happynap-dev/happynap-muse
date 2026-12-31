@@ -678,7 +678,7 @@ function appendBenefitText(parent, line) {
 // だけ付ける（2026-12-30 23:37ユーザー決定）。全文に付けると
 // 目立たせたい数字が際立たないため。「最大」「上限」等の言葉や
 // 「OFF」は数字ではないので付けない
-const HEADLINE_NUMBER_RE = /[0-9０-９][0-9０-９,，]*(?:[.．][0-9０-９]+)?(?:円分|円相当|円|％|%|P|倍|決済|個|名|回|件|日|か月|ヶ月|ヵ月|年|万|億)?(?:以上|以下|まで)?/g;
+const HEADLINE_NUMBER_RE = /[0-9０-９][0-9０-９,，]*(?:[.．][0-9０-９]+)?(?:円分相当|円分|円相当|円|ポイント分|ポイント|マイル|％|%|P|倍|決済|個|名|人|回|件|枚|泊|日|か月|ヶ月|ヵ月|年|万|億)?(?:以上|以下|まで)?/g;
 function appendHeadline(parent, text) {
   let last = 0;
   for (const match of text.matchAll(HEADLINE_NUMBER_RE)) {

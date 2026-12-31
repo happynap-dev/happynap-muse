@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T08:32:07+09:00",
+  "generatedAt": "2027-01-01T08:33:28+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -1286,8 +1286,13 @@
       "tags": [
         "チャージ系"
       ],
+      "audience": "新規向け",
+      "entryRequired": false,
+      "couponRequired": false,
+      "certainties": [],
       "effortMinutes": null,
       "ratePercent": 10,
+      "rateModifier": null,
       "maxBenefitYen": 500,
       "image": {
         "url": "images/wesmo-icoca-charge-20261201.webp",
@@ -1296,22 +1301,17 @@
         "sourceUrl": "https://wester.jr-odekake.net/campaign/detail/012027111301",
         "capturedAt": "2026-12-30"
       },
+      "additionalLinks": null,
+      "benefitLinks": null,
       "detailMode": null,
-      "relatedLinks": null,
-      "payoutTiming": "翌月下旬（期間・用途限定ポイント）",
-      "pointExpiry": "還元後〜翌月末",
-      "audience": "新規向け",
-      "entryRequired": false,
-      "couponRequired": false,
-      "certainties": [],
-      "rateModifier": null,
       "isBenefitDetailCombo": false,
+      "relatedLinks": null,
+      "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
-      "additionalLinks": null,
-      "benefitLinks": null,
-      "statusOverride": null,
+      "payoutTiming": "翌月下旬（期間・用途限定ポイント）",
+      "pointExpiry": "還元後〜翌月末",
       "referencedBenefitIds": [
         {
           "id": "b-1798642443950",
