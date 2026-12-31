@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T05:01:07+09:00",
+  "generatedAt": "2027-01-01T08:32:07+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -598,7 +598,7 @@
       "benefit": "全商品100円につき6マイル（通常1＋ボーナス5）\n対象の食品・飲料・日用品は＋5マイル\n対象商品最大＋2・対象ショップ＋2・プレミアム等＋1で最大16マイル/100円",
       "cap": "ボーナス上限30,000マイル（6倍分・カテゴリ分それぞれ）",
       "capScope": null,
-      "efficientSpend": 600000,
+      "efficientSpend": "600,000円で上限到達",
       "conditions": [
         "参加登録必須（購入後の参加登録も対象）",
         "ANAマイレージクラブ会員でANA Mall利用登録済み",
@@ -636,14 +636,14 @@
         "capturedAt": "2027-01-01"
       },
       "affiliateUrl": null,
-      "audienceNote": null,
-      "payoutTiming": "ボーナスマイルは商品発送から約2週間後を目途に積算",
-      "pointExpiry": "ボーナスマイルは積算月から36か月後の月末まで",
       "detailMode": null,
       "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "audienceNote": null,
+      "payoutTiming": "ボーナスマイルは商品発送から約2週間後を目途に積算",
+      "pointExpiry": "ボーナスマイルは積算月から36か月後の月末まで",
       "referencedBenefitIds": [
         {
           "id": "b-1798747267758",
@@ -1277,7 +1277,7 @@
       ],
       "officialUrl": "https://wester.jr-odekake.net/campaign/detail/012027111301",
       "sourceName": "WESTERポータル",
-      "firstReportedAt": "2026-11-24T00:00:00+09:00",
+      "firstReportedAt": "2026-12-30T21:10:00+09:00",
       "updatedAt": "2026-12-30T21:10:00+09:00",
       "ovss": null,
       "headline": "10％還元・上限500P",
@@ -1286,13 +1286,8 @@
       "tags": [
         "チャージ系"
       ],
-      "audience": "新規向け",
-      "entryRequired": false,
-      "couponRequired": false,
-      "certainties": [],
       "effortMinutes": null,
       "ratePercent": 10,
-      "rateModifier": null,
       "maxBenefitYen": 500,
       "image": {
         "url": "images/wesmo-icoca-charge-20261201.webp",
@@ -1301,17 +1296,22 @@
         "sourceUrl": "https://wester.jr-odekake.net/campaign/detail/012027111301",
         "capturedAt": "2026-12-30"
       },
-      "additionalLinks": null,
-      "benefitLinks": null,
       "detailMode": null,
-      "isBenefitDetailCombo": false,
       "relatedLinks": null,
-      "statusOverride": null,
+      "payoutTiming": "翌月下旬（期間・用途限定ポイント）",
+      "pointExpiry": "還元後〜翌月末",
+      "audience": "新規向け",
+      "entryRequired": false,
+      "couponRequired": false,
+      "certainties": [],
+      "rateModifier": null,
+      "isBenefitDetailCombo": false,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
-      "payoutTiming": "翌月下旬（期間・用途限定ポイント）",
-      "pointExpiry": "還元後〜翌月末",
+      "additionalLinks": null,
+      "benefitLinks": null,
+      "statusOverride": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443950",
