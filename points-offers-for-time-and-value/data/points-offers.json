@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T08:56:01+09:00",
+  "generatedAt": "2026-12-31T09:27:05+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -30,7 +30,7 @@
       "officialUrl": "https://event.rakuten.co.jp/newyear/campaign/pointup/",
       "sourceName": "楽天市場",
       "firstReportedAt": "2026-12-27T05:00:00+09:00",
-      "updatedAt": "2026-12-27T05:00:00+09:00",
+      "updatedAt": "2026-12-31T09:26:00+09:00",
       "ovss": null,
       "headline": "45,000円以上で最大7倍・上限5,000P",
       "comment": "初売りで買う人は買い物前にエントリーを",
@@ -51,6 +51,7 @@
         "sourceUrl": "https://event.rakuten.co.jp/newyear/campaign/pointup/",
         "capturedAt": "2026-12-29"
       },
+      "affiliateUrl": "https://a.r10.to/hPYEmX",
       "detailMode": null,
       "isBenefitDetailCombo": false,
       "relatedLinks": null,
