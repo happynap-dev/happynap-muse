@@ -570,13 +570,14 @@ function capBlock(cap, efficientSpend, isTotal, totalNumbers, benefitCount) {
 }
 
 // 当サイトの紹介コード（招待コード）は、本文に埋めず太字・等幅・
-// 大きめの専用表示にし、PR表記とコピーボタンを付ける
-// （2026-12-30ユーザー決定）。データは benefits[].referralCode
+// 大きめの専用表示にし、コピーボタンを付ける
+// （2026-12-30ユーザー決定。PR表記は冒頭の広告表示で包括するため
+// 付けない。2026-12-31ユーザー決定）。データは benefits[].referralCode
 // （案件全体のコードは item.referralCode）に持ち、表示名が
 // 「招待コード」等の場合は referralCodeLabel で指定する
 function referralCodeBox(code, label) {
   const box = el("span", "referral-code");
-  box.appendChild(el("span", "referral-code-label", (label || "紹介コード") + "（PR）"));
+  box.appendChild(el("span", "referral-code-label", label || "紹介コード"));
   const strong = el("strong", "referral-code-value", code);
   box.appendChild(strong);
   const copy = el("button", "referral-code-copy", "コピー");
