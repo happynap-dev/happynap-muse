@@ -35,12 +35,16 @@ const DEFAULT_CONFIG = {
 
 // 自治体案件も通常の厳選キャンペーンとして扱う（2026-12-31ユーザー
 // 決定。旧「自治体キャンペーンまとめ」セクションは廃止）。
-// 「とりあエントリー当たればラッキー🎯」（type=pickup）も
-// 2026-12-31ユーザー決定でこのページから削除し、別ページ作成を
-// 残タスクとした。pickup案件はデータには残すが、このページでは
-// 表示・件数に入れない。セクション見出しも置かない
+// 「とりあエントリー当たればラッキー🎯」（type=pickup）は
+// 2026-12-31ユーザー決定で本ページから削除し、別ページ
+// points-offers-entry-lottery で表示する。両ページは同じ app.js /
+// style.css / data を複製して使い（static-puller仕様で親階層参照が
+// 禁止のため、publish.sh が毎回同期する）、index.html の
+// window.PAGE_OPTIONS で表示対象 type とタイトルを切り替える
+const PAGE_OPTIONS = (typeof window !== "undefined" && window.PAGE_OPTIONS) || {};
+const PAGE_ITEM_TYPE = PAGE_OPTIONS.itemType === "pickup" ? "pickup" : "curated";
 function isDisplayedOnThisPage(item) {
-  return item.type === "curated";
+  return item.type === PAGE_ITEM_TYPE;
 }
 
 const CATEGORIES = [
@@ -1738,6 +1742,12 @@ async function init() {
   injectAdsense(adsense.enabled ? adsense.client_id : "", !!adsense.enabled);
   injectMoneytizer(config.moneytizer);
 
+  // ページ固有のタイトル・説明は config.json（両ページ共通の実値を
+  // 置く想定）より PAGE_OPTIONS を優先する
+  if (PAGE_OPTIONS.siteTitle) config.siteTitle = PAGE_OPTIONS.siteTitle;
+  if (PAGE_OPTIONS.siteDescription != null) {
+    config.siteDescription = PAGE_OPTIONS.siteDescription;
+  }
   document.title = config.siteTitle + "｜朝から昼寝";
   document.getElementById("site-title").textContent = config.siteTitle;
   document.getElementById("site-description").textContent = config.siteDescription || "";
@@ -1747,11 +1757,15 @@ async function init() {
   document.getElementById("blog-link-footer").href = config.blogUrl;
   document.getElementById("x-link").href = config.xUrl;
   const regularLink = document.getElementById("regular-offers-link");
-  if (isHttps(config.regularOffersUrl)) regularLink.href = config.regularOffersUrl;
-  else regularLink.hidden = true;
+  if (regularLink) {
+    if (isHttps(config.regularOffersUrl)) regularLink.href = config.regularOffersUrl;
+    else regularLink.hidden = true;
+  }
   const pastLink = document.getElementById("past-offers-link");
-  if (isHttps(config.pastOffersUrl)) pastLink.href = config.pastOffersUrl;
-  else pastLink.hidden = true;
+  if (pastLink) {
+    if (isHttps(config.pastOffersUrl)) pastLink.href = config.pastOffersUrl;
+    else pastLink.hidden = true;
+  }
   setupCriteriaPopover();
 
   try {

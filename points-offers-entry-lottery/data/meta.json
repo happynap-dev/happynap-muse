@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T09:29:02+09:00",
+  "source": "厳選キャンペーン速報",
+  "counts": {
+    "campaigns": 18,
+    "benefits": 35
+  },
+  "files": [
+    "points-offers.json",
+    "benefits.json"
+  ],
+  "deletedIds": [],
+  "deletedBenefitIds": [],
+  "linkswitchVcPid": "890030181"
+}
