@@ -394,6 +394,15 @@ function badge(text, urgent) {
   return el("span", urgent ? "badge urgent" : "badge", text);
 }
 
+// バナー画像として表示できる画像を持つか。renderCard 側でも使い、
+// 画像なし案件では headline＋タイトルをバナーエリアへ移して
+// カード内では重複させない（2026-12-31ユーザー決定）
+function hasBannerImage(item) {
+  return !!(item.image &&
+    (isHttps(item.image.url) ||
+      /^images\/[a-z0-9][a-z0-9-]*\.webp$/.test(item.image.url)));
+}
+
 function renderBanner(item) {
   const banner = el("div", "banner");
   const labels = el("span", "banner-labels");
@@ -412,20 +421,29 @@ function renderBanner(item) {
     labels.appendChild(el("span", "banner-benefit-count-label", "特典" + benefitCount + "件"));
   }
   banner.appendChild(labels);
-  if (item.image && (isHttps(item.image.url) || /^images\/[a-z0-9][a-z0-9-]*\.webp$/.test(item.image.url))) {
+  if (hasBannerImage(item)) {
     const img = el("img", "banner-img");
     img.src = item.image.url;
     img.alt = item.image.alt || "";
     img.loading = "lazy";
     banner.appendChild(img);
-    if (item.sourceName) {
-      banner.appendChild(el("span", "banner-credit", "出典：" + item.sourceName));
-    }
   } else {
+    // バナーが無いときは、アイコン＋headline＋タイトルをバナー
+    // エリアに表示する（2026-12-31ユーザー決定。旧・絵文字＋
+    // サービス名プレースホルダから変更）。この場合カード内の
+    // headline＋タイトルは非表示にして重複させない（renderCard側）
     banner.classList.add("banner-placeholder");
     banner.appendChild(el("span", "banner-emoji", CATEGORY_EMOJI[item.category] || "📌"));
-    // カテゴリ名は左上ラベルで出ているため中央では繰り返さない
-    if (item.sourceName) banner.appendChild(el("span", "banner-source", item.sourceName));
+    if (item.headline) {
+      const headline = el("span", "banner-headline");
+      appendHeadline(headline, item.headline);
+      banner.appendChild(headline);
+    }
+    banner.appendChild(el("span", "banner-title", item.title));
+  }
+  // 出典はバナーの有無によらず右下に重ねて表示する
+  if (item.sourceName) {
+    banner.appendChild(el("span", "banner-credit", "出典：" + item.sourceName));
   }
   return banner;
 }
@@ -718,13 +736,17 @@ function renderCard(item, today) {
   if (badges.childNodes.length > 0) card.appendChild(badges);
 
   // headline（数値強調）をタイトルより上に置く（2026-12-30ユーザー決定。
-  // 特典の大きさが先に目に入る順序にする）。マーカーは数字部分だけ
-  if (item.headline) {
-    const headline = el("p", "headline");
-    appendHeadline(headline, item.headline);
-    card.appendChild(headline);
+  // 特典の大きさが先に目に入る順序にする）。マーカーは数字部分だけ。
+  // バナーが無い案件は headline＋タイトルをバナーエリアに表示する
+  // ため、カード内では非表示にして重複させない（2026-12-31決定）
+  if (hasBannerImage(item)) {
+    if (item.headline) {
+      const headline = el("p", "headline");
+      appendHeadline(headline, item.headline);
+      card.appendChild(headline);
+    }
+    card.appendChild(el("h3", null, item.title));
   }
-  card.appendChild(el("h3", null, item.title));
 
   // 属性タイル: アイコン＋値。意味はホバー（title）とタップ／クリックで表示
   const audience = item.audience || null;
