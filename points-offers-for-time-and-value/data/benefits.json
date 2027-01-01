@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T12:06:40+09:00",
+  "generatedAt": "2027-01-01T12:18:48+09:00",
   "benefits": [
     {
       "id": "b-1798642443923",
@@ -1163,7 +1163,13 @@
         "対象者限定分との併用可否は公式に明記なし。どちらにも排他条件の記載はない"
       ],
       "cautions": [],
-      "url": "https://fcard.pocketcard.co.jp/campaign/?id=547"
+      "url": "https://fcard.pocketcard.co.jp/campaign/?id=547",
+      "relatedLinks": [
+        {
+          "label": "このページ内の5％還元案件へ",
+          "url": "#famima-card-applepay-5pct-20270101"
+        }
+      ]
     },
     {
       "id": "b-1798772402075",

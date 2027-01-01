@@ -463,8 +463,10 @@ function renderBanner(item) {
 function smallLinkButton(label, url, ariaLabel) {
   const a = el("a", "small-link-button", label);
   a.href = url;
-  a.target = "_blank";
-  a.rel = "noopener";
+  if (!url.startsWith("#")) {
+    a.target = "_blank";
+    a.rel = "noopener";
+  }
   if (ariaLabel) a.setAttribute("aria-label", ariaLabel);
   return a;
 }
@@ -506,7 +508,7 @@ function benefitEntries(item) {
       // ページか分かるよう特典名を残す（同じ文言のボタンが並ぶため）
       urlLabel: entry.label ? "公式ページ（" + entry.label + "）" : "公式ページ",
       relatedLinks: (Array.isArray(entry.relatedLinks) ? entry.relatedLinks : [])
-        .filter((link) => link && isHttps(link.url))
+        .filter((link) => link && (isHttps(link.url) || /^#[a-z0-9][a-z0-9-]*$/.test(link.url)))
     }));
   }
   const benefitLinks = Array.isArray(item.benefitLinks) ? item.benefitLinks : [];

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T12:06:40+09:00",
+  "generatedAt": "2027-01-01T12:18:48+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -1346,9 +1346,6 @@
         "capturedAt": "2027-01-01"
       },
       "affiliateUrl": null,
-      "additionalLinks": null,
-      "benefitLinks": null,
-      "detailMode": null,
       "isBenefitDetailCombo": true,
       "relatedLinks": [
         {
@@ -1356,12 +1353,15 @@
           "url": "https://fcard.pocketcard.co.jp/campaign/"
         }
       ],
-      "statusOverride": null,
-      "referralCode": null,
-      "referralCodeLabel": null,
       "audienceNote": "本メールが届いた会員限定（表示された方限定）",
       "payoutTiming": "2027年4月末頃",
       "pointExpiry": "進呈日の5か月後の末日",
+      "detailMode": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
+      "statusOverride": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798772445313",
@@ -1432,14 +1432,14 @@
         "capturedAt": "2027-01-01"
       },
       "affiliateUrl": null,
-      "audienceNote": "ファミマカード保有者（ファミマＴカード券面も対象）",
-      "payoutTiming": "2027年4月末頃",
-      "pointExpiry": "進呈日の5か月後の末日",
       "detailMode": null,
       "isBenefitDetailCombo": false,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "audienceNote": "ファミマカード保有者（ファミマＴカード券面も対象）",
+      "payoutTiming": "2027年4月末頃",
+      "pointExpiry": "進呈日の5か月後の末日",
       "referencedBenefitIds": [
         {
           "id": "b-1798772800413",
