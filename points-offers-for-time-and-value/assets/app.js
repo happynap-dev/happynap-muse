@@ -503,6 +503,19 @@ function benefitEntries(item) {
       referralCode: entry.referralCode || null,
       payoutTiming: entry.payoutTiming || null,
       pointExpiry: entry.pointExpiry || null,
+      // コンボ案件では各特典の中に期間・対象者・付与時期・
+      // ポイント有効期限を出す（2027-01-02ユーザー指示）。
+      // 期間は特典詳細レコードの validFrom/validUntil、
+      // エントリー期間は entryStartAt/entryEndAt、対象者は
+      // audienceNote（短い注記）／audience（総称）を使う
+      validFrom: entry.validFrom || null,
+      validUntil: entry.validUntil || null,
+      entryStartAt: entry.entryStartAt || null,
+      entryEndAt: entry.entryEndAt || null,
+      entryRequired: entry.entryRequired === true,
+      audience: entry.audience || null,
+      audienceNote: entry.audienceNote || null,
+      isPermanent: entry.isPermanent === true,
       referralCodeLabel: entry.referralCodeLabel || null,
       url: isHttps(entry.url) ? entry.url : null,
       // 表示は「公式ページ」に短縮されるが、読み上げではどの特典の
@@ -521,11 +534,90 @@ function benefitEntries(item) {
         includeInTotal: true,
         label: null, text: line, cap: null, efficientSpend: null,
         conditions: [], notes: [], cautions: [], referralCode: null, referralCodeLabel: null,
+        payoutTiming: null, pointExpiry: null,
+        validFrom: null, validUntil: null,
+        entryStartAt: null, entryEndAt: null, entryRequired: false,
+        audience: null, audienceNote: null, isPermanent: false,
         url: blink && isHttps(blink.url) ? blink.url : null,
         urlLabel: (blink && blink.label) || "公式ページ",
         relatedLinks: []
       };
     });
+}
+
+// コンボ案件（特典詳細2件以上）の詳細表示（2027-01-02ユーザー指示）:
+// 期間・対象者の見出しは残して中身を「各特典を参照」とし、各特典の
+// 中に期間・対象者・付与時期・ポイント有効期限を書く。特典ごとに
+// 期間・対象者・付与時期が違う案件（ファミマカード特典4等）で、
+// 案件側の1行にまとめるとどれのことか分からなくなるため。
+// 値の出どころは特典詳細レコード（validFrom/validUntil・
+// entryStartAt/entryEndAt・audienceNote/audience・payoutTiming・
+// pointExpiry）で、特典側に無い項目は案件側の値を継承する。
+// 1⃣と同じ内容の項目は繰り返さず「○○：1⃣と同じ」にまとめる
+// （全部同じなら1行、部分的に同じならその項目だけまとめる）
+function benefitMetaValues(item, entry) {
+  const periodStart = entry.validFrom || item.startAt;
+  const periodEnd = entry.validUntil || (entry.isPermanent ? null : item.endAt);
+  let period = fmtDateRange(periodStart, periodEnd);
+  if (entry.isPermanent && !periodEnd) period += "（常設）";
+  // エントリー期間は期間と違う場合だけ併記し、同じ場合はその旨を書く
+  const entryStart = entry.entryStartAt ||
+    (entry.entryEndAt ? item.entryStartAt : null);
+  const entryEnd = entry.entryEndAt ||
+    (entry.entryRequired ? item.entryEndAt : null);
+  if (entryEnd) {
+    if (entryStart === periodStart && entryEnd === periodEnd) {
+      period += "（エントリー期間も同じ）";
+    } else if (entryStart) {
+      period += "（エントリー期間 " + fmtDateRange(entryStart, entryEnd) + "）";
+    } else {
+      period += "（エントリーは" + fmtDate(entryEnd) + "まで）";
+    }
+  }
+  const audience = entry.audienceNote ||
+    (entry.audience && entry.audience !== item.audience
+      ? entry.audience
+      : (item.audienceNote || entry.audience || item.audience));
+  return [
+    ["📅期間", period || null],
+    ["👤対象者", audience || null],
+    ["📥付与時期", entry.payoutTiming || item.payoutTiming || null],
+    ["⏳ポイント有効期限", entry.pointExpiry || item.pointExpiry || null]
+  ];
+}
+
+// 各特典の補足行（期間・対象者・付与時期・ポイント有効期限）。
+// 2件目以降で1件目と同じ項目は「ラベル：1⃣と同じ」の1行にまとめる
+function benefitMetaLines(item, entries, index) {
+  const values = benefitMetaValues(item, entries[index])
+    .filter(([, value]) => value);
+  if (index === 0) {
+    return values.map(([label, value]) => ({ text: label + "：" + value }));
+  }
+  const first = new Map(benefitMetaValues(item, entries[0]));
+  const own = values.filter(([label, value]) => first.get(label) !== value);
+  const sameLabels = values
+    .filter(([label, value]) => first.get(label) === value)
+    .map(([label]) => label);
+  const lines = own.map(([label, value]) => ({ text: label + "：" + value }));
+  if (sameLabels.length > 0) {
+    lines.push({ sameAsFirst: sameLabels.join("・") + "：" });
+  }
+  return lines;
+}
+
+function appendBenefitMeta(parent, item, entries, index, tagName) {
+  for (const line of benefitMetaLines(item, entries, index)) {
+    const p = el(tagName, "benefit-set-sub");
+    if (line.sameAsFirst) {
+      p.appendChild(document.createTextNode(line.sameAsFirst));
+      p.appendChild(el("span", "benefit-number", "1"));
+      p.appendChild(document.createTextNode("と同じ"));
+    } else {
+      p.textContent = line.text;
+    }
+    parent.appendChild(p);
+  }
 }
 
 // 上限の書き方（相談16、2026-12-30ユーザー決定）:
@@ -1009,13 +1101,27 @@ function renderCard(item, today) {
     card.appendChild(el("p", "comment", commentText));
   }
 
-  const rows = [
-    ["📅期間", fmtDateRange(item.startAt, item.endAt)],
-    ["🎁特典", item.benefit]
-  ];
+  // コンボ案件（特典詳細2件以上）は、期間・対象者の見出しを残して
+  // 中身を「各特典を参照」とし、期間・対象者・付与時期・ポイント
+  // 有効期限は各特典の中に書く（2027-01-02ユーザー指示）。
+  // エントリー期間・付与時期・ポイント有効期限の案件側の行も
+  // 各特典側へ移るため、コンボでは出さない。非コンボは従来どおり
+  const detailEntries = benefitEntries(item);
+  const isCombo = detailEntries.length > 1 &&
+    displayedBenefitCount(item) > 1;
+  const rows = isCombo
+    ? [
+        ["📅期間", "各特典を参照"],
+        ["👤対象者", "各特典を参照"],
+        ["🎁特典", item.benefit]
+      ]
+    : [
+        ["📅期間", fmtDateRange(item.startAt, item.endAt)],
+        ["🎁特典", item.benefit]
+      ];
   // 対象者の短い注記は詳細の中だけに出す（初期表示のタイルは
   // 「対象者限定」等の総称のまま。2026-12-30ユーザー決定）
-  if (item.audienceNote) {
+  if (!isCombo && item.audienceNote) {
     rows.splice(1, 0, ["👤対象者", item.audienceNote]);
   }
   // 上限（cap / efficientSpend）は独立行にせず、🎁特典の中で
@@ -1024,9 +1130,9 @@ function renderCard(item, today) {
   // 付与時期・ポイント有効期限は専用行（相談3、2026-12-30決定）。
   // ⚠️注意に埋めず payoutTiming / pointExpiry に持つ。特典ごとに
   // 違う場合は benefits[] 側に持ち、特典セット／一覧の中で出す
-  if (item.payoutTiming) rows.push(["📥付与時期", item.payoutTiming]);
-  if (item.pointExpiry) rows.push(["⏳ポイント有効期限", item.pointExpiry]);
-  if ((item.entryStartAt || item.entryEndAt) &&
+  if (!isCombo && item.payoutTiming) rows.push(["📥付与時期", item.payoutTiming]);
+  if (!isCombo && item.pointExpiry) rows.push(["⏳ポイント有効期限", item.pointExpiry]);
+  if (!isCombo && (item.entryStartAt || item.entryEndAt) &&
       !(item.entryStartAt === item.startAt && item.entryEndAt === item.endAt)) {
     rows.splice(1, 0, ["✍️エントリー期間",
       fmtDateRange(item.entryStartAt, item.entryEndAt)]);
@@ -1150,11 +1256,17 @@ function renderCard(item, today) {
             codeP.appendChild(referralCodeBox(entry.referralCode, entry.referralCodeLabel));
             set.appendChild(codeP);
           }
-          if (entry.payoutTiming) {
-            set.appendChild(el("p", "benefit-set-sub", "📥付与時期：" + entry.payoutTiming));
-          }
-          if (entry.pointExpiry) {
-            set.appendChild(el("p", "benefit-set-sub", "⏳ポイント有効期限：" + entry.pointExpiry));
+          if (isCombo) {
+            // 期間・対象者・付与時期・ポイント有効期限は各特典の中に
+            // 書く（2027-01-02ユーザー指示。1⃣と同じ項目はまとめる）
+            appendBenefitMeta(set, item, entries, index, "p");
+          } else {
+            if (entry.payoutTiming) {
+              set.appendChild(el("p", "benefit-set-sub", "📥付与時期：" + entry.payoutTiming));
+            }
+            if (entry.pointExpiry) {
+              set.appendChild(el("p", "benefit-set-sub", "⏳ポイント有効期限：" + entry.pointExpiry));
+            }
           }
           const addSetList = (heading, list, headingClass) => {
             if (list.length === 0) return;
@@ -1210,7 +1322,11 @@ function renderCard(item, today) {
             li.appendChild(document.createTextNode(" "));
           }
           appendBenefitText(li, entry.text);
-          if (entry.payoutTiming || entry.pointExpiry) {
+          if (isCombo && !plainSingle) {
+            // benefits-only表示でも期間・対象者・付与時期・ポイント
+            // 有効期限は各特典の中に書く（2027-01-02ユーザー指示）
+            appendBenefitMeta(li, item, listEntries, index, "span");
+          } else if (entry.payoutTiming || entry.pointExpiry) {
             const sub = el("span", "benefit-set-sub");
             sub.textContent = [entry.payoutTiming ? "📥付与時期：" + entry.payoutTiming : null,
               entry.pointExpiry ? "⏳ポイント有効期限：" + entry.pointExpiry : null]
@@ -1646,6 +1762,7 @@ function matchesFilters(item, filters, today) {
       Array.isArray(item.benefits)
         ? item.benefits.map((entry) =>
             [entry.label, entry.benefit, entry.referralCode,
+             entry.audienceNote, entry.payoutTiming, entry.pointExpiry,
              entry.pointType, entry.note].join(" ")).join(" ") : "",
       Array.isArray(item.tags) ? item.tags.join(" ") : "",
       item.audience || "",
