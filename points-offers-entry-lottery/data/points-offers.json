@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T00:22:24+09:00",
+  "generatedAt": "2027-01-02T00:29:34+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -1350,10 +1350,14 @@
       "officialUrl": "https://fcard.pocketcard.co.jp/campaign/",
       "sourceName": "ポケットカード（ファミマカード）",
       "firstReportedAt": "2027-01-01T11:59:00+09:00",
-      "updatedAt": "2027-01-02T00:22:24+09:00",
+      "updatedAt": "2027-01-02T00:29:34+09:00",
       "headline": "最大2,000円分・100円利用×10回分は最大100％還元",
       "comment": "案内メールが届いたファミマカード会員向け",
-      "adminComment": null,
+      "adminComment": {
+        "text": "これは新年早々お得だと思います！ブログ記事ではコンボの攻略パターンも載せてます。",
+        "images": [],
+        "updatedAt": "2027-01-02T00:29:34+09:00"
+      },
       "blogUrl": "https://happynap.net/famima-card-applepay-20270101/",
       "additionalLinks": null,
       "tags": [],
