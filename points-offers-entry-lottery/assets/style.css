@@ -101,8 +101,17 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#250d0d;color:#fffafa;paddin
    （--heading-accent）＋大きめ文字で強調する（headline自体が
    太字のため太字だけでは区別しづらい）。カード左右いっぱいまで
    広げ、本文の左右余白16pxは帯の内側paddingで残す */
-.card-heading{margin:0 -16px;padding:10px 16px 8px;background:var(--heading-bg);color:var(--heading-fg);border-top:4px solid transparent;border-image:linear-gradient(90deg,var(--heading-accent),#ffb454,#ff8fa3,var(--mauve)) 1}
+.card-heading{position:relative;margin:0 -16px;padding:10px 16px 8px;background:var(--heading-bg);color:var(--heading-fg);border-top:4px solid transparent;border-image:linear-gradient(90deg,var(--heading-accent),#ffb454,#ff8fa3,var(--mauve)) 1}
 .card-heading .headline{margin:0}
+/* 管理者コメントありの目印: 帯の右下に枕キャラのシルエット＋
+   吹き出しの小さな黄色いアイコン（2027-01-02ユーザー指示） */
+.card-heading.has-admin-comment{padding-right:58px}
+.admin-comment-icon{position:absolute;right:10px;bottom:5px;width:40px;height:30px;line-height:0;pointer-events:none}
+.admin-comment-icon svg{width:100%;height:100%;fill:var(--heading-accent)}
+.admin-comment-icon-bubble{stroke:var(--heading-bg);stroke-width:1.6}
+.admin-comment-icon-dot{fill:var(--heading-bg)}
+.banner-placeholder.has-admin-comment .admin-comment-icon{right:10px;bottom:8px}
+.banner-placeholder.has-admin-comment .banner-credit{right:auto;left:6px}
 .card-heading h3{margin:.15em 0 0}
 .headline{margin:.2em 0;font-size:1.05rem;font-weight:700}
 .headline mark{background:none;color:var(--heading-accent);font-size:1.18em;padding:0 1px}

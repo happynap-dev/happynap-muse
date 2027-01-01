@@ -450,6 +450,10 @@ function renderBanner(item) {
       banner.appendChild(headline);
     }
     banner.appendChild(el("span", "banner-title", item.title));
+    if (hasAdminComment(item)) {
+      banner.classList.add("has-admin-comment");
+      banner.appendChild(adminCommentIcon());
+    }
   }
   // 出典はバナーの有無によらず右下に重ねて表示する
   if (item.sourceName) {
@@ -877,7 +881,7 @@ function benefitUrlButton(entry) {
 // 非表示。初期表示は枕キャラの右隣の吹き出しに本文2行まで＋
 // 画像サムネイル、「もっと見る」で吹き出しが枕キャラの下へ移動
 // して全文＋画像を表示する。本文はプレーンテキスト（改行保持）。
-function renderAdminComment(item) {
+function adminCommentParts(item) {
   const comment = item.adminComment;
   if (!comment || typeof comment !== "object") return null;
   const text = typeof comment.text === "string" ? comment.text.trim() : "";
@@ -887,6 +891,39 @@ function renderAdminComment(item) {
         /^images\/admin-comment-[a-z0-9][a-z0-9-]*\.webp$/.test(image.url))
     : [];
   if (!text && images.length === 0) return null;
+  return { text, images };
+}
+
+function hasAdminComment(item) {
+  return adminCommentParts(item) !== null;
+}
+
+// 管理者コメントがある案件は、headline＋タイトル帯の右下に
+// 枕キャラのシルエット＋吹き出しの小さな黄色いアイコンを載せる
+// （2027-01-02ユーザー指示。シルエットのみで目や口は描かない）
+function adminCommentIcon() {
+  const icon = el("span", "admin-comment-icon");
+  icon.setAttribute("role", "img");
+  icon.setAttribute("aria-label", "管理者コメントあり");
+  icon.title = "管理者コメントあり";
+  icon.innerHTML =
+    '<svg viewBox="0 0 60 44" aria-hidden="true" focusable="false">' +
+    '<circle cx="15" cy="15" r="5"/><circle cx="37" cy="15" r="5"/>' +
+    '<rect x="8" y="14" width="36" height="24" rx="10"/>' +
+    '<rect x="14" y="36" width="8" height="5" rx="2.5"/>' +
+    '<rect x="30" y="36" width="8" height="5" rx="2.5"/>' +
+    '<path class="admin-comment-icon-bubble" d="M43 3h7a7 7 0 0 1 7 7v0a7 7 0 0 1-7 7h-4l-5 5v-5a7 7 0 0 1-5-7v0a7 7 0 0 1 7-7z"/>' +
+    '<circle class="admin-comment-icon-dot" cx="42" cy="10" r="1.6"/>' +
+    '<circle class="admin-comment-icon-dot" cx="46.5" cy="10" r="1.6"/>' +
+    '<circle class="admin-comment-icon-dot" cx="51" cy="10" r="1.6"/>' +
+    "</svg>";
+  return icon;
+}
+
+function renderAdminComment(item) {
+  const parts = adminCommentParts(item);
+  if (!parts) return null;
+  const { text, images } = parts;
 
   const section = el("section", "admin-comment");
   section.setAttribute("aria-label", "管理者コメント");
@@ -961,6 +998,10 @@ function renderCard(item, today) {
       heading.appendChild(headline);
     }
     heading.appendChild(el("h3", null, item.title));
+    if (hasAdminComment(item)) {
+      heading.classList.add("has-admin-comment");
+      heading.appendChild(adminCommentIcon());
+    }
     card.appendChild(heading);
   }
   card.appendChild(renderBanner(item));
