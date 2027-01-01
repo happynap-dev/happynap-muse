@@ -1567,10 +1567,10 @@ function renderCard(item, today) {
     links.appendChild(a);
   }
   if (isHttps(item.blogUrl)) {
-    // 解説記事は赤ボタンと同格にせず輪郭ボタンにする（現行16件は未設定だが、
+    // 解説ブログ記事は赤ボタンと同格にせず輪郭ボタンにする（現行16件は未設定だが、
     // 素のリンクだとボタン列の中で埋もれて押せる場所に見えない）
-    const a = el("a", "cta-button cta-secondary", "解説記事");
-    a.setAttribute("aria-label", "解説記事（別タブで開く）");
+    const a = el("a", "cta-button cta-secondary", "解説ブログ記事");
+    a.setAttribute("aria-label", "解説ブログ記事（別タブで開く）");
     a.href = item.blogUrl;
     a.target = "_blank";
     a.rel = "noopener";
