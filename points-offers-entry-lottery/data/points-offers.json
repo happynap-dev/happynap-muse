@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T08:33:28+09:00",
+  "generatedAt": "2027-01-01T12:00:29+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -586,6 +586,154 @@
       ]
     },
     {
+      "id": "aupay-market-newyear-20270103",
+      "type": "curated",
+      "title": "【au PAY マーケット】新春BIGお買い物ラリー",
+      "category": "EC",
+      "summary": "au PAY マーケットで複数店舗を買い回ると還元率が上がる新春キャンペーン",
+      "startAt": "2027-01-03",
+      "endAt": "2027-01-11",
+      "entryStartAt": null,
+      "entryEndAt": null,
+      "benefit": "買い回り特典は1店舗1％・2店舗2％・3店舗5％・4店舗6％・5店舗8％・6店舗11％還元\n公式の合計最大35％は買い回り11％＋会員ランク5％＋店舗分19％の内訳",
+      "cap": "還元上限2,000P（11％なら約18,182円購入で到達）",
+      "capScope": null,
+      "efficientSpend": "約18,182円",
+      "conditions": [
+        "エントリー必須",
+        "1店舗につき1回総額1,000円以上の購入",
+        "店舗数は異なる店舗での購入でカウント"
+      ],
+      "notes": [
+        "Pontaパス会員限定で最大10,000円割引クーポンの特典ガチャもあり（1/4 0:00〜）",
+        "キャンペーンページは1/4 0:00から確認可能と公式案内"
+      ],
+      "cautions": [
+        "会員ランク分・店舗分は条件次第で最大率は全購入に付かない",
+        "エントリー期間の詳細と付与時期は公式発表に明記なし"
+      ],
+      "officialUrl": "https://wowma.jp/feature/okaimonorally",
+      "sourceName": "au PAY マーケット",
+      "firstReportedAt": "2027-01-01T12:00:00+09:00",
+      "updatedAt": "2027-01-01T12:00:00+09:00",
+      "ovss": null,
+      "headline": "買い回り最大11％還元・上限2,000P",
+      "comment": "複数店舗で買い回る予定の人向け",
+      "blogUrl": null,
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [],
+      "effortMinutes": null,
+      "ratePercent": 11,
+      "rateModifier": "max",
+      "maxBenefitYen": 2000,
+      "image": {
+        "url": "images/aupay-market-newyear-20270103.webp",
+        "alt": "auコマース＆ライフ公式発表の画像",
+        "kind": "banner",
+        "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000442.000035663.html",
+        "capturedAt": "2027-01-01"
+      },
+      "affiliateUrl": null,
+      "relatedLinks": [
+        {
+          "label": "auコマース＆ライフ（PR TIMES）",
+          "url": "https://prtimes.jp/main/html/rd/p/000000442.000035663.html"
+        }
+      ],
+      "audienceNote": null,
+      "payoutTiming": "公式に明記なし",
+      "pointExpiry": null,
+      "detailMode": null,
+      "isBenefitDetailCombo": false,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
+      "statusOverride": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798772402075",
+          "includeInTotal": true
+        }
+      ]
+    },
+    {
+      "id": "famipay-20-20261201",
+      "type": "curated",
+      "title": "【ファミペイ】ファミマや街・ネットで還元",
+      "category": "決済",
+      "summary": "ファミペイ翌月払い登録者がファミマや街・ネットのお店でファミペイ払いすると還元されるキャンペーン",
+      "startAt": "2026-12-01",
+      "endAt": "2027-01-11",
+      "entryStartAt": "2026-12-01",
+      "entryEndAt": "2027-01-11",
+      "benefit": "ファミペイ払いの合計利用額の20％還元\n新規登録者はファミマ分上限1,500円相当・街・ネット分上限1,500円相当\n登録済みの人は各250円相当が上限",
+      "cap": "新規登録者は合計最大3,000円相当、登録済みの人は合計最大500円相当",
+      "capScope": null,
+      "efficientSpend": "15,000円（ファミマ7,500円＋街・ネット7,500円）",
+      "conditions": [
+        "エントリー必須",
+        "ファミペイ翌月払いの登録＋期間中に1円以上利用",
+        "還元対象は残高払い・ポイント払いも含む",
+        "登録・利用・エントリーの順序不問"
+      ],
+      "notes": [
+        "アプリ内他キャンペーンと併用可",
+        "ファミマではPOSAカード・収納支払いも対象"
+      ],
+      "cautions": [
+        "ファミマはたばこ対象外",
+        "チャージ系・請求書支払い等は対象外",
+        "進呈までの延滞・登録解除で対象外",
+        "翌月払いは審査あり"
+      ],
+      "officialUrl": "https://famipay.famidigi.jp/cp/cp254/261201/",
+      "sourceName": "ファミペイ",
+      "firstReportedAt": "2027-01-01T12:00:00+09:00",
+      "updatedAt": "2027-01-01T12:00:00+09:00",
+      "ovss": null,
+      "headline": "20％還元・新規登録者は合計最大3,000円相当",
+      "comment": "翌月払いを初めて登録する人向け",
+      "blogUrl": null,
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [],
+      "effortMinutes": null,
+      "ratePercent": 20,
+      "rateModifier": null,
+      "maxBenefitYen": 3000,
+      "image": {
+        "url": "images/famipay-20-20261201.webp",
+        "alt": "ファミペイ公式ページのバナー",
+        "kind": "banner",
+        "sourceUrl": "https://famipay.famidigi.jp/cp/cp254/261201/",
+        "capturedAt": "2027-01-01"
+      },
+      "affiliateUrl": null,
+      "audienceNote": "ファミペイ翌月払い登録者（新規登録者は上限が大きい）",
+      "payoutTiming": "2027年2月末日頃に期間限定ファミマポイントで進呈",
+      "pointExpiry": "2027年4月30日",
+      "detailMode": null,
+      "isBenefitDetailCombo": false,
+      "relatedLinks": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
+      "statusOverride": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798772402076",
+          "includeInTotal": true
+        }
+      ]
+    },
+    {
       "id": "ana-mall-newyear-20261224",
       "type": "curated",
       "title": "【ANA Mall】年末年始6倍マイル",
@@ -1137,6 +1285,76 @@
       "referencedBenefitIds": [
         {
           "id": "b-1798642443941",
+          "includeInTotal": true
+        }
+      ]
+    },
+    {
+      "id": "miyama-paypay-20270201",
+      "type": "curated",
+      "title": "福岡県みやま市 PayPay還元",
+      "category": "決済",
+      "summary": "福岡県みやま市内の対象店舗でPayPayで支払うと還元される自治体キャンペーン",
+      "startAt": "2027-02-01",
+      "endAt": "2027-02-28",
+      "entryStartAt": null,
+      "entryEndAt": null,
+      "benefit": "対象店舗でPayPay支払いで最大20％還元",
+      "cap": "上限1回1,000P・期間3,000P（合計15,000円支払いで到達）",
+      "capScope": null,
+      "efficientSpend": "15,000円",
+      "conditions": [
+        "エントリー不要",
+        "みやま市内の対象店舗でPayPay支払い"
+      ],
+      "notes": [
+        "対象店舗の確認方法は後日公開予定のキャンペーンページで案内"
+      ],
+      "cautions": [
+        "早期終了の場合あり",
+        "クレジットカード併用分は対象外"
+      ],
+      "officialUrl": "https://paypay.ne.jp/notice/20261225/cp-jichitai/",
+      "sourceName": "PayPay",
+      "firstReportedAt": "2027-01-01T12:00:00+09:00",
+      "updatedAt": "2027-01-01T12:00:00+09:00",
+      "ovss": null,
+      "headline": "最大20％還元・期間上限3,000P",
+      "comment": "みやま市内で買い物する人向け",
+      "blogUrl": null,
+      "tags": [
+        "自治体"
+      ],
+      "audience": "対象者限定",
+      "entryRequired": false,
+      "couponRequired": false,
+      "certainties": [],
+      "effortMinutes": null,
+      "ratePercent": 20,
+      "rateModifier": "max",
+      "maxBenefitYen": 3000,
+      "image": {
+        "url": "images/miyama-paypay-20270201.webp",
+        "alt": "PayPay公式お知らせの画像",
+        "kind": "banner",
+        "sourceUrl": "https://paypay.ne.jp/notice/20261225/cp-jichitai/",
+        "capturedAt": "2027-01-01"
+      },
+      "affiliateUrl": null,
+      "audienceNote": "みやま市内の対象店舗で支払う人（市内在住問わず）",
+      "payoutTiming": "支払日の翌日から起算して30日後",
+      "pointExpiry": null,
+      "detailMode": null,
+      "isBenefitDetailCombo": false,
+      "relatedLinks": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
+      "statusOverride": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798772402077",
           "includeInTotal": true
         }
       ]
