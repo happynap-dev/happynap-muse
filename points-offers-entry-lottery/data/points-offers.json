@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T16:16:56+09:00",
+  "generatedAt": "2027-01-01T17:03:53+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -444,9 +444,12 @@
         "sourceUrl": "https://campaign.jp.mercari.com/pages/ex_mercard_1/index.html",
         "capturedAt": "2026-12-29"
       },
+      "additionalLinks": null,
+      "benefitLinks": null,
       "detailMode": "benefit-sets",
       "isBenefitDetailCombo": true,
       "relatedLinks": null,
+      "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
@@ -462,9 +465,6 @@
         ],
         "updatedAt": "2027-01-01T16:15:00+09:00"
       },
-      "additionalLinks": null,
-      "benefitLinks": null,
-      "statusOverride": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443923",
