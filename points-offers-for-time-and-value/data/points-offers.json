@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T01:08:20+09:00",
+  "generatedAt": "2027-01-02T05:00:12+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -122,18 +122,18 @@
         "sourceUrl": "https://shopping.yahoo.co.jp/notice/giftcardstore/applegiftcard/",
         "capturedAt": "2026-12-31"
       },
+      "additionalLinks": null,
+      "benefitLinks": null,
       "detailMode": null,
       "isBenefitDetailCombo": false,
       "relatedLinks": null,
+      "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": "2027年2月5日付与予定（キャンペーン分）",
       "pointExpiry": "付与翌日から最短30日以降の月末",
       "adminComment": null,
-      "additionalLinks": null,
-      "benefitLinks": null,
-      "statusOverride": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798717055410",
@@ -253,6 +253,8 @@
         "sourceUrl": "https://vdpro.jp/google_gifting02/",
         "capturedAt": "2026-12-30"
       },
+      "additionalLinks": null,
+      "benefitLinks": null,
       "detailMode": "benefit-sets",
       "isBenefitDetailCombo": true,
       "relatedLinks": null,
@@ -263,8 +265,6 @@
       "payoutTiming": null,
       "pointExpiry": null,
       "adminComment": null,
-      "additionalLinks": null,
-      "benefitLinks": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443919",
@@ -390,18 +390,18 @@
         "sourceUrl": "https://shopping.yahoo.co.jp/coupon/others/YjUwMmU2YTFlMzMwZmYzYjk2YzVlMzU0OTY5",
         "capturedAt": "2026-12-29"
       },
+      "additionalLinks": null,
+      "benefitLinks": null,
       "detailMode": null,
       "isBenefitDetailCombo": false,
       "relatedLinks": null,
+      "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
       "adminComment": null,
-      "additionalLinks": null,
-      "benefitLinks": null,
-      "statusOverride": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443922",
@@ -1486,6 +1486,75 @@
       "referencedBenefitIds": [
         {
           "id": "b-1798772800413",
+          "includeInTotal": true
+        }
+      ]
+    },
+    {
+      "id": "famima-card-subscription-20270101",
+      "type": "curated",
+      "title": "【ファミマカード】サブスク新規登録割引",
+      "category": "カード",
+      "summary": "対象サブスクの支払いをファミマカードに新規登録すると請求時に割引されるキャンペーン",
+      "startAt": "2027-01-01",
+      "endAt": "2027-02-28",
+      "entryStartAt": "2027-01-01",
+      "entryEndAt": "2027-01-31",
+      "benefit": "特典1：対象9サービスの新規登録＋200円以上支払いで1サービス200円割引\n特典2：特典1対象者が1月中に合計20,000円以上利用でさらに500円割引",
+      "cap": "合計最大1,500円割引（特典1上限1,000円＋特典2 500円）",
+      "capScope": "total",
+      "efficientSpend": "特典1は5サービス各200円以上、特典2は合計20,000円以上利用で上限到達",
+      "conditions": [
+        "エントリー必須（エントリーコード2298、登録・支払いとの順序不問）"
+      ],
+      "notes": [
+        "主催はポケットカード株式会社",
+        "エントリーするとメールマガジン受信に同意したことになる"
+      ],
+      "cautions": [
+        "割引適用時点で退会などにより会員資格を喪失している場合は対象外"
+      ],
+      "officialUrl": "https://fcard.pocketcard.co.jp/campaign/?id=548",
+      "sourceName": "ポケットカード（ファミマカード）",
+      "firstReportedAt": "2027-01-02T05:00:00+09:00",
+      "updatedAt": "2027-01-02T05:00:00+09:00",
+      "ovss": null,
+      "headline": "1サービス200円割引・合計最大1,500円割引",
+      "comment": "サブスクの支払い先を移したい人向け",
+      "blogUrl": null,
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [],
+      "effortMinutes": null,
+      "ratePercent": null,
+      "rateModifier": null,
+      "maxBenefitYen": 1500,
+      "image": {
+        "url": "images/famima-card-subscription-20270101.webp",
+        "alt": "ファミマカード サブスク新規登録割引キャンペーンの公式バナー",
+        "kind": "banner",
+        "sourceUrl": "https://fcard.pocketcard.co.jp/campaign/?id=548",
+        "capturedAt": "2027-01-02"
+      },
+      "affiliateUrl": null,
+      "isBenefitDetailCombo": true,
+      "audienceNote": "ファミマカード保有者（ファミマＴカード券面も対象）",
+      "payoutTiming": "2027年4月1日支払期日分の明細から割引",
+      "pointExpiry": null,
+      "detailMode": null,
+      "relatedLinks": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "adminComment": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798833612712",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798833612713",
           "includeInTotal": true
         }
       ]
