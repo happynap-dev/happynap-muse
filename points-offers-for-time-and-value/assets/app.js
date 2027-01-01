@@ -552,18 +552,38 @@ function capBlock(cap, efficientSpend, isTotal, totalNumbers, benefitCount) {
   const dl = el("dl", "cap-rows");
   if (cap) {
     dl.appendChild(el("dt", null, "特典"));
-    const dd = el("dd", null, cap);
+    const dd = el("dd");
     const numbers = (Array.isArray(totalNumbers) ? totalNumbers : [])
       .filter((n) => Number.isInteger(n) && n >= 1 && n <= benefitCount);
-    if (isTotal && numbers.length > 0 && numbers.length < benefitCount) {
-      const wrap = el("span", "total-benefit-numbers");
-      wrap.appendChild(document.createTextNode("（"));
-      wrap.appendChild(el("span", "visually-hidden", "合計に含む特典："));
-      for (const n of numbers) {
-        wrap.appendChild(el("span", "benefit-number", String(n)));
+    // 合計の内訳が「（A＋B）」形式で、要素数が合計に含む特典の数と
+    // 一致する場合は、各要素の頭に特典番号バッジを付けて
+    // 「（1⃣A＋2⃣B）」と出す（2027-01-01ユーザー決定）。
+    // 末尾に番号だけを並べる旧表示より、どの特典の分かが読み取れる
+    const breakdown = isTotal && numbers.length > 0 &&
+      numbers.length < benefitCount
+      ? cap.match(/^(.*)（([^（）]*＋[^（）]*)）\s*$/)
+      : null;
+    const parts = breakdown ? breakdown[2].split("＋") : null;
+    if (parts && parts.length === numbers.length) {
+      dd.appendChild(document.createTextNode(breakdown[1] + "（"));
+      parts.forEach((part, i) => {
+        if (i > 0) dd.appendChild(document.createTextNode("＋"));
+        dd.appendChild(el("span", "benefit-number", String(numbers[i])));
+        dd.appendChild(document.createTextNode(part));
+      });
+      dd.appendChild(document.createTextNode("）"));
+    } else {
+      dd.appendChild(document.createTextNode(cap));
+      if (isTotal && numbers.length > 0 && numbers.length < benefitCount) {
+        const wrap = el("span", "total-benefit-numbers");
+        wrap.appendChild(document.createTextNode("（"));
+        wrap.appendChild(el("span", "visually-hidden", "合計に含む特典："));
+        for (const n of numbers) {
+          wrap.appendChild(el("span", "benefit-number", String(n)));
+        }
+        wrap.appendChild(document.createTextNode("）"));
+        dd.appendChild(wrap);
       }
-      wrap.appendChild(document.createTextNode("）"));
-      dd.appendChild(wrap);
     }
     dl.appendChild(dd);
   }
