@@ -254,6 +254,17 @@ html.modal-open{overflow:hidden}
   .category-tile{padding:6px 0;gap:2px}
   .category-tile-emoji,.category-tile-count{font-size:.72rem}
   .category-tile-label{font-size:.68rem;letter-spacing:-.02em}
+  /* スマホ幅はスペース活用のためカードをブラウザ幅いっぱいにし、
+     左右の枠線・角丸・影を外す。案件の区切りは上下の水平線だけ
+     で示す（2027-01-01ユーザー指示）。PC・タブレット幅は従来どおり。
+     bodyの左右padding 16pxをグリッドの負マージンで打ち消し、
+     カード内の本文余白16pxは残す。バナーは画面端まで広がる。
+     1列固定にしないと560px以上で2列になってしまう */
+  .card-grid{grid-template-columns:1fr;gap:0;margin:0 -16px}
+  .card{border-left:none;border-right:none;border-top:1px solid #d8cfcc;border-bottom:1px solid #d8cfcc;border-radius:0;box-shadow:none;padding:0 16px 20px}
+  .card+.card{border-top:none}
+  .banner-category-label,.banner-benefit-count-label{border-left:none}
+  .card:target{outline-offset:-3px}
 }
 .benefit-list .benefit-set-sub{display:block}
 
