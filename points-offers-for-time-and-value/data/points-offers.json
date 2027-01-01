@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T16:04:22+09:00",
+  "generatedAt": "2027-01-01T16:16:56+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -60,6 +60,7 @@
       "audienceNote": null,
       "payoutTiming": "2027年2月15日頃",
       "pointExpiry": "2027年3月31日23:59まで",
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443916",
@@ -129,6 +130,7 @@
       "audienceNote": null,
       "payoutTiming": "2027年2月5日付与予定（キャンペーン分）",
       "pointExpiry": "付与翌日から最短30日以降の月末",
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798717055410",
@@ -185,6 +187,7 @@
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443917",
@@ -256,6 +259,7 @@
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443919",
@@ -325,6 +329,7 @@
       "audienceNote": null,
       "payoutTiming": "2027年3月15日頃進呈",
       "pointExpiry": "期間限定ポイント（180日間）",
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443921",
@@ -388,6 +393,7 @@
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443922",
@@ -446,6 +452,19 @@
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
+      "adminComment": {
+        "text": "【サンプルコメント】管理者コメント欄の表示サンプルです。\n初期表示では枕キャラの右隣の吹き出しに2行まで表示され、画像はサムネイルになります。\n「もっと見る」を押すと、吹き出しが枕キャラの下へ移動して、全文と画像が大きく表示されます。\n実際のコメントに差し替えるか、削除してください。",
+        "images": [
+          {
+            "url": "images/admin-comment-mercari-card-20261208-1.webp",
+            "alt": "画像サムネイル表示のサンプル（メルカリ公式バナー）"
+          }
+        ],
+        "updatedAt": "2027-01-01T16:15:00+09:00"
+      },
+      "additionalLinks": null,
+      "benefitLinks": null,
+      "statusOverride": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443923",
@@ -515,6 +534,7 @@
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443928",
@@ -578,6 +598,7 @@
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443930",
@@ -653,6 +674,7 @@
       "audienceNote": null,
       "payoutTiming": "公式に明記なし",
       "pointExpiry": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798772402075",
@@ -726,6 +748,7 @@
       "audienceNote": "ファミペイ翌月払い登録者（新規登録者は上限が大きい）",
       "payoutTiming": "2027年2月末日頃に期間限定ファミマポイントで進呈",
       "pointExpiry": "2027年4月30日",
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798772402076",
@@ -792,6 +815,7 @@
       "audienceNote": null,
       "payoutTiming": "ボーナスマイルは商品発送から約2週間後を目途に積算",
       "pointExpiry": "ボーナスマイルは積算月から36か月後の月末まで",
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798747267758",
@@ -847,6 +871,7 @@
       "audienceNote": null,
       "payoutTiming": "公式ストーリーに明記なし",
       "pointExpiry": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443931",
@@ -905,6 +930,7 @@
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443932",
@@ -962,6 +988,7 @@
       "audienceNote": null,
       "payoutTiming": "キャンペーン分は2027年3月末頃",
       "pointExpiry": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443934",
@@ -1021,6 +1048,7 @@
       "audienceNote": "秋田市内の対象店舗で支払う人（市内在住問わず）",
       "payoutTiming": null,
       "pointExpiry": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443935",
@@ -1089,6 +1117,7 @@
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443936",
@@ -1143,6 +1172,7 @@
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443937",
@@ -1211,6 +1241,7 @@
       "audienceNote": null,
       "payoutTiming": "2027年4月30日頃進呈予定",
       "pointExpiry": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443939",
@@ -1282,6 +1313,7 @@
       "audienceNote": null,
       "payoutTiming": "2027年4月末までに決済口座へ入金",
       "pointExpiry": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443941",
@@ -1346,6 +1378,9 @@
         "capturedAt": "2027-01-01"
       },
       "affiliateUrl": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
+      "detailMode": null,
       "isBenefitDetailCombo": true,
       "relatedLinks": [
         {
@@ -1353,15 +1388,13 @@
           "url": "https://fcard.pocketcard.co.jp/campaign/"
         }
       ],
+      "statusOverride": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
       "audienceNote": "本メールが届いた会員限定（表示された方限定）",
       "payoutTiming": "2027年4月末頃",
       "pointExpiry": "進呈日の5か月後の末日",
-      "detailMode": null,
-      "referralCode": null,
-      "referralCodeLabel": null,
-      "additionalLinks": null,
-      "benefitLinks": null,
-      "statusOverride": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798772445313",
@@ -1444,6 +1477,7 @@
       "audienceNote": "ファミマカード保有者（ファミマＴカード券面も対象）",
       "payoutTiming": "2027年4月末頃",
       "pointExpiry": "進呈日の5か月後の末日",
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798772800413",
@@ -1514,6 +1548,7 @@
       "audienceNote": "みやま市内の対象店舗で支払う人（市内在住問わず）",
       "payoutTiming": "支払日の翌日から起算して30日後",
       "pointExpiry": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798772402077",
@@ -1594,6 +1629,7 @@
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443942",
@@ -1692,6 +1728,7 @@
       "audienceNote": null,
       "payoutTiming": "翌月下旬（期間・用途限定ポイント）",
       "pointExpiry": "還元後〜翌月末",
+      "adminComment": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443950",

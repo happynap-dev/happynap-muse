@@ -103,6 +103,7 @@ const selectedTypes = new Set();
 // 詳細の開閉はカードごとに独立させる。絞り込み・並び替えで再描画しても
 // 開いていた詳細が閉じないよう、開いている案件IDを保持する
 const openDetailIds = new Set();
+const openAdminCommentIds = new Set();
 
 // 詳細表示: スマホ幅（600px以下、カテゴリタイルの境界と同じ）は
 // 折りたたみを開く従来表示、幅がある環境（PC・タブレット、
@@ -725,6 +726,78 @@ function benefitUrlButton(entry) {
   return smallLinkButton(shortLabel, entry.url, fullLabel + "（別タブで開く）");
 }
 
+
+// 管理者コメント（2027-01-01ユーザー指示）。コメントが無い案件は
+// 非表示。初期表示は枕キャラの右隣の吹き出しに本文2行まで＋
+// 画像サムネイル、「もっと見る」で吹き出しが枕キャラの下へ移動
+// して全文＋画像を表示する。本文はプレーンテキスト（改行保持）。
+function renderAdminComment(item) {
+  const comment = item.adminComment;
+  if (!comment || typeof comment !== "object") return null;
+  const text = typeof comment.text === "string" ? comment.text.trim() : "";
+  const images = Array.isArray(comment.images)
+    ? comment.images.filter((image) => image &&
+        typeof image.url === "string" &&
+        /^images\/admin-comment-[a-z0-9][a-z0-9-]*\.webp$/.test(image.url))
+    : [];
+  if (!text && images.length === 0) return null;
+
+  const section = el("section", "admin-comment");
+  section.setAttribute("aria-label", "管理者コメント");
+  const avatar = el("img", "admin-comment-avatar");
+  avatar.src = "images/admin-character.webp";
+  avatar.alt = "管理者の枕キャラ";
+  avatar.loading = "lazy";
+  section.appendChild(avatar);
+
+  const bubble = el("div", "admin-comment-bubble");
+  bubble.id = "admin-comment-" + item.id;
+  bubble.appendChild(el("p", "admin-comment-label", "管理者コメント"));
+  if (text) bubble.appendChild(el("p", "admin-comment-text", text));
+  if (images.length > 0) {
+    const imageWrap = el("div", "admin-comment-images");
+    for (const image of images) {
+      const link = el("a", "admin-comment-image-link");
+      link.href = image.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      const img = el("img", "admin-comment-image");
+      img.src = image.url;
+      img.alt = typeof image.alt === "string" ? image.alt : "";
+      img.loading = "lazy";
+      link.appendChild(img);
+      imageWrap.appendChild(link);
+    }
+    bubble.appendChild(imageWrap);
+  }
+
+  // 2行に収まる短文だけなら開閉ボタンは出さない。画像がある場合と
+  // 長文・複数行の場合は「もっと見る」で全文表示に切り替える
+  const expandable = images.length > 0 || text.split("\n").length > 2 ||
+    text.length > 64;
+  if (expandable) {
+    const toggle = el("button", "admin-comment-toggle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-controls", bubble.id);
+    const applyState = (expanded) => {
+      section.classList.toggle("is-expanded", expanded);
+      toggle.textContent = expanded ? "閉じる" : "もっと見る";
+      toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+      if (expanded) openAdminCommentIds.add(item.id);
+      else openAdminCommentIds.delete(item.id);
+    };
+    toggle.addEventListener("click", () => {
+      applyState(!section.classList.contains("is-expanded"));
+    });
+    bubble.appendChild(toggle);
+    applyState(openAdminCommentIds.has(item.id));
+  } else {
+    section.classList.add("is-expanded");
+  }
+  section.appendChild(bubble);
+  return section;
+}
+
 function renderCard(item, today) {
   const status = statusOf(item, today);
   const endedLike = isEndedLike(item, today);
@@ -1256,6 +1329,10 @@ function renderCard(item, today) {
   details.appendChild(closeBtn);
   card.appendChild(details);
 
+  // 管理者コメントは詳細欄の下、キャンペーンページリンクの上
+  const adminComment = renderAdminComment(item);
+  if (adminComment) card.appendChild(adminComment);
+
   const links = el("p", "card-links");
   if (!isHttps(item.officialUrl) && !isHttps(item.affiliateUrl)) {
     // 案件としてのURLが無い束ね案件（各特典が自分のURLを持つ）は
@@ -1503,6 +1580,8 @@ function matchesFilters(item, filters, today) {
     const haystack = [
       item.title, item.category, item.summary, item.benefit, item.sourceName,
       item.headline, item.comment, item.audienceNote, item.payoutTiming, item.pointExpiry,
+      item.adminComment && typeof item.adminComment.text === "string"
+        ? item.adminComment.text : "",
       item.referralCode || "",
       Array.isArray(item.benefits)
         ? item.benefits.map((entry) =>

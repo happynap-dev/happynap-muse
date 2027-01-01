@@ -166,6 +166,29 @@ details ul,.detail-modal-body ul{margin:.4em 0;padding-left:1.4em;font-size:.95r
 /* 条件・注意は1項目が折り返すことが多いため、項目間に間隔を空けて
    折り返し行と次の項目の切れ目を分ける */
 details li+li,.detail-modal-body li+li{margin-top:.3em}
+
+/* 管理者コメント（2027-01-01ユーザー指示）: 初期表示は枕キャラの
+   右隣に吹き出し（本文2行まで＋画像サムネイル）、展開すると
+   吹き出しが枕キャラの下へ移動して全文＋画像を表示する */
+.admin-comment{display:flex;align-items:flex-start;gap:10px;margin:.8em 0 0;text-align:left}
+.admin-comment-avatar{width:64px;height:64px;object-fit:contain;flex:none}
+.admin-comment-bubble{position:relative;flex:1;min-width:0;background:#fff8ec;border:1px solid #e4cfae;border-radius:12px;padding:8px 12px}
+.admin-comment-bubble::before{content:"";position:absolute;left:-7px;top:24px;width:12px;height:12px;background:#fff8ec;border-left:1px solid #e4cfae;border-bottom:1px solid #e4cfae;transform:rotate(45deg)}
+.admin-comment-label{margin:0 0 .2em;font-size:.78rem;font-weight:800;color:#8a6a3b}
+.admin-comment-text{margin:0;font-size:.92rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.admin-comment-images{display:flex;flex-wrap:wrap;gap:6px;margin-top:.45em}
+.admin-comment-image-link{display:block;line-height:0}
+.admin-comment-image{width:56px;height:56px;object-fit:cover;border:1px solid var(--border);border-radius:8px;background:#fff}
+.admin-comment-toggle{font:inherit;font-size:.85rem;font-weight:700;color:var(--link);background:none;border:none;padding:.35em 0 0;cursor:pointer}
+.admin-comment-toggle:hover{text-decoration:underline}
+.admin-comment.is-expanded{flex-direction:column;gap:6px}
+.admin-comment.is-expanded .admin-comment-avatar{width:72px;height:72px}
+.admin-comment.is-expanded .admin-comment-bubble{width:100%;box-sizing:border-box}
+.admin-comment.is-expanded .admin-comment-bubble::before{left:28px;top:-7px;transform:rotate(135deg)}
+.admin-comment.is-expanded .admin-comment-text{display:block;overflow:visible}
+.admin-comment.is-expanded .admin-comment-images{flex-direction:column;gap:8px}
+.admin-comment.is-expanded .admin-comment-image{width:100%;height:auto;max-height:420px;object-fit:contain}
+
 .card-links{margin:auto 0 0;padding-top:.8em;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
 .cta-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;text-decoration:none;border-radius:999px;padding:.7em 1.4em;min-height:48px;box-sizing:border-box;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .cta-button:hover{filter:brightness(1.07)}
