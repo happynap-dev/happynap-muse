@@ -697,18 +697,72 @@ function appendBenefitText(parent, line) {
   });
 }
 
-// headline のマーカーは数字部分（金額・還元率等の数値＋単位）に
-// だけ付ける（2026-12-30 23:37ユーザー決定）。全文に付けると
-// 目立たせたい数字が際立たないため。「最大」「上限」等の言葉や
-// 「OFF」は数字ではないので付けない
+// headline のマーカーは特典分の数字部分（特典額・還元率・マイル等の
+// 数値＋単位）にだけ付ける（2026-12-30 23:37ユーザー決定、特典分だけ
+// に絞るのは2027-01-01ユーザー決定）。全文に付けると目立たせたい数字
+// が際立たないため。「最大」「上限」等の言葉や「OFF」は数字ではない
+// ので付けない。利用金額（「100円利用」「45,000円以上で」等）や回数
+// （「×10回分は」等）、決済数（「5決済で」等）のような条件側の数値
+// にも付けない。前後の文脈で判定するので、headlineを書くときは条件
+// 数値に「利用」「購入」「以上で」等の条件らしい続きを付けること
+// （連携手順・設計書1.7節）。「6マイル/100円」のような率の分母は
+// 率の表記の一部として付ける
 const HEADLINE_NUMBER_RE = /[0-9０-９][0-9０-９,，]*(?:[.．][0-9０-９]+)?(?:円分相当|円分|円相当|円|ポイント分|ポイント|マイル|％|%|P|倍|決済|個|名|人|回|件|枚|泊|日|か月|ヶ月|ヵ月|年|万|億)?(?:以上|以下|まで)?/g;
+const HEADLINE_CONDITION_ACTION_RE =
+  /^(?:利用|購入|決済|支払い|支払|チャージ|入金|出金|来店|参加|申込み|申込|登録|注文|予約|買い物|お買い物)/;
+function isHeadlineConditionNumber(text, match) {
+  const value = match[0];
+  const before = text.slice(Math.max(0, match.index - 8), match.index);
+  const after = text.slice(match.index + value.length,
+                           match.index + value.length + 12);
+  const unitMatch = value.match(
+    /(円分相当|円分|円相当|円|ポイント分|ポイント|マイル|％|%|P|倍|決済|個|名|人|回|件|枚|泊|日|か月|ヶ月|ヵ月|年|万|億)(?:以上|以下|まで)?$/);
+  const unit = unitMatch ? unitMatch[1] : "";
+  // 特典らしい続き（「10回分無料」「100P以上確定」等）は特典分
+  if (/^分(?:無料|プレゼント|相当|還元)/.test(after)) return false;
+  if (/^(?:還元|確定|無料|プレゼント|相当|OFF)/.test(after)) return false;
+  // 「100円利用」「25,000円利用で」「3件購入で」「1,000P利用で」等
+  if (HEADLINE_CONDITION_ACTION_RE.test(after)) return true;
+  // 「45,000円以上で」「5,000円以上の利用」「5,000円以下で」等
+  // （「100P以上確定」のような特典分は上で除外済み）
+  if (/(?:以上|以下)$/.test(value) &&
+      /^(?:で|の|利用|購入|決済|支払|チャージ|買い物|お買い物|注文)/.test(after)) {
+    return true;
+  }
+  // 「×10回分は」「10回分で」「10回まで還元」等の回数条件
+  if (unit === "回" &&
+      (/^分(?:は|で|の)/.test(after) || /まで$/.test(value))) return true;
+  // 「5決済で」「3件で」等の条件数
+  if ((unit === "決済" || unit === "回" || unit === "件") &&
+      after.startsWith("で")) return true;
+  // 「10,000円で」「100円につき」「100円ごとに」は利用側の金額
+  // （「6マイル/100円」の分母は率の表記として付ける）
+  if (unit === "円" && /^(?:で|につき|ごとに)/.test(after)) return true;
+  // 「利用金額5,000円」のような金額ラベル直後
+  if (/(?:利用金額|購入額|決済額|チャージ額|支払額|利用額)$/.test(before)) {
+    return true;
+  }
+  // 「上限10回」「最大10回」のような回数上限
+  if ((unit === "回" || unit === "決済" || unit === "件") &&
+      /(?:上限|最大)$/.test(before)) return true;
+  // 「先着100名」「抽選で100名」のような当選・対象人数
+  if ((unit === "名" || unit === "人") &&
+      /(?:先着|抽選で|合計)$/.test(before)) return true;
+  // 「30日以内に利用」のような期限条件
+  if (/^以内/.test(after)) return true;
+  return false;
+}
 function appendHeadline(parent, text) {
   let last = 0;
   for (const match of text.matchAll(HEADLINE_NUMBER_RE)) {
     if (match.index > last) {
       parent.appendChild(document.createTextNode(text.slice(last, match.index)));
     }
-    parent.appendChild(el("mark", null, match[0]));
+    if (isHeadlineConditionNumber(text, match)) {
+      parent.appendChild(document.createTextNode(match[0]));
+    } else {
+      parent.appendChild(el("mark", null, match[0]));
+    }
     last = match.index + match[0].length;
   }
   if (last < text.length) {
