@@ -857,6 +857,20 @@ function renderCard(item, today) {
   const endedLike = isEndedLike(item, today);
   const card = el("article", endedLike ? "card ended" : "card");
   card.id = item.id;
+  // headline＋タイトル帯はバナーの上に置く（2027-01-01ユーザー決定。
+  // サンプルで検討し本番反映）。特典の数字と案件名を読んでから
+  // バナーを見る流れにする。バナーが無い案件は headline＋タイトルを
+  // バナーエリア（濃茶地）に表示するため、カード内では出さない
+  if (hasBannerImage(item)) {
+    const heading = el("div", "card-heading");
+    if (item.headline) {
+      const headline = el("p", "headline");
+      appendHeadline(headline, item.headline);
+      heading.appendChild(headline);
+    }
+    heading.appendChild(el("h3", null, item.title));
+    card.appendChild(heading);
+  }
   card.appendChild(renderBanner(item));
 
   const badges = el("p", "badges");
@@ -893,23 +907,6 @@ function renderCard(item, today) {
     badges.appendChild(badge("お得指数 " + item.ovss.score));
   }
   if (badges.childNodes.length > 0) card.appendChild(badges);
-
-  // headline（数値強調）をタイトルより上に置く（2026-12-30ユーザー決定。
-  // 特典の大きさが先に目に入る順序にする）。マーカーは数字部分だけ。
-  // バナーが無い案件は headline＋タイトルをバナーエリアに表示する
-  // ため、カード内では非表示にして重複させない（2026-12-31決定）
-  if (hasBannerImage(item)) {
-    // headline＋タイトルは濃茶背景・白文字の帯（.card-heading）に
-    // まとめる（2027-01-01ユーザー指示）
-    const heading = el("div", "card-heading");
-    if (item.headline) {
-      const headline = el("p", "headline");
-      appendHeadline(headline, item.headline);
-      heading.appendChild(headline);
-    }
-    heading.appendChild(el("h3", null, item.title));
-    card.appendChild(heading);
-  }
 
   // 属性タイル: アイコン＋値。意味はホバー（title）とタップ／クリックで表示
   const audience = item.audience || null;
@@ -1005,7 +1002,12 @@ function renderCard(item, today) {
   // 属性タイル（パネル）の下、「詳細」より上に出す（相談6、2026-12-30
   // ユーザー決定。位置は同日「パネルの下がいいな」で変更）。
   // 順序は headline→タイトル→属性タイル→一言コメント→詳細
-  if (item.comment) card.appendChild(el("p", "comment", item.comment));
+  if (item.comment) {
+    // 一言コメント冒頭に💡（2027-01-01ユーザー指示。二重付け防止）
+    const commentText = item.comment.startsWith("💡")
+      ? item.comment : "💡" + item.comment;
+    card.appendChild(el("p", "comment", commentText));
+  }
 
   const rows = [
     ["📅期間", fmtDateRange(item.startAt, item.endAt)],
