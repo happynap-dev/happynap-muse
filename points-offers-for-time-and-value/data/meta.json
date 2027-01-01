@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T12:00:29+09:00",
+  "generatedAt": "2027-01-01T12:00:53+09:00",
   "source": "厳選キャンペーン速報",
   "counts": {
-    "campaigns": 23,
-    "benefits": 40
+    "campaigns": 24,
+    "benefits": 43
   },
   "files": [
     "points-offers.json",

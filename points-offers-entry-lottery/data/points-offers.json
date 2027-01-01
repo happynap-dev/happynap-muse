@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T12:00:29+09:00",
+  "generatedAt": "2027-01-01T12:00:53+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -637,22 +637,22 @@
         "capturedAt": "2027-01-01"
       },
       "affiliateUrl": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
+      "detailMode": null,
+      "isBenefitDetailCombo": false,
       "relatedLinks": [
         {
           "label": "auコマース＆ライフ（PR TIMES）",
           "url": "https://prtimes.jp/main/html/rd/p/000000442.000035663.html"
         }
       ],
+      "statusOverride": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
       "audienceNote": null,
       "payoutTiming": "公式に明記なし",
       "pointExpiry": null,
-      "detailMode": null,
-      "isBenefitDetailCombo": false,
-      "referralCode": null,
-      "referralCodeLabel": null,
-      "additionalLinks": null,
-      "benefitLinks": null,
-      "statusOverride": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798772402075",
@@ -715,17 +715,17 @@
         "capturedAt": "2027-01-01"
       },
       "affiliateUrl": null,
-      "audienceNote": "ファミペイ翌月払い登録者（新規登録者は上限が大きい）",
-      "payoutTiming": "2027年2月末日頃に期間限定ファミマポイントで進呈",
-      "pointExpiry": "2027年4月30日",
+      "additionalLinks": null,
+      "benefitLinks": null,
       "detailMode": null,
       "isBenefitDetailCombo": false,
       "relatedLinks": null,
+      "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "additionalLinks": null,
-      "benefitLinks": null,
-      "statusOverride": null,
+      "audienceNote": "ファミペイ翌月払い登録者（新規登録者は上限が大きい）",
+      "payoutTiming": "2027年2月末日頃に期間限定ファミマポイントで進呈",
+      "pointExpiry": "2027年4月30日",
       "referencedBenefitIds": [
         {
           "id": "b-1798772402076",
@@ -1290,6 +1290,93 @@
       ]
     },
     {
+      "id": "famima-card-applepay-20270101",
+      "type": "curated",
+      "title": "【ファミマカード】Apple Pay利用特典",
+      "category": "カード",
+      "summary": "メールが届いた会員限定で、ファミリーマート以外でのファミマカードのApple Pay決済に対してファミマポイントが進呈されるキャンペーン",
+      "startAt": "2027-01-01",
+      "endAt": "2027-02-15",
+      "entryStartAt": "2027-01-01",
+      "entryEndAt": "2027-02-15",
+      "benefit": "100円以上の利用1回につき100円相当（上限10回・最大1,000円相当）\n期間中の利用合計1万円以上2万円未満で500円相当、2万円以上で1,000円相当\n同時開催で5％相当還元もあり（上限1,000円相当・別エントリー）",
+      "cap": "合計最大2,000円相当（利用回数分1,000円相当＋利用合計金額分1,000円相当）",
+      "capScope": "total",
+      "efficientSpend": "利用回数分は100円利用×10回で上限到達。合計最大は利用合計2万円で到達",
+      "conditions": [
+        "エントリー必須（エントリーと利用の順序不問）",
+        "本メールが届いた会員が対象",
+        "ファミリーマート以外でファミマカードのApple Pay決済",
+        "ファミペイ連携が必要（2027年2月15日時点で連携確認できること）"
+      ],
+      "notes": [
+        "主催はポケットカード株式会社",
+        "同時開催の5％還元は公式キャンペーン一覧にも掲載（要エントリー）",
+        "還元は期間限定ファミマポイント"
+      ],
+      "cautions": [
+        "ファミリーマート店内・ファミペイチャージの利用分は対象外",
+        "利用データの到着日により対象外となる場合がある",
+        "ポイント進呈時点で有効なファミマカードを保有し、ファミペイ連携を継続している必要がある",
+        "対象者限定のため、メールが届いていない人は参加できない"
+      ],
+      "officialUrl": "https://fcard.pocketcard.co.jp/campaign/",
+      "sourceName": "ポケットカード（ファミマカード）",
+      "firstReportedAt": "2027-01-01T11:59:00+09:00",
+      "updatedAt": "2027-01-01T11:59:00+09:00",
+      "ovss": null,
+      "headline": "最大2,000円相当・100円利用×10回分は最大100％還元",
+      "comment": "メールが届いたファミマカード会員向け",
+      "blogUrl": null,
+      "tags": [],
+      "audience": "対象者限定",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [],
+      "effortMinutes": null,
+      "ratePercent": 100,
+      "rateModifier": "max",
+      "maxBenefitYen": 1000,
+      "image": {
+        "url": "images/famima-card-applepay-20270101.webp",
+        "alt": "ファミマカード Apple Payキャンペーンの案内画像（表示された方限定・最大2,000円相当）",
+        "kind": "banner",
+        "sourceUrl": "https://fcard.pocketcard.co.jp/campaign/",
+        "capturedAt": "2027-01-01"
+      },
+      "affiliateUrl": null,
+      "isBenefitDetailCombo": true,
+      "relatedLinks": [
+        {
+          "label": "ファミマカード公式キャンペーン一覧（同時開催5％還元を掲載）",
+          "url": "https://fcard.pocketcard.co.jp/campaign/"
+        }
+      ],
+      "audienceNote": "本メールが届いた会員限定（表示された方限定）",
+      "payoutTiming": "2027年4月末頃",
+      "pointExpiry": "進呈日の5か月後の末日",
+      "detailMode": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
+      "statusOverride": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798772445313",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798772445314",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798772445315",
+          "includeInTotal": false
+        }
+      ]
+    },
+    {
       "id": "miyama-paypay-20270201",
       "type": "curated",
       "title": "福岡県みやま市 PayPay還元",
@@ -1341,17 +1428,17 @@
         "capturedAt": "2027-01-01"
       },
       "affiliateUrl": null,
-      "audienceNote": "みやま市内の対象店舗で支払う人（市内在住問わず）",
-      "payoutTiming": "支払日の翌日から起算して30日後",
-      "pointExpiry": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
       "detailMode": null,
       "isBenefitDetailCombo": false,
       "relatedLinks": null,
+      "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
-      "additionalLinks": null,
-      "benefitLinks": null,
-      "statusOverride": null,
+      "audienceNote": "みやま市内の対象店舗で支払う人（市内在住問わず）",
+      "payoutTiming": "支払日の翌日から起算して30日後",
+      "pointExpiry": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798772402077",
