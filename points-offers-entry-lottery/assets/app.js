@@ -97,7 +97,15 @@ let allItems = [];
 // isBenefitDetailCombo フラグ。自治体・ふるさと納税はカテゴリ／
 // タイル廃止の受け皿として追加した
 const TAGS = ["チャージ系", "紹介", "ポイントサイト経由", "現金還元",
-  "自治体", "ふるさと納税"];
+  "自治体", "ふるさと納税", "管理者コメントあり"];
+// 「管理者コメントあり」はデータの tags には保存せず、管理者コメントの
+// 有無から表示・絞り込み・検索用に自動で付ける（2027-01-02ユーザー指示）
+function itemTags(item) {
+  const tags = (Array.isArray(item.tags) ? item.tags : [])
+    .filter((tag) => TAGS.includes(tag) && tag !== "管理者コメントあり");
+  if (hasAdminComment(item)) tags.push("管理者コメントあり");
+  return tags;
+}
 const selectedTags = new Set();
 const selectedTypes = new Set();
 // 詳細の開閉はカードごとに独立させる。絞り込み・並び替えで再描画しても
@@ -1507,8 +1515,7 @@ function renderCard(item, today) {
   // 対象者・エントリー・クーポン・抽選・先着は属性タイルで出ているため
   // 詳細では繰り返さず、タグだけ出す。タグはボタンにして
   // 詳細検索のタグ絞り込みと連動させる（押すとそのタグで絞り込む）
-  const detailTags = (Array.isArray(item.tags) ? item.tags : [])
-    .filter((tag) => TAGS.includes(tag));
+  const detailTags = itemTags(item);
   if (detailTags.length > 0) {
     const tags = el("p", "tags");
     for (const tag of detailTags) {
@@ -1785,7 +1792,7 @@ function matchesFilters(item, filters, today) {
     return false;
   }
   for (const tag of selectedTags) {
-    if (!Array.isArray(item.tags) || !item.tags.includes(tag)) return false;
+    if (!itemTags(item).includes(tag)) return false;
   }
   if (filters.audience && item.audience !== filters.audience) return false;
   if (filters.entry === "エントリー必須" && !item.entryRequired) return false;
@@ -1816,7 +1823,7 @@ function matchesFilters(item, filters, today) {
             [entry.label, entry.benefit, entry.referralCode,
              entry.audienceNote, entry.payoutTiming, entry.pointExpiry,
              entry.pointType, entry.note].join(" ")).join(" ") : "",
-      Array.isArray(item.tags) ? item.tags.join(" ") : "",
+      itemTags(item).join(" "),
       item.audience || "",
       Array.isArray(item.certainties) ? item.certainties.join(" ") : ""
     ].join(" ").toLowerCase();
