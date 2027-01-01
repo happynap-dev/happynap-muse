@@ -899,8 +899,8 @@ function renderCard(item, today) {
   // バナーが無い案件は headline＋タイトルをバナーエリアに表示する
   // ため、カード内では非表示にして重複させない（2026-12-31決定）
   if (hasBannerImage(item)) {
-    // headline＋タイトルは薄い背景色の帯（.card-heading）にまとめる
-    // （2027-01-01ユーザー指示）
+    // headline＋タイトルは濃茶背景・白文字の帯（.card-heading）に
+    // まとめる（2027-01-01ユーザー指示）
     const heading = el("div", "card-heading");
     if (item.headline) {
       const headline = el("p", "headline");
