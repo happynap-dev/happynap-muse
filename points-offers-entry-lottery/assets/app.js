@@ -838,8 +838,12 @@ function renderCard(item, today) {
         // ラベルは1枚だけ開く（複数開くと互いやheadlineに重なる）
         const wasOpen = tile.classList.contains("show-label");
         for (const other of grid.children) other.classList.remove("show-label");
-        if (!wasOpen) tile.classList.add("show-label");
+        if (!wasOpen) {
+          tile.classList.add("show-label");
+          clampPopoverX(tile.querySelector(".attr-label"), "translateX(-50%)");
+        }
       });
+      attachTipClamp(tile, ".attr-label");
       grid.appendChild(tile);
     }
     card.appendChild(grid);
@@ -1388,6 +1392,9 @@ function renderCard(item, today) {
     });
     shareRow.appendChild(nativeBtn);
   }
+  for (const btn of shareRow.querySelectorAll(".share-btn")) {
+    attachTipClamp(btn, ".share-tip");
+  }
   card.appendChild(shareRow);
   return card;
 }
@@ -1584,6 +1591,35 @@ function buildTagChips() {
     TAGS.map((tag) => ({ id: tag, label: tag })), selectedTags);
 }
 
+// ツールチップ／ポップアップが画面左右からはみ出さないよう寄せる
+// （2027-01-01ユーザー指摘: スマホで「選ぶ基準の目安」の
+// ポップオーバーが左端で切れていた）。表示した直後に実測し、
+// 画面端から8px以内に収まる分だけ横へずらす。PCで収まっている
+// 場合はずらさないので見た目は変わらない
+function popoverShiftX(left, right, viewportWidth, margin) {
+  const m = margin == null ? 8 : margin;
+  if (left < m) return m - left;
+  if (right > viewportWidth - m) return (viewportWidth - m) - right;
+  return 0;
+}
+function clampPopoverX(element, baseTransform) {
+  if (!element) return;
+  element.style.transform = baseTransform || "";
+  const rect = element.getBoundingClientRect();
+  const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+  const shift = popoverShiftX(rect.left, rect.right, viewportWidth, 8);
+  if (shift) {
+    element.style.transform =
+      (baseTransform ? baseTransform + " " : "") + "translateX(" + shift + "px)";
+  }
+}
+// 属性タイル・シェアボタンのラベル（中央寄せ表示）用
+function attachTipClamp(button, tipSelector) {
+  const clamp = () => clampPopoverX(button.querySelector(tipSelector), "translateX(-50%)");
+  button.addEventListener("mouseenter", clamp);
+  button.addEventListener("focus", clamp);
+}
+
 function setupCriteriaPopover() {
   const button = document.getElementById("criteria-button");
   const popover = document.getElementById("criteria-popover");
@@ -1591,7 +1627,11 @@ function setupCriteriaPopover() {
   const setOpen = (open) => {
     popover.hidden = !open;
     button.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) clampPopoverX(popover, "");
   };
+  window.addEventListener("resize", () => {
+    if (!popover.hidden) clampPopoverX(popover, "");
+  });
   button.addEventListener("click", (event) => {
     event.stopPropagation();
     setOpen(popover.hidden);
