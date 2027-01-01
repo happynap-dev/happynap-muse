@@ -356,12 +356,25 @@ function fmtGeneratedAt(value) {
     get("hour") + ":" + get("minute") + " JST";
 }
 
-// ページタイトルの行頭に【x/x更新】（最終更新日の月/日、JST）を付ける
-// （2026-12-31ユーザー決定）。最終更新日はデータの generatedAt で、
-// 更新のたびに書き換わる。静的HTMLの<title>も publish.sh が同じ形に
-// 書き換える（JS実行前・検索結果用）。日付が読めなければ付けない
-function titleWithUpdateDate(generatedAt, baseTitle) {
-  const d = new Date(generatedAt);
+// ページタイトルの行頭に【x/x更新】を付ける（2026-12-31ユーザー決定）。
+// 日付は案件が最後に新たに追加された日（firstReportedAt の最大値、
+// JSTの月/日）で、既存案件の更新やデータ生成だけでは進まない
+// （2027-01-02ユーザー決定）。静的HTMLの<title>も publish.sh が
+// 同じ形に書き換える（JS実行前・検索結果用）。日付が読めなければ付けない
+function latestAddedAt(items) {
+  let latest = null;
+  for (const item of items || []) {
+    const d = new Date(item && item.firstReportedAt);
+    if (!Number.isNaN(d.getTime()) &&
+        (latest === null || d.getTime() > latest.getTime())) {
+      latest = d;
+    }
+  }
+  return latest ? latest.toISOString() : null;
+}
+
+function titleWithUpdateDate(dateValue, baseTitle) {
+  const d = new Date(dateValue);
   if (Number.isNaN(d.getTime())) return baseTitle;
   const parts = new Intl.DateTimeFormat("ja-JP", {
     timeZone: "Asia/Tokyo", month: "numeric", day: "numeric"
@@ -2142,7 +2155,8 @@ async function init() {
     allItems = data.items;
     document.getElementById("generated-at").textContent = fmtGeneratedAt(data.generatedAt);
     document.title = titleWithUpdateDate(
-      data.generatedAt, config.siteTitle + "｜朝から昼寝");
+      latestAddedAt(data.items) || data.generatedAt,
+      config.siteTitle + "｜朝から昼寝");
     const generated = new Date(data.generatedAt);
     const staleHours = Number(config.staleWarningHours) || 36;
     if (data.versionMismatch ||
