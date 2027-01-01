@@ -1022,8 +1022,8 @@ function renderCard(item, today) {
   // 付与時期・ポイント有効期限は専用行（相談3、2026-12-30決定）。
   // ⚠️注意に埋めず payoutTiming / pointExpiry に持つ。特典ごとに
   // 違う場合は benefits[] 側に持ち、特典セット／一覧の中で出す
-  if (item.payoutTiming) rows.push(["付与時期", item.payoutTiming]);
-  if (item.pointExpiry) rows.push(["ポイント有効期限", item.pointExpiry]);
+  if (item.payoutTiming) rows.push(["📥付与時期", item.payoutTiming]);
+  if (item.pointExpiry) rows.push(["⏳ポイント有効期限", item.pointExpiry]);
   if ((item.entryStartAt || item.entryEndAt) &&
       !(item.entryStartAt === item.startAt && item.entryEndAt === item.endAt)) {
     rows.splice(1, 0, ["✍️エントリー期間",
@@ -1149,10 +1149,10 @@ function renderCard(item, today) {
             set.appendChild(codeP);
           }
           if (entry.payoutTiming) {
-            set.appendChild(el("p", "benefit-set-sub", "付与時期：" + entry.payoutTiming));
+            set.appendChild(el("p", "benefit-set-sub", "📥付与時期：" + entry.payoutTiming));
           }
           if (entry.pointExpiry) {
-            set.appendChild(el("p", "benefit-set-sub", "ポイント有効期限：" + entry.pointExpiry));
+            set.appendChild(el("p", "benefit-set-sub", "⏳ポイント有効期限：" + entry.pointExpiry));
           }
           const addSetList = (heading, list, headingClass) => {
             if (list.length === 0) return;
@@ -1210,8 +1210,8 @@ function renderCard(item, today) {
           appendBenefitText(li, entry.text);
           if (entry.payoutTiming || entry.pointExpiry) {
             const sub = el("span", "benefit-set-sub");
-            sub.textContent = [entry.payoutTiming ? "付与時期：" + entry.payoutTiming : null,
-              entry.pointExpiry ? "ポイント有効期限：" + entry.pointExpiry : null]
+            sub.textContent = [entry.payoutTiming ? "📥付与時期：" + entry.payoutTiming : null,
+              entry.pointExpiry ? "⏳ポイント有効期限：" + entry.pointExpiry : null]
               .filter(Boolean).join("／");
             li.appendChild(sub);
           }
