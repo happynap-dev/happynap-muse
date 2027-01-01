@@ -1,11 +1,12 @@
 /* 配色は2027-01-01ユーザー提示パレットを基準にする:
    #FFFAFA（ほぼ白）／#978080（灰茶）／#282020（濃茶）／
-   #250D0D（濃赤茶）／#030000（ほぼ黒）。ページ背景は白。
-   中間色はパレット色の明度違い。リンク青と注意・緊急の赤は
-   意味が伝わるよう残し濃くする。ライトテーマのみ */
+   #250D0D（濃赤茶）／#030000（ほぼ黒）。枠線・帯・チップ等の
+   中間色はパレット色の明度違いで作る。リンク青と注意・緊急の
+   赤は意味が伝わるよう残し、コントラスト確保のため濃くする。
+   ライトテーマのみ（ダークなし、2026-12-29決定） */
 :root{
   color-scheme:light;
-  --bg:#ffffff;
+  --bg:#ffffff; /* ページ背景は白（2027-01-01ユーザー指示） */
   --fg:#282020;
   --muted:#6f5f5f;
   --link:#0f66b8;
@@ -17,7 +18,10 @@
   --notice-bg:#fff0f0;
   --notice-fg:#282020;
   --marker:#f3d9d7;
-  --heading-bg:#f7eeee;
+  --heading-bg:#282020; /* headline＋タイトル帯は濃茶（2027-01-01決定） */
+  --heading-fg:#ffffff;
+  --heading-accent:#ffe45c; /* 特典分数字の強調色（鮮やかな黄） */
+  --bubble-bg:#f7eeee; /* 管理者コメント吹き出し地（帯とは別） */
   --stripe-a:#e9dddd;
   --stripe-b:#e3d7d7;
   --chip-bg:#f6efef;
@@ -37,7 +41,7 @@ h1{margin:.2em 0;font-size:1.7rem}
 .criteria-wrap{position:relative}
 .criteria-button{font:inherit;font-size:.85rem;color:var(--link);background:none;border:none;padding:0;cursor:pointer}
 .criteria-button:hover{text-decoration:underline}
-.criteria-popover{position:absolute;right:0;top:calc(100% + 6px);z-index:10;width:min(340px,86vw);background:var(--notice-bg);color:var(--notice-fg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:.9rem;line-height:1.6;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.criteria-popover{position:absolute;right:0;top:calc(100% + 6px);z-index:10;width:min(340px,calc(100vw - 32px));background:var(--notice-bg);color:var(--notice-fg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:.9rem;line-height:1.6;box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .criteria-popover span{display:block}
 .updated{color:var(--muted);font-size:.85rem;margin:.3em 0;text-align:right}
 .stale-warning{background:var(--notice-bg);color:var(--notice-fg);border:1px solid var(--accent);border-radius:8px;padding:8px 12px}
@@ -58,7 +62,7 @@ h1{margin:.2em 0;font-size:1.7rem}
 .chip-zero{opacity:.4;cursor:default}
 #category-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:0;flex:1}
 .category-tile{font:inherit;background:var(--card);color:var(--fg);border:1px solid #d8caca;border-radius:0;padding:4px 2px;margin:0 -1px -1px 0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;box-shadow:none;min-width:0;overflow:hidden}
-.category-tile:hover{border-color:var(--badge-bg)}
+.category-tile:hover{border-color:var(--mauve)}
 .category-tile.selected{background:var(--badge-bg);color:var(--badge-fg);border-color:var(--badge-bg)}
 .category-tile-icon{display:flex;flex-direction:column;align-items:center;line-height:1.1;flex:none}
 .category-tile-emoji{font-size:.8rem;line-height:1.2}
@@ -77,16 +81,31 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#250d0d;color:#fffafa;paddin
 .banner-benefit-count-label{margin-top:-1px}
 .banner-credit{position:absolute;right:6px;bottom:6px;background:rgba(255,250,250,.88);color:#5f4a4a;font-size:.72rem;line-height:1.4;padding:1px 8px;border-radius:999px}
 .banner-img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#fff}
-.banner-placeholder{background:linear-gradient(135deg,var(--stripe-a),var(--stripe-b));padding:12px}
-.banner-emoji{font-size:3rem;line-height:1.1}
-.banner-source{font-size:.9rem;color:var(--muted)}
-.banner-headline{font-weight:800;font-size:1.4rem;line-height:1.35;padding:0 8px;text-align:center}
+/* バナーなし: アイコン＋headline＋タイトルをバナーエリアに表示し、
+   カード内のheadline＋タイトルは出さない（2026-12-31ユーザー決定）。
+   地色はheadline＋タイトル帯と同じ濃茶＋白文字、上端に
+   グラデーション線（2027-01-01ユーザー決定） */
+.banner-placeholder{background:var(--heading-bg);color:var(--heading-fg);padding:34px 16px 28px;box-sizing:border-box;aspect-ratio:auto;min-height:160px;border-top:4px solid transparent;border-image:linear-gradient(90deg,var(--heading-accent),#ffb454,#ff8fa3,var(--mauve)) 1}
+.banner-emoji{font-size:1.8rem;line-height:1.1}
+.banner-headline{font-weight:800;font-size:1.2rem;line-height:1.35;padding:0 8px;text-align:center}
+.banner-headline mark{background:none;color:var(--heading-accent);font-size:1.18em;padding:0 1px}
+.banner-title{font-weight:700;font-size:1rem;line-height:1.4;padding:0 8px;text-align:center}
 .card h3{margin:0 0 .3em;font-size:1.1rem}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 .5em;justify-content:center}
 .badge{background:var(--badge-bg);color:var(--badge-fg);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:600;line-height:1.5}
 .badge.urgent{background:var(--accent);color:#fff}
+/* headline＋タイトルは濃茶（--heading-bg #282020）の帯に白文字で、
+   バナーの上に置く（2027-01-01ユーザー決定。サンプルで検討し
+   本番反映）。帯上端のグラデーション線で案件の始まりを示す。
+   特典分の数字はマーカー背景塗りを使わず、鮮やかな黄
+   （--heading-accent）＋大きめ文字で強調する（headline自体が
+   太字のため太字だけでは区別しづらい）。カード左右いっぱいまで
+   広げ、本文の左右余白16pxは帯の内側paddingで残す */
+.card-heading{margin:0 -16px;padding:10px 16px 8px;background:var(--heading-bg);color:var(--heading-fg);border-top:4px solid transparent;border-image:linear-gradient(90deg,var(--heading-accent),#ffb454,#ff8fa3,var(--mauve)) 1}
+.card-heading .headline{margin:0}
+.card-heading h3{margin:.15em 0 0}
 .headline{margin:.2em 0;font-size:1.05rem;font-weight:700}
-.headline mark{background:linear-gradient(transparent 55%,var(--marker) 55%);color:inherit;padding:0 2px}
+.headline mark{background:none;color:var(--heading-accent);font-size:1.18em;padding:0 1px}
 /* 一言コメント（誰向けか）は初期表示でタイトル直下に出す（相談6）。
    地色＋太字でタイトル・headlineと見分ける。1行目安（24字以内目標） */
 .comment{margin:.3em 0;background:var(--chip-bg);border-radius:8px;padding:6px 10px;font-weight:700}
@@ -169,6 +188,29 @@ details ul,.detail-modal-body ul{margin:.4em 0;padding-left:1.4em;font-size:.95r
 /* 条件・注意は1項目が折り返すことが多いため、項目間に間隔を空けて
    折り返し行と次の項目の切れ目を分ける */
 details li+li,.detail-modal-body li+li{margin-top:.3em}
+
+/* 管理者コメント（2027-01-01ユーザー指示）: 初期表示は枕キャラの
+   右隣に吹き出し（本文2行まで＋画像サムネイル）、展開すると
+   吹き出しが枕キャラの下へ移動して全文＋画像を表示する */
+.admin-comment{display:flex;align-items:flex-start;gap:10px;margin:.8em 0 0;text-align:left}
+.admin-comment-avatar{width:64px;height:64px;object-fit:contain;flex:none}
+.admin-comment-bubble{position:relative;flex:1;min-width:0;background:var(--bubble-bg);border:1px solid #d8caca;border-radius:12px;padding:8px 12px}
+.admin-comment-bubble::before{content:"";position:absolute;left:-7px;top:24px;width:12px;height:12px;background:var(--bubble-bg);border-left:1px solid #d8caca;border-bottom:1px solid #d8caca;transform:rotate(45deg)}
+.admin-comment-label{margin:0 0 .2em;font-size:.78rem;font-weight:800;color:var(--muted)}
+.admin-comment-text{margin:0;font-size:.92rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.admin-comment-images{display:flex;flex-wrap:wrap;gap:6px;margin-top:.45em}
+.admin-comment-image-link{display:block;line-height:0}
+.admin-comment-image{width:56px;height:56px;object-fit:cover;border:1px solid var(--border);border-radius:8px;background:#fff}
+.admin-comment-toggle{font:inherit;font-size:.85rem;font-weight:700;color:var(--link);background:none;border:none;padding:.35em 0 0;cursor:pointer}
+.admin-comment-toggle:hover{text-decoration:underline}
+.admin-comment.is-expanded{flex-direction:column;gap:6px}
+.admin-comment.is-expanded .admin-comment-avatar{width:72px;height:72px}
+.admin-comment.is-expanded .admin-comment-bubble{width:100%;box-sizing:border-box}
+.admin-comment.is-expanded .admin-comment-bubble::before{left:28px;top:-7px;transform:rotate(135deg)}
+.admin-comment.is-expanded .admin-comment-text{display:block;overflow:visible}
+.admin-comment.is-expanded .admin-comment-images{flex-direction:column;gap:8px}
+.admin-comment.is-expanded .admin-comment-image{width:100%;height:auto;max-height:420px;object-fit:contain}
+
 .card-links{margin:auto 0 0;padding-top:.8em;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
 .cta-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;text-decoration:none;border-radius:999px;padding:.7em 1.4em;min-height:48px;box-sizing:border-box;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .cta-button:hover{filter:brightness(1.07)}
@@ -191,19 +233,19 @@ details li+li,.detail-modal-body li+li{margin-top:.3em}
 .attr-grid{display:flex;flex-wrap:wrap;gap:6px;margin:.6em auto;justify-content:center}
 .attr-tile{flex:1 1 30%;box-sizing:border-box;position:relative;font:inherit;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--fg)}
 .attr-icon{font-size:1.15rem;line-height:1.2}
-.attr-label{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#250d0d;color:#fffafa;font-size:.75rem;line-height:1.4;padding:3px 10px;border-radius:6px;white-space:nowrap;z-index:5;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.attr-label{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px);text-align:center;background:#250d0d;color:#fffafa;font-size:.75rem;line-height:1.4;padding:3px 10px;border-radius:6px;white-space:normal;width:max-content;z-index:5;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .attr-tile:hover .attr-label,.attr-tile:focus-visible .attr-label,.attr-tile.show-label .attr-label{display:block}
 .attr-value{font-weight:700;font-size:.9rem;text-align:center;line-height:1.3}
 
 .share-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:.7em 0 0}
 .share-label{font-size:.85rem;color:var(--muted)}
 .share-btn{position:relative;font:inherit;background:var(--chip-bg);color:var(--fg);border:1px solid var(--border);border-radius:50%;width:40px;height:40px;padding:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.share-btn:hover{border-color:var(--badge-bg)}
+.share-btn:hover{border-color:var(--mauve)}
 .card{scroll-margin-top:16px}
 /* シェアリンクの着地先カードを枠で示す */
 .card:target{outline:3px solid var(--accent);outline-offset:2px}
 
-.share-tip{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#250d0d;color:#fffafa;font-size:.75rem;line-height:1.4;padding:3px 10px;border-radius:6px;white-space:nowrap;z-index:5;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.share-tip{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px);text-align:center;background:#250d0d;color:#fffafa;font-size:.75rem;line-height:1.4;padding:3px 10px;border-radius:6px;white-space:normal;width:max-content;z-index:5;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .share-btn:hover .share-tip,.share-btn:focus-visible .share-tip{display:block}
 
 .ad-disclosure{border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:.4em 0;font-size:.85rem;color:var(--fg);text-align:left}
@@ -234,6 +276,17 @@ html.modal-open{overflow:hidden}
   .category-tile{padding:6px 0;gap:2px}
   .category-tile-emoji,.category-tile-count{font-size:.72rem}
   .category-tile-label{font-size:.68rem;letter-spacing:-.02em}
+  /* スマホ幅はスペース活用のためカードをブラウザ幅いっぱいにし、
+     左右の枠線・角丸・影を外す。案件の区切りは上下の水平線だけ
+     で示す（2027-01-01ユーザー指示）。PC・タブレット幅は従来どおり。
+     bodyの左右padding 16pxをグリッドの負マージンで打ち消し、
+     カード内の本文余白16pxは残す。バナーは画面端まで広がる。
+     1列固定にしないと560px以上で2列になってしまう */
+  .card-grid{grid-template-columns:1fr;gap:0;margin:0 -16px}
+  .card{border-left:none;border-right:none;border-top:1px solid #d8caca;border-bottom:1px solid #d8caca;border-radius:0;box-shadow:none;padding:0 16px 20px}
+  .card+.card{border-top:none}
+  .banner-category-label,.banner-benefit-count-label{border-left:none}
+  .card:target{outline-offset:-3px}
 }
 .benefit-list .benefit-set-sub{display:block}
 
