@@ -921,10 +921,8 @@ function adminCommentIcon() {
   icon.title = "管理者コメントあり";
   icon.innerHTML =
     '<svg viewBox="0 0 60 44" aria-hidden="true" focusable="false">' +
-    '<circle cx="15" cy="15" r="5"/><circle cx="37" cy="15" r="5"/>' +
-    '<rect x="8" y="14" width="36" height="24" rx="10"/>' +
-    '<rect x="14" y="36" width="8" height="5" rx="2.5"/>' +
-    '<rect x="30" y="36" width="8" height="5" rx="2.5"/>' +
+    // 枕キャラの輪郭をそのままシルエット化（2027-01-02ユーザー提示画像）
+    '<path class="admin-comment-icon-pillow" d="M18.2 10.8 L25.0 11.1 L29.3 12.2 L31.7 11.1 L33.6 10.9 L35.3 12.0 L35.6 14.0 L34.8 16.6 L35.6 20.6 L35.6 25.6 L38.2 27.5 L39.0 29.4 L38.6 30.5 L37.6 31.1 L35.1 30.5 L34.1 34.4 L34.5 36.9 L33.6 38.2 L31.6 38.4 L29.8 37.5 L27.9 37.9 L27.4 40.1 L25.9 41.2 L24.8 41.1 L23.9 40.4 L23.2 38.4 L16.5 38.4 L15.5 40.8 L13.8 41.2 L12.5 40.2 L12.0 38.0 L10.0 37.5 L8.0 38.5 L6.0 38.1 L5.2 36.7 L5.7 34.5 L4.8 30.5 L2.6 31.2 L1.3 30.4 L1.0 29.0 L1.5 27.8 L4.2 25.6 L4.2 20.8 L5.0 16.7 L4.2 13.1 L4.8 11.7 L5.7 11.1 L7.2 10.9 L10.5 12.2 L14.0 11.2 L18.2 10.8 Z"/>' +
     '<path class="admin-comment-icon-bubble" d="M43 3h7a7 7 0 0 1 7 7v0a7 7 0 0 1-7 7h-4l-5 5v-5a7 7 0 0 1-5-7v0a7 7 0 0 1 7-7z"/>' +
     '<circle class="admin-comment-icon-dot" cx="42" cy="10" r="1.6"/>' +
     '<circle class="admin-comment-icon-dot" cx="46.5" cy="10" r="1.6"/>' +
