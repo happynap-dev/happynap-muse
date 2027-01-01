@@ -1265,7 +1265,7 @@
       "entryEndAt": "2027-02-15",
       "benefit": "ファミリーマート以外でのApple Pay決済合計金額の5％相当還元",
       "cap": "上限1,000円相当（合計20,000円利用で到達）",
-      "efficientSpend": 20000,
+      "efficientSpend": "20,000円利用で上限到達",
       "conditions": [],
       "notes": [],
       "cautions": [],
