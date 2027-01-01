@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T05:00:12+09:00",
+  "generatedAt": "2027-01-02T07:29:43+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -1520,7 +1520,7 @@
       "updatedAt": "2027-01-02T05:00:00+09:00",
       "ovss": null,
       "headline": "1サービス200円割引・合計最大1,500円割引",
-      "comment": "サブスクの支払い先を移したい人向け",
+      "comment": "サブスク料金の支払いがある人向け",
       "blogUrl": null,
       "tags": [],
       "audience": "既存OK",
@@ -1539,15 +1539,18 @@
         "capturedAt": "2027-01-02"
       },
       "affiliateUrl": null,
-      "isBenefitDetailCombo": true,
-      "audienceNote": "ファミマカード保有者（ファミマＴカード券面も対象）",
-      "payoutTiming": "2027年4月1日支払期日分の明細から割引",
-      "pointExpiry": null,
       "detailMode": null,
+      "isBenefitDetailCombo": true,
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "audienceNote": "ファミマカード保有者（ファミマＴカード券面も対象）",
+      "payoutTiming": "2027年4月1日支払期日分の明細から割引",
+      "pointExpiry": null,
       "adminComment": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
+      "statusOverride": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798833612712",
