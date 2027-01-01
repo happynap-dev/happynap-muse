@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T12:04:57+09:00",
+  "generatedAt": "2027-01-01T12:06:40+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -1346,6 +1346,9 @@
         "capturedAt": "2027-01-01"
       },
       "affiliateUrl": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
+      "detailMode": null,
       "isBenefitDetailCombo": true,
       "relatedLinks": [
         {
@@ -1353,15 +1356,12 @@
           "url": "https://fcard.pocketcard.co.jp/campaign/"
         }
       ],
+      "statusOverride": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
       "audienceNote": "本メールが届いた会員限定（表示された方限定）",
       "payoutTiming": "2027年4月末頃",
       "pointExpiry": "進呈日の5か月後の末日",
-      "detailMode": null,
-      "referralCode": null,
-      "referralCodeLabel": null,
-      "additionalLinks": null,
-      "benefitLinks": null,
-      "statusOverride": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798772445313",
@@ -1374,6 +1374,76 @@
         {
           "id": "b-1798772445315",
           "includeInTotal": false
+        }
+      ]
+    },
+    {
+      "id": "famima-card-applepay-5pct-20270101",
+      "type": "curated",
+      "title": "【ファミマカード】Apple Pay 5％還元",
+      "category": "カード",
+      "summary": "ファミリーマート以外でファミマカードのApple Pay決済をすると期間限定ファミマポイントが還元されるキャンペーン",
+      "startAt": "2027-01-01",
+      "endAt": "2027-02-15",
+      "entryStartAt": "2027-01-01",
+      "entryEndAt": "2027-02-15",
+      "benefit": "ファミリーマート以外でのApple Pay決済合計金額の5％相当還元",
+      "cap": "上限1,000円相当（合計20,000円利用で到達）",
+      "capScope": null,
+      "efficientSpend": 20000,
+      "conditions": [
+        "エントリー必須（エントリーコード2296、利用との順序不問）",
+        "ファミリーマート以外でファミマカードのApple Pay決済",
+        "ファミペイ連携が必要（2027年2月15日時点で連携確認できること）"
+      ],
+      "notes": [
+        "主催はポケットカード株式会社",
+        "表示された方限定の最大2,000円相当キャンペーンと同時開催。併用不可や共通上限の記載はなく、併用できる可能性はあるが公式明記はない",
+        "還元は期間限定ファミマポイント",
+        "ファミリーマート以外での利用は常設特典で請求時1％割引も対象（対象外利用分あり）"
+      ],
+      "cautions": [
+        "ファミリーマート店内・ファミペイチャージの利用分は対象外",
+        "利用データの到着日により対象外となる場合がある",
+        "エントリーするとメールマガジン受信に同意したことになる"
+      ],
+      "officialUrl": "https://fcard.pocketcard.co.jp/campaign/?id=547",
+      "sourceName": "ポケットカード（ファミマカード）",
+      "firstReportedAt": "2027-01-01T12:06:00+09:00",
+      "updatedAt": "2027-01-01T12:06:00+09:00",
+      "ovss": null,
+      "headline": "5％相当還元・上限1,000円相当",
+      "comment": "ファミマカードでApple Payを使う人向け",
+      "blogUrl": null,
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": true,
+      "couponRequired": false,
+      "certainties": [],
+      "effortMinutes": null,
+      "ratePercent": 5,
+      "rateModifier": null,
+      "maxBenefitYen": 1000,
+      "image": {
+        "url": "images/famima-card-applepay-5pct-20270101.webp",
+        "alt": "ファミマカード Apple Pay 5％相当還元キャンペーンの公式バナー",
+        "kind": "banner",
+        "sourceUrl": "https://fcard.pocketcard.co.jp/campaign/?id=547",
+        "capturedAt": "2027-01-01"
+      },
+      "affiliateUrl": null,
+      "audienceNote": "ファミマカード保有者（ファミマＴカード券面も対象）",
+      "payoutTiming": "2027年4月末頃",
+      "pointExpiry": "進呈日の5か月後の末日",
+      "detailMode": null,
+      "isBenefitDetailCombo": false,
+      "relatedLinks": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798772800413",
+          "includeInTotal": true
         }
       ]
     },
