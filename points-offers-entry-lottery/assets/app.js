@@ -972,7 +972,7 @@ function renderCard(item, today) {
           Number(item.maxBenefitYen).toLocaleString("ja-JP") + "円分" : null],
     ["📅", status === "upcoming" ? "期間" : "期間（終了日）", period],
     ["🎯", "特典の性質", nature],
-    ["👆", "エントリー", entryValue],
+    ["✍️", "エントリー", entryValue],
     ["🎟", "クーポン取得", couponValue],
     ["👤", "対象者", audience],
     ["⏱", "作業時間の目安", item.effortMinutes != null ? "約" + item.effortMinutes + "分" : null]
@@ -1026,7 +1026,7 @@ function renderCard(item, today) {
   if (item.pointExpiry) rows.push(["ポイント有効期限", item.pointExpiry]);
   if ((item.entryStartAt || item.entryEndAt) &&
       !(item.entryStartAt === item.startAt && item.entryEndAt === item.endAt)) {
-    rows.splice(1, 0, ["👆エントリー期間",
+    rows.splice(1, 0, ["✍️エントリー期間",
       fmtDateRange(item.entryStartAt, item.entryEndAt)]);
   }
   const details = el("details");
