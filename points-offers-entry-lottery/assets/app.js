@@ -1171,12 +1171,22 @@ function renderCard(item, today) {
   const setsHaveOwn = item.detailMode !== "benefits-only" &&
     Array.isArray(item.benefits) &&
     setEntries.some((entry) => entry.conditions.length > 0 || entry.notes.length > 0 || entry.cautions.length > 0);
-  addList(setsHaveOwn ? "📋共通条件" : "📋条件", conditions);
+  // 参考特典（includeInTotal=false）がある案件では、案件側の共通
+  // 条件・備考・注意は合計に含む特典のものとして番号を添える
+  // （2027-01-01ユーザー確認。参考特典の条件は特典側に書く）
+  const includedNumbers = setEntries
+    .map((entry, index) => entry.includeInTotal ? index + 1 : null)
+    .filter((n) => n != null);
+  const commonSuffix = setsHaveOwn &&
+    includedNumbers.length < setEntries.length
+    ? "（" + includedNumbers.map((n) => n + "\uFE0F\u20E3").join("") + "）"
+    : "";
+  addList(setsHaveOwn ? "📋共通条件" + commonSuffix : "📋条件", conditions);
   // 📌備考は補足、⚠️注意は落とし穴・警告（X投稿案の区分に合わせる。
   // 相談11、2026-12-30ユーザー決定）
-  addList(setsHaveOwn ? "📌共通の備考" : "📌備考", item.notes);
+  addList(setsHaveOwn ? "📌共通の備考" + commonSuffix : "📌備考", item.notes);
   // 注意は落とし穴（対象外・期限等）なので見出しを赤くし条件と区別する（設計書1.1）
-  addList(setsHaveOwn ? "⚠️共通の注意" : "⚠️注意", item.cautions, "detail-heading-caution");
+  addList(setsHaveOwn ? "⚠️共通の注意" + commonSuffix : "⚠️注意", item.cautions, "detail-heading-caution");
   // 関連URL（X投稿等）と追加リンク（ダウンロード等）は、どちらも
   // ラベルで中身が分かる小さめボタンなので1行にまとめる
   // （別々の行にすると見出しもないのに縦に2段になる）
