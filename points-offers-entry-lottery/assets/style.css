@@ -17,10 +17,9 @@
   --accent:#d93a3a;
   --notice-bg:#fff0f0;
   --notice-fg:#282020;
-  --marker:#978080;
-  --marker-fg:#f3d9d7;
-  --heading-bg:#282020;
-  --heading-fg:#fffafa;
+  --marker:#f3d9d7;
+  --heading-bg:#f7eeee;
+  --heading-fg:#282020;
   --stripe-a:#e9dddd;
   --stripe-b:#e3d7d7;
   --chip-bg:#f6efef;
@@ -88,25 +87,24 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#250d0d;color:#fffafa;paddin
 .banner-placeholder{background:var(--heading-bg);color:var(--heading-fg);padding:34px 16px 28px;box-sizing:border-box;aspect-ratio:auto;min-height:160px}
 .banner-emoji{font-size:1.8rem;line-height:1.1}
 .banner-headline{font-weight:800;font-size:1.2rem;line-height:1.35;padding:0 8px;text-align:center}
-.banner-headline mark{background:linear-gradient(transparent 55%,var(--marker) 55%);color:var(--marker-fg);padding:0 2px}
+.banner-headline mark{background:linear-gradient(transparent 55%,var(--marker) 55%);color:inherit;padding:0 2px}
 .banner-title{font-weight:700;font-size:1rem;line-height:1.4;padding:0 8px;text-align:center}
 .card h3{margin:0 0 .3em;font-size:1.1rem}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 .5em;justify-content:center}
 .badge{background:var(--badge-bg);color:var(--badge-fg);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:600;line-height:1.5}
 .badge.urgent{background:var(--accent);color:#fff}
-/* headline＋タイトルは濃茶（--heading-bg #282020）の帯に
-   白文字（--heading-fg #fffafa）で見出しらしくする
-   （2027-01-01ユーザー指示で薄い帯から試行変更）。
-   マーカーは薄いピンク茶の文字色（--marker-fg #f3d9d7）と
-   灰茶の下線（--marker #978080）で、暗い帯でも数字強調が
-   埋もれないようにする。カード左右いっぱいまで広げ、本文の
-   左右余白16pxは帯の内側paddingで残す */
+/* headline＋タイトルは薄いピンク茶（--heading-bg #f7eeee）の
+   帯に濃茶文字（--heading-fg #282020）で見出しらしくする
+   （2027-01-01ユーザー指示。濃茶帯＋白文字は試行後、薄い帯へ
+   戻した）。帯はマーカー（--marker #f3d9d7）より薄くして
+   数字強調が埋もれないようにする。カード左右いっぱいまで
+   広げ、本文の左右余白16pxは帯の内側paddingで残す */
 .card-heading{margin:0 -16px .6em;padding:10px 16px 8px;background:var(--heading-bg);color:var(--heading-fg)}
 .banner+.card-heading{margin-top:-10px}
 .card-heading .headline{margin:0}
 .card-heading h3{margin:.15em 0 0}
 .headline{margin:.2em 0;font-size:1.05rem;font-weight:700}
-.headline mark{background:linear-gradient(transparent 55%,var(--marker) 55%);color:var(--marker-fg);padding:0 2px}
+.headline mark{background:linear-gradient(transparent 55%,var(--marker) 55%);color:inherit;padding:0 2px}
 /* 一言コメント（誰向けか）は初期表示でタイトル直下に出す（相談6）。
    地色＋太字でタイトル・headlineと見分ける。1行目安（24字以内目標） */
 .comment{margin:.3em 0;background:var(--chip-bg);border-radius:8px;padding:6px 10px;font-weight:700}
@@ -195,9 +193,9 @@ details li+li,.detail-modal-body li+li{margin-top:.3em}
    吹き出しが枕キャラの下へ移動して全文＋画像を表示する */
 .admin-comment{display:flex;align-items:flex-start;gap:10px;margin:.8em 0 0;text-align:left}
 .admin-comment-avatar{width:64px;height:64px;object-fit:contain;flex:none}
-.admin-comment-bubble{position:relative;flex:1;min-width:0;background:#fff5f5;border:1px solid #e0caca;border-radius:12px;padding:8px 12px}
-.admin-comment-bubble::before{content:"";position:absolute;left:-7px;top:24px;width:12px;height:12px;background:#fff5f5;border-left:1px solid #e0caca;border-bottom:1px solid #e0caca;transform:rotate(45deg)}
-.admin-comment-label{margin:0 0 .2em;font-size:.78rem;font-weight:800;color:#7a5c5c}
+.admin-comment-bubble{position:relative;flex:1;min-width:0;background:var(--heading-bg);border:1px solid #d8caca;border-radius:12px;padding:8px 12px}
+.admin-comment-bubble::before{content:"";position:absolute;left:-7px;top:24px;width:12px;height:12px;background:var(--heading-bg);border-left:1px solid #d8caca;border-bottom:1px solid #d8caca;transform:rotate(45deg)}
+.admin-comment-label{margin:0 0 .2em;font-size:.78rem;font-weight:800;color:var(--muted)}
 .admin-comment-text{margin:0;font-size:.92rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .admin-comment-images{display:flex;flex-wrap:wrap;gap:6px;margin-top:.45em}
 .admin-comment-image-link{display:block;line-height:0}
