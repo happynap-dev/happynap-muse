@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T12:06:01+09:00",
+  "generatedAt": "2027-01-02T12:06:10+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -1125,7 +1125,9 @@
       "audience": "既存OK",
       "entryRequired": true,
       "couponRequired": true,
+      "certainties": [],
       "ratePercent": 20,
+      "rateModifier": "max",
       "maxBenefitYen": 500,
       "image": {
         "url": "images/smbc-vcoupon-saizeriya-20270101.webp",
@@ -1135,13 +1137,11 @@
         "capturedAt": "2027-01-02"
       },
       "isBenefitDetailCombo": true,
-      "certainties": [],
       "entryStartAt": null,
       "entryEndAt": null,
       "ovss": null,
       "blogUrl": null,
       "effortMinutes": null,
-      "rateModifier": null,
       "detailMode": null,
       "relatedLinks": null,
       "referralCode": null,
@@ -1152,6 +1152,9 @@
       "payoutTiming": null,
       "pointExpiry": null,
       "adminComment": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
+      "statusOverride": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798859161339",
