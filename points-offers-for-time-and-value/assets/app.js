@@ -97,13 +97,13 @@ let allItems = [];
 // isBenefitDetailCombo フラグ。自治体・ふるさと納税はカテゴリ／
 // タイル廃止の受け皿として追加した
 const TAGS = ["チャージ系", "紹介", "ポイントサイト経由", "現金還元",
-  "自治体", "ふるさと納税", "管理者コメントあり"];
+  "自治体", "ふるさと納税", "昼寝の一言あり"];
 // 「管理者コメントあり」はデータの tags には保存せず、管理者コメントの
 // 有無から表示・絞り込み・検索用に自動で付ける（2027-01-02ユーザー指示）
 function itemTags(item) {
   const tags = (Array.isArray(item.tags) ? item.tags : [])
-    .filter((tag) => TAGS.includes(tag) && tag !== "管理者コメントあり");
-  if (hasAdminComment(item)) tags.push("管理者コメントあり");
+    .filter((tag) => TAGS.includes(tag) && tag !== "昼寝の一言あり");
+  if (hasAdminComment(item)) tags.push("昼寝の一言あり");
   return tags;
 }
 const selectedTags = new Set();
@@ -925,8 +925,8 @@ function hasAdminComment(item) {
 function adminCommentIcon() {
   const icon = el("span", "admin-comment-icon");
   icon.setAttribute("role", "img");
-  icon.setAttribute("aria-label", "管理者コメントあり");
-  icon.title = "管理者コメントあり";
+  icon.setAttribute("aria-label", "昼寝の一言あり");
+  icon.title = "昼寝の一言あり";
   icon.innerHTML =
     '<svg viewBox="0 0 60 44" aria-hidden="true" focusable="false">' +
     // 枕キャラの輪郭をそのままシルエット化（2027-01-02ユーザー提示画像）
@@ -945,7 +945,7 @@ function renderAdminComment(item) {
   const { text, images } = parts;
 
   const section = el("section", "admin-comment");
-  section.setAttribute("aria-label", "管理者コメント");
+  section.setAttribute("aria-label", "昼寝の一言");
   const avatar = el("img", "admin-comment-avatar");
   avatar.src = "images/admin-character.webp";
   avatar.alt = "管理者の枕キャラ";
@@ -954,7 +954,7 @@ function renderAdminComment(item) {
 
   const bubble = el("div", "admin-comment-bubble");
   bubble.id = "admin-comment-" + item.id;
-  bubble.appendChild(el("p", "admin-comment-label", "管理者コメント"));
+  bubble.appendChild(el("p", "admin-comment-label", "昼寝の一言"));
   if (text) bubble.appendChild(el("p", "admin-comment-text", text));
   if (images.length > 0) {
     const imageWrap = el("div", "admin-comment-images");
