@@ -214,6 +214,7 @@ details li+li,.detail-modal-body li+li{margin-top:.3em}
 .admin-comment-image{width:56px;height:56px;object-fit:cover;border:1px solid var(--border);border-radius:8px;background:#fff}
 .admin-comment-toggle{font:inherit;font-size:.85rem;font-weight:700;color:var(--link);background:none;border:none;padding:.35em 0 0;cursor:pointer}
 .admin-comment-toggle:hover{text-decoration:underline}
+.admin-comment.is-static .admin-comment-text{display:block;overflow:visible}
 .admin-comment.is-expanded{flex-direction:column;gap:6px}
 .admin-comment.is-expanded .admin-comment-avatar{width:72px;height:72px}
 .admin-comment.is-expanded .admin-comment-bubble{width:100%;box-sizing:border-box}

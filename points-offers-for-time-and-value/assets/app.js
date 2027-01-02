@@ -1028,7 +1028,8 @@ function renderAdminComment(item) {
     bubble.appendChild(toggle);
     applyState(openAdminCommentIds.has(item.id));
   } else {
-    section.classList.add("is-expanded");
+    // 短文は横並びのまま全文表示（is-expandedの縦並びにしない）
+    section.classList.add("is-static");
   }
   section.appendChild(bubble);
   return section;
