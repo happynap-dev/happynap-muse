@@ -317,3 +317,5 @@ html.modal-open{overflow:hidden}
 .total-benefit-numbers .benefit-number{margin:0 .08em}
 .benefit-set .cap-block{margin-left:0}
 .benefit-list .cap-block{margin-left:0}
+
+.custom-entry{display:block;margin:.35em 0}

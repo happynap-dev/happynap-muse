@@ -548,8 +548,11 @@ function benefitEntries(item) {
       // 表示は「公式ページ」に短縮されるが、読み上げではどの特典の
       // ページか分かるよう特典名を残す（同じ文言のボタンが並ぶため）
       urlLabel: entry.label ? "公式ページ（" + entry.label + "）" : "公式ページ",
+      // 任意欄: {label, url} リンクと {label?, text} 文字列のみ
       relatedLinks: (Array.isArray(entry.relatedLinks) ? entry.relatedLinks : [])
-        .filter((link) => link && (isHttps(link.url) || /^#[a-z0-9][a-z0-9-]*$/.test(link.url)))
+        .filter((link) => link && (isHttps(link.url) ||
+          /^#[a-z0-9][a-z0-9-]*$/.test(link.url || "") ||
+          (typeof link.text === "string" && link.text.trim())))
     }));
   }
   const benefitLinks = Array.isArray(item.benefitLinks) ? item.benefitLinks : [];
@@ -1391,9 +1394,17 @@ function renderCard(item, today) {
           const urlButton = benefitUrlButton(entry);
           if (urlButton) setLinks.appendChild(urlButton);
           for (const link of entry.relatedLinks) {
-            setLinks.appendChild(smallLinkButton(link.label || "関連リンク", link.url));
+            if (link.url) {
+              setLinks.appendChild(smallLinkButton(link.label || "関連リンク", link.url));
+            }
           }
           if (setLinks.childNodes.length > 0) set.appendChild(setLinks);
+          for (const link of entry.relatedLinks) {
+            if (!link.url && link.text) {
+              set.appendChild(el("p", "custom-entry",
+                (link.label ? link.label + "：" : "") + link.text));
+            }
+          }
           wide.appendChild(set);
         });
       } else {
@@ -1450,8 +1461,14 @@ function renderCard(item, today) {
             li.appendChild(urlButton);
           }
           for (const link of entry.relatedLinks) {
-            li.appendChild(document.createTextNode(" "));
-            li.appendChild(smallLinkButton(link.label || "関連リンク", link.url));
+            if (link.url) {
+              li.appendChild(document.createTextNode(" "));
+              li.appendChild(smallLinkButton(link.label || "関連リンク", link.url));
+            } else if (link.text) {
+              const row = el("span", "custom-entry");
+              row.textContent = (link.label ? link.label + "：" : "") + link.text;
+              li.appendChild(row);
+            }
           }
           ul.appendChild(li);
         });
@@ -1548,16 +1565,24 @@ function renderCard(item, today) {
   // 関連URL（X投稿等）と追加リンク（ダウンロード等）は、どちらも
   // ラベルで中身が分かる小さめボタンなので1行にまとめる
   // （別々の行にすると見出しもないのに縦に2段になる）
-  const extraLinks = [
+  const extraEntries = [
     ...(Array.isArray(item.relatedLinks) ? item.relatedLinks : []),
     ...(Array.isArray(item.additionalLinks) ? item.additionalLinks : [])
-  ].filter((link) => link && isHttps(link.url));
+  ].filter((link) => link && (isHttps(link.url) ||
+    (typeof link.text === "string" && link.text.trim())));
+  const extraLinks = extraEntries.filter((link) => isHttps(link.url));
   if (extraLinks.length > 0) {
     const p = el("p", "extra-links");
     for (const link of extraLinks) {
       p.appendChild(smallLinkButton(link.label || "関連リンク", link.url));
     }
     details.appendChild(p);
+  }
+  for (const link of extraEntries) {
+    if (!link.url && link.text) {
+      details.appendChild(el("p", "custom-entry",
+        (link.label ? link.label + "：" : "") + link.text));
+    }
   }
   if (item.ovss && item.ovss.note) details.appendChild(el("p", null, "お得指数: " + item.ovss.note));
   // タグは特典→条件→注意の流れを切らないよう詳細の末尾に置く。
