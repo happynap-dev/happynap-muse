@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T10:48:34+09:00",
+  "generatedAt": "2027-01-02T10:49:06+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -1316,13 +1316,14 @@
       "officialUrl": "https://www.bk.mufg.jp/tsukau/debit/lp/202612/index.html",
       "sourceName": "三菱UFJ銀行",
       "firstReportedAt": "2026-12-21T09:27:00+09:00",
-      "updatedAt": "2027-01-02T09:07:00+09:00",
+      "updatedAt": "2027-01-02T10:49:00+09:00",
       "ovss": null,
       "headline": "50％還元・上限1,500円",
       "comment": "三菱UFJデビットとiPhoneを持つ人向け",
       "blogUrl": "https://happynap.net/mufg-debit-apple-pay-50-percent-rewards-campaign-202612/",
       "tags": [
-        "現金還元"
+        "現金還元",
+        "チャージ系"
       ],
       "audience": "既存OK",
       "entryRequired": true,
@@ -1400,12 +1401,14 @@
       "officialUrl": "https://fcard.pocketcard.co.jp/campaign/",
       "sourceName": "ポケットカード（ファミマカード）",
       "firstReportedAt": "2027-01-01T11:59:00+09:00",
-      "updatedAt": "2027-01-02T00:29:34+09:00",
+      "updatedAt": "2027-01-02T10:49:00+09:00",
       "ovss": null,
       "headline": "最大2,000円分・100円利用×10回分は最大100％還元",
       "comment": "案内メールが届いたファミマカード会員向け",
       "blogUrl": "https://happynap.net/famima-card-applepay-20270101/",
-      "tags": [],
+      "tags": [
+        "チャージ系"
+      ],
       "audience": "対象者限定",
       "entryRequired": true,
       "couponRequired": false,
@@ -1498,12 +1501,14 @@
       "officialUrl": "https://fcard.pocketcard.co.jp/campaign/?id=547",
       "sourceName": "ポケットカード（ファミマカード）",
       "firstReportedAt": "2027-01-01T12:06:00+09:00",
-      "updatedAt": "2027-01-01T22:40:00+09:00",
+      "updatedAt": "2027-01-02T10:49:00+09:00",
       "ovss": null,
       "headline": "5％相当還元・上限1,000円分",
       "comment": "ファミマカードとiPhoneを持っている人向け",
       "blogUrl": null,
-      "tags": [],
+      "tags": [
+        "チャージ系"
+      ],
       "audience": "既存OK",
       "entryRequired": true,
       "couponRequired": false,
@@ -1531,6 +1536,9 @@
       "payoutTiming": "2027年4月末頃",
       "pointExpiry": "進呈日の5か月後の末日",
       "adminComment": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
+      "statusOverride": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798772800413",
