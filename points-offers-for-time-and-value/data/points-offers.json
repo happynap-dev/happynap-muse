@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T10:04:56+09:00",
+  "generatedAt": "2027-01-02T10:19:44+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -1901,7 +1901,7 @@
       "officialUrl": "https://zozo.jp/paypay/",
       "sourceName": "ZOZOTOWN／PayPay",
       "firstReportedAt": "2027-01-02T09:46:00+09:00",
-      "updatedAt": "2027-01-02T10:03:05+09:00",
+      "updatedAt": "2027-01-02T10:19:44+09:00",
       "ovss": null,
       "headline": "1,000pt取得・PayPayクーポン最大5%付与",
       "comment": "ZOZOTOWNで久しぶりに買い物したい人向け",
@@ -1927,7 +1927,12 @@
       "benefitLinks": null,
       "detailMode": null,
       "isBenefitDetailCombo": true,
-      "relatedLinks": null,
+      "relatedLinks": [
+        {
+          "label": "紹介リンクの解説記事",
+          "url": "https://happynap.net/zozotown-otomodachi-shoukai/"
+        }
+      ],
       "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
@@ -1948,8 +1953,8 @@
         ],
         "updatedAt": "2027-01-02T10:02:43+09:00"
       },
-      "referralUrl": null,
-      "referralUrlLabel": null,
+      "referralUrl": "https://zozo.jp/su/5sBUz/?sc=7860-EC32-051C-4E90",
+      "referralUrlLabel": "新規登録なら紹介リンクで2,330P",
       "referencedBenefitIds": [
         {
           "id": "b-1798850813565",
