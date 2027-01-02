@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T09:50:52+09:00",
+  "generatedAt": "2027-01-02T09:54:53+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -1849,7 +1849,7 @@
       "officialUrl": "https://zozo.jp/paypay/",
       "sourceName": "ZOZOTOWN／PayPay",
       "firstReportedAt": "2027-01-02T09:46:00+09:00",
-      "updatedAt": "2027-01-02T09:50:00+09:00",
+      "updatedAt": "2027-01-02T09:54:00+09:00",
       "ovss": null,
       "headline": "1,000pt取得・PayPayクーポン最大5%付与",
       "comment": "ZOZOTOWNで久しぶりに買い物したい人向け",
@@ -1865,7 +1865,7 @@
       "maxBenefitYen": 1000,
       "image": {
         "url": "images/zozotown-targeted-1000pt-20270102.webp",
-        "alt": "ZOZOTOWN「あなただけのクーポンプレゼント中 ¥1,000」の画面",
+        "alt": "ZOZOTOWN対象者限定1,000ptクーポンとPayPayクーポン最大5%付与の画面（番号付き）",
         "kind": "screenshot",
         "sourceUrl": "https://zozo.jp/",
         "capturedAt": "2027-01-02"
