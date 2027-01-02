@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T10:44:45+09:00",
+  "generatedAt": "2027-01-02T10:46:23+09:00",
   "benefits": [
     {
       "id": "b-1798642443923",
@@ -1454,16 +1454,19 @@
       "pointType": "ポイント等",
       "confirmStatus": "未公表",
       "validFrom": "2027-01-02",
-      "validUntil": null,
+      "validUntil": "2027-01-15",
       "audience": "既存OK",
       "entryRequired": false,
       "capStatus": "上限不明",
       "label": "特典2：PayPayクーポン最大5%付与",
       "benefit": "PayPayアプリのZOZOTOWNクーポンを獲得し、ZOZOTOWNでPayPay（残高）支払いすると最大5%付与（クーポン画面で確認、9.4万枚獲得表示）",
-      "cap": "上限250P還元（5%付与、5,000円利用で到達）",
+      "cap": "上限250P還元（1回の付与上限・合計の付与上限とも250P、5%付与で5,000円利用で到達）",
       "conditions": [
-        "PayPayアプリでZOZOTOWNクーポンを獲得する",
+        "PayPayアプリでZOZOTOWNクーポンを獲得する（使える回数は1回、最低支払い金額なし）",
+        "このブランドではじめての買い物限定",
+        "ZOZOTOWN会員の注文が対象（MUSINSAを除く）",
         "ZOZOとYahoo! JAPAN IDの連携が必要（Yahoo! JAPAN IDはPayPay連携済みであること）",
+        "クーポンは注文確定時の決済額に適用される",
         "PayPay（残高）とPayPayポイントが利用でき、PayPayポイントの付与対象はPayPay（残高）利用分のみ",
         "クレジットカードとの併用は可能だが、クレジットカード支払い分はPayPayポイントの付与対象外"
       ],
@@ -1472,14 +1475,16 @@
         "ZOZOTOWNではPayPay（残高）のチャージはできない"
       ],
       "cautions": [
-        "期間・付与時期・対象金額（送料を含むか）は公式Webで確認できず不明。クーポン獲得画面の条件を確認すること",
+        "クーポンの有効期限は2027年1月15日23:59まで",
+        "ご注文商品の全てを返品・キャンセルした場合はPayPayポイント付与が全て取消となり、一部返品等の場合は変更後の決済額に応じて付与される",
+        "付与総額が上限に達した場合は、予告なく終了する場合がある",
         "一部PayPay利用対象外の商品があり、対象外商品を含む注文ではPayPay（残高）を利用できない",
         "PayPayポイントで支払った金額分は、通常のPayPayポイント付与対象外（2026年6月2日以降）"
       ],
       "url": "https://zozo.jp/paypay/",
-      "payoutTiming": "公式Webで確認できず不明",
+      "payoutTiming": "売上確定後30日前後で付与予定",
       "pointExpiry": "公式Webで確認できず不明",
-      "audienceNote": "PayPayアプリでクーポンを獲得できる人"
+      "audienceNote": "PayPayクーポンでこのブランドではじめての買い物をする人"
     }
   ]
 }
