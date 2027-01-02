@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T10:19:44+09:00",
+  "generatedAt": "2027-01-02T10:44:18+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -57,12 +57,12 @@
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": "2027年2月15日頃",
       "pointExpiry": "2027年3月31日23:59まで",
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443916",
@@ -132,12 +132,12 @@
       "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": "2027年2月5日付与予定（キャンペーン分）",
       "pointExpiry": "付与翌日から最短30日以降の月末",
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798717055410",
@@ -191,12 +191,12 @@
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443917",
@@ -267,12 +267,12 @@
       "statusOverride": "ended-early",
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443919",
@@ -339,12 +339,12 @@
       "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": "2027年3月15日頃進呈",
       "pointExpiry": "期間限定ポイント（180日間）",
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443921",
@@ -408,12 +408,12 @@
       "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443922",
@@ -472,12 +472,12 @@
       "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443923",
@@ -544,12 +544,12 @@
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443928",
@@ -610,12 +610,12 @@
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443930",
@@ -688,12 +688,12 @@
       "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": "公式に明記なし",
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798772402075",
@@ -764,12 +764,12 @@
       "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": "ファミペイ翌月払い登録者（新規登録者は上限が大きい）",
       "payoutTiming": "2027年2月末日頃に期間限定ファミマポイントで進呈",
       "pointExpiry": "2027年4月30日",
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798772402076",
@@ -833,12 +833,12 @@
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": "ボーナスマイルは商品発送から約2週間後を目途に積算",
       "pointExpiry": "ボーナスマイルは積算月から36か月後の月末まで",
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798747267758",
@@ -891,12 +891,12 @@
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": "公式ストーリーに明記なし",
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443931",
@@ -952,12 +952,12 @@
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443932",
@@ -1012,12 +1012,12 @@
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": "キャンペーン分は2027年3月末頃",
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443934",
@@ -1074,12 +1074,12 @@
       "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": "秋田市内の対象店舗で支払う人（市内在住問わず）",
       "payoutTiming": null,
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443935",
@@ -1145,12 +1145,12 @@
       "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443936",
@@ -1202,12 +1202,12 @@
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443937",
@@ -1273,12 +1273,12 @@
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": "2027年4月30日頃進呈予定",
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443939",
@@ -1347,6 +1347,8 @@
       "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": "2027年4月末までに決済口座へ入金",
       "pointExpiry": null,
@@ -1355,8 +1357,6 @@
         "images": [],
         "updatedAt": "2027-01-02T09:07:00+09:00"
       },
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443941",
@@ -1435,6 +1435,8 @@
       "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": "本メールが届いた会員限定（表示された方限定）",
       "payoutTiming": "2027年4月末頃",
       "pointExpiry": "進呈日の5か月後の末日",
@@ -1443,8 +1445,6 @@
         "images": [],
         "updatedAt": "2027-01-02T00:29:34+09:00"
       },
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798772445313",
@@ -1525,12 +1525,12 @@
       "relatedLinks": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": "ファミマカード保有者（ファミマＴカード券面も対象）",
       "payoutTiming": "2027年4月末頃",
       "pointExpiry": "進呈日の5か月後の末日",
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798772800413",
@@ -1595,12 +1595,12 @@
       "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": "ファミマカード保有者（ファミマＴカード券面も対象）",
       "payoutTiming": "2027年4月1日支払期日分の明細から割引",
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798833612712",
@@ -1672,12 +1672,12 @@
       "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": "みやま市内の対象店舗で支払う人（市内在住問わず）",
       "payoutTiming": "支払日の翌日から起算して30日後",
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798772402077",
@@ -1755,12 +1755,12 @@
       ],
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": null,
       "pointExpiry": null,
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443942",
@@ -1856,12 +1856,12 @@
       "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
       "audienceNote": null,
       "payoutTiming": "翌月下旬（期間・用途限定ポイント）",
       "pointExpiry": "還元後〜翌月末",
       "adminComment": null,
-      "referralUrl": null,
-      "referralUrlLabel": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798642443950",
@@ -1879,8 +1879,8 @@
       "endAt": null,
       "entryStartAt": null,
       "entryEndAt": null,
-      "benefit": "特典1：対象者限定クーポンの取得でZOZOポイント1,000pt\n参考・特典2：PayPayクーポンで最大5%付与（上限・期間は不明）",
-      "cap": "特典1は1,000pt（特典2は上限不明のため合計には含めていない）",
+      "benefit": "特典1：対象者限定クーポンの取得でZOZOポイント1,000P\n特典2：PayPayクーポンで最大5%付与（上限250P還元）",
+      "cap": "合計最大1,250P分（特典1 1,000P＋特典2 上限250P還元）",
       "capScope": null,
       "efficientSpend": null,
       "conditions": [
@@ -1895,15 +1895,15 @@
       ],
       "cautions": [
         "特典1の対象条件は公式に明記がなく、久しぶりに買い物する人向けというのは推測",
-        "特典2の上限・期間・付与時期・対象金額（送料を含むか）は公式Webで確認できず不明",
+        "特典2の期間・付与時期・対象金額（送料を含むか）は公式Webで確認できず不明",
         "特典1は予告なく内容変更・終了する場合があり、配布終了後は取得できない"
       ],
       "officialUrl": "https://zozo.jp/paypay/",
       "sourceName": "ZOZOTOWN／PayPay",
       "firstReportedAt": "2027-01-02T09:46:00+09:00",
-      "updatedAt": "2027-01-02T10:19:44+09:00",
+      "updatedAt": "2027-01-02T10:44:00+09:00",
       "ovss": null,
-      "headline": "1,000pt取得・PayPayクーポン最大5%付与",
+      "headline": "1,000P取得・PayPayクーポン最大5%付与（上限250P）",
       "comment": "ZOZOTOWNで久しぶりに買い物したい人向け",
       "blogUrl": null,
       "tags": [],
@@ -1914,10 +1914,10 @@
       "effortMinutes": 5,
       "ratePercent": null,
       "rateModifier": null,
-      "maxBenefitYen": 1000,
+      "maxBenefitYen": 1250,
       "image": {
         "url": "images/zozotown-targeted-1000pt-20270102.webp",
-        "alt": "ZOZOTOWN対象者限定1,000ptクーポンとPayPayクーポン最大5%付与の画面（番号付き）",
+        "alt": "ZOZOTOWN対象者限定1,000PクーポンとPayPayクーポン最大5%付与の画面（番号付き）",
         "kind": "screenshot",
         "sourceUrl": "https://zozo.jp/",
         "capturedAt": "2027-01-02"
@@ -1936,6 +1936,8 @@
       "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
+      "referralUrl": "https://zozo.jp/su/5sBUz/?sc=7860-EC32-051C-4E90",
+      "referralUrlLabel": "新規登録なら紹介リンクで2,330P",
       "audienceNote": "ポイント付与バナーが表示されたアカウント（対象条件は公式に明記なし）",
       "payoutTiming": null,
       "pointExpiry": null,
@@ -1953,8 +1955,6 @@
         ],
         "updatedAt": "2027-01-02T10:02:43+09:00"
       },
-      "referralUrl": "https://zozo.jp/su/5sBUz/?sc=7860-EC32-051C-4E90",
-      "referralUrlLabel": "新規登録なら紹介リンクで2,330P",
       "referencedBenefitIds": [
         {
           "id": "b-1798850813565",
