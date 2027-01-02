@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T09:07:00+09:00",
+  "generatedAt": "2027-01-02T09:46:53+09:00",
   "benefits": [
     {
       "id": "b-1798642443923",
@@ -1401,6 +1401,86 @@
       "url": "https://fcard.pocketcard.co.jp/campaign/?id=548",
       "validFrom": "2027-01-01",
       "validUntil": "2027-01-31"
+    },
+    {
+      "id": "b-1798850813565",
+      "lineageId": "b-1798850813565",
+      "parents": [],
+      "effectiveFrom": "2027-01-02",
+      "recordedAt": "2027-01-02T09:46:00+09:00",
+      "subject": "本人",
+      "certainty": "確定",
+      "kind": "固定額型",
+      "pointType": "ポイント等",
+      "confirmStatus": "未公表",
+      "validFrom": "2027-01-02",
+      "validUntil": null,
+      "audience": "対象者限定",
+      "entryRequired": false,
+      "capStatus": "上限不明",
+      "label": "特典1：あなただけのクーポンで1,000pt",
+      "benefit": "ポイント付与バナーが表示されたアカウントで取得すると、ZOZOポイント1,000ptが付与される（1pt＝1円、送料・手数料には利用不可）",
+      "cap": "上限1,000pt（1人1回まで）",
+      "conditions": [
+        "ポイント付与バナーが表示されたアカウントで取得する",
+        "ポイントの利用は1人1回まで",
+        "他のキャンペーン特典と併用して利用できる"
+      ],
+      "notes": [
+        "取得画面で1,000pt取得と使用期限が表示されることを確認済み（期限は取得時刻により異なる）"
+      ],
+      "cautions": [
+        "対象条件は公式に明記がなく、久しぶりに買い物する人向けというのは推測",
+        "別のアカウントでログインし直した場合は対象外",
+        "ページを閉じたり他のページへ遷移したりすると、ポイント取得ができなくなる場合がある",
+        "一部、ZOZOポイントを利用できない商品がある",
+        "利用状況・購入状況・条件変更により、バナーが表示されていても対象外になる場合がある",
+        "予告なく内容変更・終了する場合があり、配布終了後は取得できない"
+      ],
+      "url": "https://zozo.jp/",
+      "payoutTiming": "クーポン取得時に付与",
+      "pointExpiry": "取得から24時間以内",
+      "audienceNote": "ポイント付与バナーが表示されたアカウント（対象条件は公式に明記なし）"
+    },
+    {
+      "id": "b-1798850813566",
+      "lineageId": "b-1798850813566",
+      "parents": [],
+      "effectiveFrom": "2027-01-02",
+      "recordedAt": "2027-01-02T09:46:00+09:00",
+      "subject": "本人",
+      "certainty": "確定",
+      "kind": "固定額型",
+      "pointType": "ポイント等",
+      "confirmStatus": "未公表",
+      "validFrom": "2027-01-02",
+      "validUntil": null,
+      "audience": "既存OK",
+      "entryRequired": false,
+      "capStatus": "上限不明",
+      "label": "参考・特典2：PayPayクーポン最大5%付与",
+      "benefit": "PayPayアプリのZOZOTOWNクーポンを獲得し、ZOZOTOWNでPayPay（残高）支払いすると最大5%付与（クーポン画面で確認、9.4万枚獲得表示）",
+      "cap": "上限は公式Webで確認できず不明（合計には含めていない）",
+      "conditions": [
+        "PayPayアプリでZOZOTOWNクーポンを獲得する",
+        "ZOZOとYahoo! JAPAN IDの連携が必要（Yahoo! JAPAN IDはPayPay連携済みであること）",
+        "PayPay（残高）とPayPayポイントが利用でき、PayPayポイントの付与対象はPayPay（残高）利用分のみ",
+        "クレジットカードとの併用は可能だが、クレジットカード支払い分はPayPayポイントの付与対象外"
+      ],
+      "notes": [
+        "参考のため合計には含めていない",
+        "送料330円分だけが対象になる場合でも、5%では最大で約16円分が目安（上限・対象範囲は不明）",
+        "ZOZOTOWNではPayPay（残高）のチャージはできない"
+      ],
+      "cautions": [
+        "上限・期間・付与時期・対象金額（送料を含むか）は公式Webで確認できず不明。クーポン獲得画面の条件を確認すること",
+        "一部PayPay利用対象外の商品があり、対象外商品を含む注文ではPayPay（残高）を利用できない",
+        "PayPayポイントで支払った金額分は、通常のPayPayポイント付与対象外（2026年6月2日以降）"
+      ],
+      "url": "https://zozo.jp/paypay/",
+      "payoutTiming": "公式Webで確認できず不明",
+      "pointExpiry": "公式Webで確認できず不明",
+      "audienceNote": "PayPayアプリでクーポンを獲得できる人"
     }
   ]
 }
