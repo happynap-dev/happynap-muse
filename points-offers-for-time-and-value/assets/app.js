@@ -526,6 +526,8 @@ function benefitEntries(item) {
       notes: Array.isArray(entry.notes) ? entry.notes : [],
       cautions: Array.isArray(entry.cautions) ? entry.cautions : [],
       referralCode: entry.referralCode || null,
+      referralUrl: isHttps(entry.referralUrl) ? entry.referralUrl : null,
+      referralUrlLabel: entry.referralUrlLabel || null,
       payoutTiming: entry.payoutTiming || null,
       pointExpiry: entry.pointExpiry || null,
       // コンボ案件では各特典の中に期間・対象者・付与時期・
@@ -559,6 +561,7 @@ function benefitEntries(item) {
         includeInTotal: true,
         label: null, text: line, cap: null, efficientSpend: null,
         conditions: [], notes: [], cautions: [], referralCode: null, referralCodeLabel: null,
+        referralUrl: null, referralUrlLabel: null,
         payoutTiming: null, pointExpiry: null,
         validFrom: null, validUntil: null,
         entryStartAt: null, entryEndAt: null, entryRequired: false,
@@ -739,6 +742,34 @@ function referralCodeBox(code, label) {
       selection.removeAllRanges();
       selection.addRange(range);
       copy.textContent = "選択しました";
+    }
+    setTimeout(() => { copy.textContent = "コピー"; }, 2000);
+  });
+  box.appendChild(copy);
+  return box;
+}
+
+// 紹介リンク（2027-01-02ユーザー指示）。紹介コードと同じ専用
+// ボックスで、ラベル＋リンクを開くボタン＋コピーボタンを出す。
+// データは benefits[].referralUrl（案件全体は item.referralUrl）、
+// 表示名は referralUrlLabel（既定「紹介リンク」）
+function referralLinkBox(url, label) {
+  const box = el("span", "referral-code");
+  box.appendChild(el("span", "referral-code-label", label || "紹介リンク"));
+  const a = el("a", "referral-link-open", "リンクを開く");
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  box.appendChild(a);
+  const copy = el("button", "referral-code-copy", "コピー");
+  copy.type = "button";
+  copy.setAttribute("aria-label", (label || "紹介リンク") + "をコピー");
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      copy.textContent = "コピーしました";
+    } catch {
+      copy.textContent = "コピーできませんでした";
     }
     setTimeout(() => { copy.textContent = "コピー"; }, 2000);
   });
@@ -1257,7 +1288,8 @@ function renderCard(item, today) {
       item.detailMode !== "benefit-sets" &&
       entries[0].conditions.length === 0 && entries[0].notes.length === 0 &&
       entries[0].cautions.length === 0 && !entries[0].url &&
-      !entries[0].referralCode && !entries[0].payoutTiming &&
+      !entries[0].referralCode && !entries[0].referralUrl &&
+      !entries[0].payoutTiming &&
       !entries[0].pointExpiry && entries[0].relatedLinks.length === 0;
     const hasBenefitRecords = Array.isArray(item.benefits) &&
       item.benefits.length > 0 && !plainSingle;
@@ -1315,6 +1347,11 @@ function renderCard(item, today) {
             const codeP = el("p", "referral-code-row");
             codeP.appendChild(referralCodeBox(entry.referralCode, entry.referralCodeLabel));
             set.appendChild(codeP);
+          }
+          if (entry.referralUrl) {
+            const linkP = el("p", "referral-code-row");
+            linkP.appendChild(referralLinkBox(entry.referralUrl, entry.referralUrlLabel));
+            set.appendChild(linkP);
           }
           if (isCombo) {
             // 期間・対象者・付与時期・ポイント有効期限は各特典の中に
@@ -1398,6 +1435,11 @@ function renderCard(item, today) {
             codeRow.appendChild(referralCodeBox(entry.referralCode, entry.referralCodeLabel));
             li.appendChild(codeRow);
           }
+          if (entry.referralUrl) {
+            const linkRow = el("span", "referral-code-row");
+            linkRow.appendChild(referralLinkBox(entry.referralUrl, entry.referralUrlLabel));
+            li.appendChild(linkRow);
+          }
           // 単独特典の上限は案件側capとしてリストの後に1回だけ出す
           const entryCapBlock = plainSingle ? null
             : capBlock(entry.cap, entry.efficientSpend, false);
@@ -1453,6 +1495,13 @@ function renderCard(item, today) {
     const codeP = el("p", "referral-code-row");
     codeP.appendChild(referralCodeBox(item.referralCode, item.referralCodeLabel));
     details.appendChild(codeP);
+  }
+  // 案件全体の紹介リンク（特典側に同じリンクがある場合は重複表示しない）
+  if (isHttps(item.referralUrl) &&
+      !benefitEntries(item).some((entry) => entry.referralUrl === item.referralUrl)) {
+    const linkP = el("p", "referral-code-row");
+    linkP.appendChild(referralLinkBox(item.referralUrl, item.referralUrlLabel));
+    details.appendChild(linkP);
   }
   const addList = (heading, list, headingClass) => {
     if (!Array.isArray(list) || list.length === 0) return;

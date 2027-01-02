@@ -155,6 +155,7 @@ h2{margin:1.4em 0 .6em;font-size:1.25rem;background:#250d0d;color:#fffafa;paddin
 .referral-code-value{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.2em;font-weight:800;letter-spacing:.06em;user-select:all}
 .referral-code-copy{font:inherit;font-size:.8rem;font-weight:700;color:var(--link);background:var(--card);border:1px solid var(--link);border-radius:999px;padding:.25em .8em;cursor:pointer}
 .referral-code-copy:hover{background:var(--chip-bg)}
+.referral-link-open{font-weight:800;color:var(--link)}
 .referral-code-inline{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.08em;font-weight:800;letter-spacing:.04em;background:var(--chip-bg);border-radius:4px;padding:0 .25em;user-select:all}
 /* 特典ごとの公式URL・関連URLは小さめのボタン（主ボタンと同格にしない） */
 /* 特典ごとの公式URLボタンはスマホで押しやすい高さにする（主ボタンよりは小さいまま） */
