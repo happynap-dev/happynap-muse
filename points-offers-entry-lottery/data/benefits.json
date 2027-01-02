@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T12:06:10+09:00",
+  "generatedAt": "2027-01-02T12:53:08+09:00",
   "benefits": [
     {
       "id": "b-1798642443923",
@@ -1522,9 +1522,19 @@
         "一部提携カード・法人カード等は対象外です",
         "バーコード等のスマホ決済アプリ利用分は対象外です"
       ],
-      "url": "https://www.smbc-card.com/mem/wp/store_list/saizeriya.jsp",
+      "url": "https://www.smbc-card.com/camp/vcoupon/index.jsp",
       "payoutTiming": "有効期間終了日から原則4ヶ月以内（キャッシュバックは原則5ヶ月以内）",
-      "audienceNote": "Vクーポンを獲得した人"
+      "audienceNote": "Vクーポンを獲得した人",
+      "relatedLinks": [
+        {
+          "label": "対象店舗の確認用ページ",
+          "url": "https://www.smbc-card.com/mem/wp/store_list/saizeriya.jsp"
+        },
+        {
+          "label": "関連記事",
+          "url": "https://happynap.net/v-coupon-v-mission-summary-and-my-thoughts/"
+        }
+      ]
     },
     {
       "id": "b-1798859161340",
@@ -1562,7 +1572,13 @@
       ],
       "url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
       "payoutTiming": "原則3ヶ月以内（2027年2月1日以降の利用分。1月分は翌々月末まで）",
-      "audienceNote": "対象の三井住友カードを持つ人"
+      "audienceNote": "対象の三井住友カードを持つ人",
+      "relatedLinks": [
+        {
+          "label": "関連記事",
+          "url": "https://happynap.net/vpoint-up-program-and-more-get-max-20-percent-rewards/"
+        }
+      ]
     }
   ]
 }
