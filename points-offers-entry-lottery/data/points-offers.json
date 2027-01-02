@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T10:49:06+09:00",
+  "generatedAt": "2027-01-02T11:59:11+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -1525,9 +1525,12 @@
         "capturedAt": "2027-01-01"
       },
       "affiliateUrl": null,
+      "additionalLinks": null,
+      "benefitLinks": null,
       "detailMode": null,
       "isBenefitDetailCombo": false,
       "relatedLinks": null,
+      "statusOverride": null,
       "referralCode": null,
       "referralCodeLabel": null,
       "referralUrl": null,
@@ -1536,9 +1539,6 @@
       "payoutTiming": "2027年4月末頃",
       "pointExpiry": "進呈日の5か月後の末日",
       "adminComment": null,
-      "additionalLinks": null,
-      "benefitLinks": null,
-      "statusOverride": null,
       "referencedBenefitIds": [
         {
           "id": "b-1798772800413",
