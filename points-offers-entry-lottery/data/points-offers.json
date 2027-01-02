@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T10:46:23+09:00",
+  "generatedAt": "2027-01-02T10:48:34+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -1901,11 +1901,11 @@
       "officialUrl": "https://zozo.jp/paypay/",
       "sourceName": "ZOZOTOWN／PayPay",
       "firstReportedAt": "2027-01-02T09:46:00+09:00",
-      "updatedAt": "2027-01-02T10:46:00+09:00",
+      "updatedAt": "2027-01-02T10:48:34+09:00",
       "ovss": null,
       "headline": "1,000P取得・PayPayクーポン最大5%付与（上限250P）",
       "comment": "ZOZOTOWNで久しぶりに買い物したい人向け",
-      "blogUrl": null,
+      "blogUrl": "https://happynap.net/zozotown-targeted-1000pt-20270102/",
       "tags": [],
       "audience": "対象者限定",
       "entryRequired": false,
