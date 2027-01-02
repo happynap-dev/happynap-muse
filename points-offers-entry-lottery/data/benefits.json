@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T07:29:43+09:00",
+  "generatedAt": "2027-01-02T09:07:00+09:00",
   "benefits": [
     {
       "id": "b-1798642443923",
@@ -1328,79 +1328,79 @@
     },
     {
       "id": "b-1798833612712",
-      "lineageId": "b-1798833612712",
-      "parents": [],
-      "effectiveFrom": "2027-01-01",
-      "recordedAt": "2027-01-02T05:00:00+09:00",
-      "subject": "本人",
-      "certainty": "確定",
-      "kind": "固定額型",
-      "pointType": "ポイント等",
-      "confirmStatus": "未公表",
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-02-28",
       "audience": "既存OK",
-      "entryRequired": true,
-      "capStatus": "上限不明",
-      "entryEndAt": "2027-01-31",
-      "label": "特典1：サブスク新規登録割引",
+      "audienceNote": "ファミマカード保有者（ファミマＴカード券面も対象）",
       "benefit": "対象9サービスの料金をファミマカードのクレジット払いに新規登録し、200円以上（税込）支払うと1サービス200円割引",
       "cap": "上限1,000円割引（5サービスで到達）",
-      "efficientSpend": "5サービス各200円以上支払いで上限到達",
-      "conditions": [
-        "エントリー必須（エントリーコード2298、登録・支払いとの順序不問）",
-        "対象はAmazon Prime、Netflix、U-NEXT、YouTube Premium、Spotify、dアニメストア、Disney+、ABEMAプレミアム、DAZN"
-      ],
-      "notes": [
-        "主催はポケットカード株式会社"
-      ],
+      "capStatus": "上限不明",
       "cautions": [
         "2026年12月以前に支払履歴のある対象サービスは対象外",
         "ポケットカード発行の他カードからの登録変更、公式サイト経由以外の新規登録は対象外",
         "無料トライアル等で期間中に請求が発生しない場合は対象外"
       ],
-      "url": "https://fcard.pocketcard.co.jp/campaign/?id=548",
+      "certainty": "確定",
+      "conditions": [
+        "エントリー必須（エントリーコード2298、登録・支払いとの順序不問）",
+        "対象はAmazon Prime、Netflix、U-NEXT、YouTube Premium、Spotify、dアニメストア、Disney+、ABEMAプレミアム、DAZN"
+      ],
+      "confirmStatus": "未公表",
+      "effectiveFrom": "2027-01-01",
+      "efficientSpend": "5サービス各200円以上支払いで上限到達",
+      "entryEndAt": "2027-01-31",
+      "entryRequired": true,
+      "entryStartAt": "2027-01-01",
+      "kind": "固定額型",
+      "label": "特典1：サブスク新規登録割引",
+      "lineageId": "b-1798833612712",
+      "notes": [
+        "主催はポケットカード株式会社"
+      ],
+      "parents": [],
       "payoutTiming": "2027年4月1日支払期日分の明細から割引",
-      "audienceNote": "ファミマカード保有者（ファミマＴカード券面も対象）",
-      "entryStartAt": "2027-01-01"
+      "pointType": "ポイント等",
+      "recordedAt": "2027-01-02T05:00:00+09:00",
+      "subject": "本人",
+      "url": "https://fcard.pocketcard.co.jp/campaign/?id=548",
+      "validFrom": "2027-01-01",
+      "validUntil": "2027-02-28"
     },
     {
       "id": "b-1798833612713",
-      "lineageId": "b-1798833612713",
-      "parents": [],
-      "effectiveFrom": "2027-01-01",
-      "recordedAt": "2027-01-02T05:00:00+09:00",
-      "subject": "本人",
-      "certainty": "確定",
-      "kind": "固定額型",
-      "pointType": "ポイント等",
-      "confirmStatus": "未公表",
-      "validFrom": "2027-01-01",
-      "validUntil": "2027-01-31",
       "audience": "既存OK",
-      "entryRequired": true,
-      "capStatus": "上限不明",
-      "entryEndAt": "2027-01-31",
-      "label": "特典2：合計20,000円以上利用で追加割引",
+      "audienceNote": "ファミマカード保有者（ファミマＴカード券面も対象）",
       "benefit": "特典1で200円以上割引対象となった会員が、1月中にファミマカードのクレジット払いを合計20,000円以上（税込）利用すると、さらに500円割引",
       "cap": "上限500円割引（合計20,000円以上利用で到達）",
-      "efficientSpend": "合計20,000円以上利用で上限到達",
-      "conditions": [
-        "エントリー必須（エントリーコード2298）",
-        "特典1で200円以上割引対象となっていること"
-      ],
-      "notes": [
-        "特典1の対象サービス以外の利用分も集計対象"
-      ],
+      "capStatus": "上限不明",
       "cautions": [
         "ファミペイチャージ、Apple Pay、ファミリーマート店内・ファミマオンライン、ETCカードの利用分は集計対象外",
         "その他の電子マネー等へのチャージ系利用が対象かどうかは公式に明記なし（対象かは未確認）",
         "利用データの到着日により対象外となる場合がある"
       ],
-      "url": "https://fcard.pocketcard.co.jp/campaign/?id=548",
+      "certainty": "確定",
+      "conditions": [
+        "エントリー必須（エントリーコード2298）",
+        "特典1で200円以上割引対象となっていること"
+      ],
+      "confirmStatus": "未公表",
+      "effectiveFrom": "2027-01-01",
+      "efficientSpend": "合計20,000円以上利用で上限到達",
+      "entryEndAt": "2027-01-31",
+      "entryRequired": true,
+      "entryStartAt": "2027-01-01",
+      "kind": "固定額型",
+      "label": "特典2：合計20,000円以上利用で追加割引",
+      "lineageId": "b-1798833612713",
+      "notes": [
+        "特典1の対象サービス以外の利用分も集計対象"
+      ],
+      "parents": [],
       "payoutTiming": "2027年4月1日支払期日分の明細から割引",
-      "audienceNote": "ファミマカード保有者（ファミマＴカード券面も対象）",
-      "entryStartAt": "2027-01-01"
+      "pointType": "ポイント等",
+      "recordedAt": "2027-01-02T05:00:00+09:00",
+      "subject": "本人",
+      "url": "https://fcard.pocketcard.co.jp/campaign/?id=548",
+      "validFrom": "2027-01-01",
+      "validUntil": "2027-01-31"
     }
   ]
 }
