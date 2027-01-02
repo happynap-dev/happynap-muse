@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T10:44:25+09:00",
+  "generatedAt": "2027-01-02T10:44:45+09:00",
   "benefits": [
     {
       "id": "b-1798642443923",
@@ -1458,7 +1458,7 @@
       "audience": "既存OK",
       "entryRequired": false,
       "capStatus": "上限不明",
-      "label": "参考・特典2：PayPayクーポン最大5%付与",
+      "label": "特典2：PayPayクーポン最大5%付与",
       "benefit": "PayPayアプリのZOZOTOWNクーポンを獲得し、ZOZOTOWNでPayPay（残高）支払いすると最大5%付与（クーポン画面で確認、9.4万枚獲得表示）",
       "cap": "上限250P還元（5%付与、5,000円利用で到達）",
       "conditions": [
