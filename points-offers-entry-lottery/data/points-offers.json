@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-02T11:59:11+09:00",
+  "generatedAt": "2027-01-02T12:06:01+09:00",
   "source": "厳選キャンペーン速報",
   "items": [
     {
@@ -1083,6 +1083,82 @@
       "referencedBenefitIds": [
         {
           "id": "b-1798642443935",
+          "includeInTotal": true
+        }
+      ]
+    },
+    {
+      "id": "smbc-vcoupon-saizeriya-20270101",
+      "type": "curated",
+      "title": "【三井住友カード】Vクーポンでサイゼリヤ＋10％還元",
+      "category": "店舗・外食",
+      "summary": "Vクーポンの＋10％上乗せと、常設の対象店還元（スマホタッチで最大20％）を併用できるサイゼリヤのコンボです。合計20％を超える場合は合計20％還元になるよう調整されます。",
+      "startAt": "2027-01-01",
+      "endAt": "2027-01-31",
+      "benefit": "特典1：Vクーポンでサイゼリヤ＋10％還元（最大500ポイント）\n特典2：常設特典の対象店還元で最大20％還元",
+      "cap": "特典1は最大500ポイント（5,000円利用で到達）、合計還元率は20％が上限",
+      "capScope": "total",
+      "efficientSpend": "5,000円（特典1の上限到達）",
+      "conditions": [
+        "特典1は事前にVクーポンを獲得し、獲得したクレジットカードで支払う（店頭提示は不要）",
+        "特典2はスマホのVisa／Mastercardタッチ決済で支払う",
+        "Oliveフレキシブルペイはクレジットモードのみ対象"
+      ],
+      "notes": [
+        "特典1と特典2は併用できる前提で整理しています",
+        "特典2は常設特典で、条件を満たすほど還元率が上がります"
+      ],
+      "cautions": [
+        "合計20％を超える場合は、景品表示法の定めに基づき合計20％還元となるよう調整されます",
+        "特典1は200円につき1ポイント計算のため、表示どおり＋10％にならない場合があります",
+        "特典2はカード現物のタッチ決済・iD・差し込み・磁気取引は対象外です",
+        "商業施設内など一部店舗は対象外の場合があります",
+        "バーコード等のスマホ決済アプリ利用分は対象外です"
+      ],
+      "officialUrl": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "sourceName": "三井住友カード／サイゼリヤ",
+      "firstReportedAt": "2027-01-02T12:04:00+09:00",
+      "updatedAt": "2027-01-02T12:04:00+09:00",
+      "headline": "サイゼリヤで最大20％還元",
+      "comment": "サイゼリヤで食事したい人向け",
+      "tags": [],
+      "audience": "既存OK",
+      "entryRequired": true,
+      "couponRequired": true,
+      "ratePercent": 20,
+      "maxBenefitYen": 500,
+      "image": {
+        "url": "images/smbc-vcoupon-saizeriya-20270101.webp",
+        "alt": "Vクーポンでサイゼリヤ＋10％還元と、対象のコンビニ・飲食店で最大20％還元のバナー",
+        "kind": "banner",
+        "sourceUrl": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+        "capturedAt": "2027-01-02"
+      },
+      "isBenefitDetailCombo": true,
+      "certainties": [],
+      "entryStartAt": null,
+      "entryEndAt": null,
+      "ovss": null,
+      "blogUrl": null,
+      "effortMinutes": null,
+      "rateModifier": null,
+      "detailMode": null,
+      "relatedLinks": null,
+      "referralCode": null,
+      "referralCodeLabel": null,
+      "referralUrl": null,
+      "referralUrlLabel": null,
+      "audienceNote": null,
+      "payoutTiming": null,
+      "pointExpiry": null,
+      "adminComment": null,
+      "referencedBenefitIds": [
+        {
+          "id": "b-1798859161339",
+          "includeInTotal": true
+        },
+        {
+          "id": "b-1798859161340",
           "includeInTotal": true
         }
       ]
